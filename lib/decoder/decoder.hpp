@@ -1,4 +1,4 @@
 #pragma once
 
 #include <stdio.h>
-#include "kernel.hpp"
+#include "compressed_decoder/kernel.hpp"
