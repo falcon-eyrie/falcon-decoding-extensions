@@ -18,13 +18,13 @@
 // ---------------------------------------------------------------------
 
 
-#include "decodingfeatures.hpp"
+#include "spikefeatures.hpp"
 
-DecodingFeatures::DecodingFeatures() : IProcessor(){
+SpikeFeatures::SpikeFeatures() : IProcessor(){
   add_option("channelmap", channelmap_def_, "Relation between channel number and depth.", true);
 }
 
-void DecodingFeatures::Configure(const GlobalContext &context) {
+void SpikeFeatures::Configure(const GlobalContext &context) {
 
   std::string f = context.resolve_path(
 
@@ -34,7 +34,7 @@ void DecodingFeatures::Configure(const GlobalContext &context) {
   channels_pos_ = new std::vector<std::tuple<float, float>>(MAX_NCHANNELS);
 }
 
-void DecodingFeatures::CreatePorts(){
+void SpikeFeatures::CreatePorts(){
     data_in_port_ = create_input_port<SpikeType>(
         "spikes", SpikeType::Capabilities(),
         PortInPolicy(SlotRange(1)));
@@ -46,7 +46,7 @@ void DecodingFeatures::CreatePorts(){
          FeaturesType<double>::Parameters(feature_labels), PortOutPolicy(SlotRange(1)));
 }
 
-void DecodingFeatures::Process(ProcessingContext &context) {
+void SpikeFeatures::Process(ProcessingContext &context) {
     SpikeType::Data *data_in = nullptr;
     FeaturesType<double>::Data *data_out = nullptr;
 
@@ -75,4 +75,4 @@ void DecodingFeatures::Process(ProcessingContext &context) {
 }
 
 
-REGISTERPROCESSOR(DecodingFeatures)
+REGISTERPROCESSOR(SpikeFeatures)
