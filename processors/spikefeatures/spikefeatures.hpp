@@ -23,10 +23,10 @@
 #include "featuresdata/featuresdata.hpp"
 #include "spikedata/spikedata.hpp"
 
-class DecodingFeatures : public IProcessor {
+class SpikeFeatures : public IProcessor {
   // CONSTRUCTOR and OVERLOADED METHODS
  public:
-  DecodingFeatures();
+  SpikeFeatures();
   void Configure(const GlobalContext &context);
   void CreatePorts() override;
   void Process(ProcessingContext &context) override;
