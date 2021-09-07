@@ -35,10 +35,13 @@ void SpikeFeatures::Configure(const GlobalContext &context) {
 }
 
 void SpikeFeatures::CreatePorts(){
-    data_in_port_ = create_input_port<SpikeType>(
-        "spikes", SpikeType::Capabilities(),
+    data_in_port_ = create_input_port<MultiChannelType<double>>(
+        "waveform", MultiChannelType<double>::Capabilities(ChannelRange(1, MAX_NCHANNELS)),
         PortInPolicy(SlotRange(1)));
 
+    data_spike_port_ = create_input_port<SpikeType>(
+        "spikes", SpikeType::Capabilities(),
+        PortInPolicy(SlotRange(1)));
 
     std::vector<std::string> feature_labels({"hardware ts", "depthx", "depthy", "amplitude", "angle", "width"});
     data_out_port_ = create_output_port<FeaturesType<double>>(
@@ -47,29 +50,45 @@ void SpikeFeatures::CreatePorts(){
 }
 
 void SpikeFeatures::Process(ProcessingContext &context) {
-    SpikeType::Data *data_in = nullptr;
+    MultiChannelType<double>::Data *data_waveform = nullptr;
+    SpikeType::Data *data_spikes = nullptr;
+
     FeaturesType<double>::Data *data_out = nullptr;
 
     while (!context.terminated()) {
-        if (!data_in_port_->slot(0)->RetrieveData(data_in)) {
+        if (!data_in_port_->slot(0)->RetrieveData(data_waveform) or !data_spike_port_->slot(0)->RetrieveData(data_spikes)) { // data should be both present
           break;
+        }
+
+        // check if data are coherent
+
+        if(data_waveform->nchannels() != data_spikes->n_detected_spikes()){
+            throw ProcessingError("Received different numbers of waveform and spike detected.", name());
         }
 
         // claim output data buckets
         data_out = data_out_port_->slot(0)->ClaimData(false);
+        auto spike_ts =  data_waveform->sample_timestamps();
+        for(unsigned int i=0; i<data_waveform->nchannels(); i++){
 
-        for(unsigned int i=0; i<data_in->n_detected_spikes(); i++){
-          data_out->set_data_sample(i, "hardware ts", data_in->ts_detected_spikes(i));
+          data_out->set_data_sample(i, "hardware ts", data_spikes->ts_detected_spikes(i));
           data_out->set_data_sample(i, "depthx", 0/* channels_pos_[data_in->channel_detected_spikes(i)][0]*/);
           data_out->set_data_sample(i, "depthy", 0 /*channels_pos_[data_in->channel_detected_spikes(i)][1]*/);
-          data_out->set_data_sample(i, "amplitude", *(data_in->spike_amplitudes(i)));
+          data_out->set_data_sample(i, "amplitude", *(data_spikes->spike_amplitudes(i)));
+
+
+          auto waveform = data_waveform->begin_channel(i);
+          // compute angle spike
+          // computer width spike
           data_out->set_data_sample(i, "angle", 0 /*TODO*/);
           data_out->set_data_sample(i, "width", 0 /*TODO*/);
+
         }
 
         // publish and release data
         data_out_port_->slot(0)->PublishData();
         data_in_port_->slot(0)->ReleaseData();
+        data_spike_port_->slot(0)->ReleaseData();
 
     }
 }

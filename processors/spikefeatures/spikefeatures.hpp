@@ -21,6 +21,7 @@
 
 #include "iprocessor.hpp"
 #include "featuresdata/featuresdata.hpp"
+#include "multichanneldata/multichanneldata.hpp"
 #include "spikedata/spikedata.hpp"
 
 class SpikeFeatures : public IProcessor {
@@ -34,7 +35,8 @@ class SpikeFeatures : public IProcessor {
 
   // DATA PORTS
  protected:
-  PortIn<SpikeType> *data_in_port_;
+  PortIn<MultiChannelType<double>> *data_in_port_;
+  PortIn<SpikeType> *data_spike_port_;
   PortOut<FeaturesType<double>> *data_out_port_;
   const uint32_t MAX_NCHANNELS=384;
 
