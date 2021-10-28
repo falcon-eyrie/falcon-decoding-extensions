@@ -18,34 +18,46 @@
 // ---------------------------------------------------------------------
 
 #pragma once
-
+#include "dsp/algorithms.hpp"
 #include "iprocessor.hpp"
-#include "featuresdata/featuresdata.hpp"
-#include "multichanneldata/multichanneldata.hpp"
-#include "spikedata/spikedata.hpp"
+#include "columnsdata/columnsdata.hpp"
+#include "timeseriesdata/timeseriesdata.hpp"
 
 class SpikeFeatures : public IProcessor {
   // CONSTRUCTOR and OVERLOADED METHODS
  public:
   SpikeFeatures();
-  void Configure(const GlobalContext &context);
   void CreatePorts() override;
+  void CompleteStreamInfo() override;
+  void Prepare(GlobalContext &context) override;
   void Process(ProcessingContext &context) override;
 
 
   // DATA PORTS
  protected:
-  PortIn<MultiChannelType<double>> *data_in_port_;
-  PortIn<SpikeType> *data_spike_port_;
-  PortOut<FeaturesType<double>> *data_out_port_;
-  const uint32_t MAX_NCHANNELS=384;
+  PortIn<TimeSeriesType<double>> *data_in_port_;
+  PortOut<ColumnsType<double>> *data_out_port_;
 
 
 protected:
- options::Value<YAML::Node, false> channelmap_def_{};
+ options::Value< std::map<std::string, double>, false> channel_pos_{};
+ std::unique_ptr<dsp::algorithms::SpikeDetectorNeuropixels> spike_detector_;
 
+
+ // STATES
+protected:
+ StaticState<double> *threshold_;
+ StaticState<unsigned int> *peak_lifetime_;
+
+ // CONSTANTS
+public:
+ const uint32_t MAX_NCHANNELS=384;
+ const std::string PEAK_LIFETIME = "peak lifetime";
+ const std::string THRESHOLD = "threshold";
+ std::vector<std::string> feature_labels_;
 
 private:
- std::vector<std::tuple<float, float>>* channels_pos_;
+ options::Double initial_threshold_{60.};
+ options::Measurement<unsigned int, false> initial_peak_lifetime_{8, "sample"};
 
 };
