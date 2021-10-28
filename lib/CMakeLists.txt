@@ -1,1 +1,1 @@
-add_subdirectory(decoder)
+add_subdirectory(compressed_decoder_custom)
