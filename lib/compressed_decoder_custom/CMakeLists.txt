@@ -4,7 +4,7 @@ FetchContent_Declare(
             decodelib
 			GIT_REPOSITORY https://bitbucket.org/kloostermannerflab/fklab-compressed-decoder
 			GIT_SHALLOW	ON
-			GIT_TAG 0.4.2
+			GIT_TAG falcon_test
 		)
 message(STATUS "Populating compressed_decoder  ...")
 FetchContent_MakeAvailable(decodelib)
