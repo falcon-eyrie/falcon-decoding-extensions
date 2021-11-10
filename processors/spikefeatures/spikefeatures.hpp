@@ -41,7 +41,7 @@ class SpikeFeatures : public IProcessor {
 
 protected:
  options::Value< std::map<std::string, double>, false> channel_pos_{};
- std::unique_ptr<dsp::algorithms::SpikeDetectorNeuropixels> spike_detector_;
+ std::vector<std::unique_ptr<dsp::algorithms::SpikeDetector>> spike_detectors_;
 
 
  // STATES
@@ -51,13 +51,14 @@ protected:
 
  // CONSTANTS
 public:
- const uint32_t MAX_NCHANNELS=384;
+ const uint32_t MAX_NCHANNELS=385;
  const std::string PEAK_LIFETIME = "peak lifetime";
  const std::string THRESHOLD = "threshold";
  std::vector<std::string> feature_labels_;
+ const uint16_t ngroup_ = 1;
 
 private:
- options::Double initial_threshold_{60.};
- options::Measurement<unsigned int, false> initial_peak_lifetime_{8, "sample"};
+ options::Double initial_threshold_{70.};
+ options::Measurement<unsigned int, false> initial_peak_lifetime_{1, "sample"};
 
 };

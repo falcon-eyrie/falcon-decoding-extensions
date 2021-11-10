@@ -24,7 +24,7 @@ SpikeFeatures::SpikeFeatures() : IProcessor(){
 
   feature_labels_ = {"hardware ts", "depth","amplitude"};
 
-  add_option("channelmap", channel_pos_, "Relation between channel number and depth.", true);
+  add_option("channelmap", channel_pos_, "Relation between channel number and depth.", false);
   add_option(THRESHOLD, initial_threshold_,
              "Spike detection threshold in data units.");
   add_option(PEAK_LIFETIME, initial_peak_lifetime_,
@@ -39,7 +39,7 @@ void SpikeFeatures::CreatePorts(){
 
 
     data_out_port_ = create_output_port<ColumnsType<double>>(
-        "data", ColumnsType<double>::Capabilities(feature_labels_.size()),
+        "data", ColumnsType<double>::Capabilities(feature_labels_.size(), SampleRange(1, 1000)),
          ColumnsType<double>::Parameters(), PortOutPolicy(SlotRange(1)));
 
     threshold_ = create_static_state(THRESHOLD, initial_threshold_(), true,
@@ -50,12 +50,13 @@ void SpikeFeatures::CreatePorts(){
 }
 
 void SpikeFeatures::CompleteStreamInfo() {
-    data_out_port_->streaminfo(0).set_parameters(feature_labels_);
+    data_out_port_->streaminfo(0).set_parameters(ColumnsType<double>::Parameters(feature_labels_, 1000));
 }
 
 void SpikeFeatures::Prepare(GlobalContext &context) {
-  spike_detector_.reset(new dsp::algorithms::SpikeDetectorNeuropixels(
-      initial_threshold_(), initial_peak_lifetime_()));
+    for(uint16_t i=0; i< data_in_port_->streaminfo(0).parameters().ncolumns/ngroup_; i++ ){
+        spike_detectors_.push_back(std::make_unique<dsp::algorithms::SpikeDetector>(ngroup_, initial_threshold_(), initial_peak_lifetime_()));
+    }
 }
 
 
@@ -64,8 +65,6 @@ void SpikeFeatures::Process(ProcessingContext &context) {
     ColumnsType<double>::Data *data_out = nullptr;
 
     while (!context.terminated()) {
-        spike_detector_->set_threshold(threshold_->get());
-        spike_detector_->set_peak_life_time(peak_lifetime_->get());
 
         if (!data_in_port_->slot(0)->RetrieveData(data_in) ){
           break;
@@ -78,18 +77,33 @@ void SpikeFeatures::Process(ProcessingContext &context) {
         // ?? --- Removed because not needed for now
 
         // detect spikes sample by sample and collect each detected spike
-        for (size_t channel = 0; channel < data_in->ncolumns(); ++channel) {
-              spike_detector_->find_spikes(channel, data_in->sample_timestamps(), data_in->begin_column_by_index(channel));
+        unsigned int spike_number = 0;
+        uint16_t d = 0;
 
-        }
+        for (size_t channel = 0; channel < data_in->ncolumns(); channel=channel+ngroup_) {
+            spike_detectors_[d]->set_threshold(threshold_->get());
+            spike_detectors_[d]->set_peak_life_time(peak_lifetime_->get());
 
-        unsigned int i = 0;
-        for(unsigned int j=0; j< spike_detector_->nspikes(); j++){
-            data_out->set_data_sample(i, "hardware ts", spike_detector_->timestamps_detected_spike()[j]);
-            auto channel = data_in->column_labels()[spike_detector_->channels_detected_spike()[j]];
-            data_out->set_data_sample(i, "depth", channel_pos_().at(channel));
-            data_out->set_data_sample(i, "amplitude", spike_detector_->amplitudes_detected_spike()[j]);
-            i++;
+            for (size_t sample = 0; sample < data_in->nsamples();++sample) {
+
+                if (spike_detectors_[d]->is_spike<double *>(
+                        data_in->sample_timestamp(sample),
+                        data_in->begin_sample(sample)+channel)) {
+
+
+                  auto amp = spike_detectors_[d]->amplitudes_detected_spike();
+                  //data_out->set_data_sample(i, "hardware ts", );
+                  auto max_index = std::max_element(amp.begin(),amp.end()) - amp.begin();
+
+                  //auto c_max = data_in->column_labels()[channel+max_index+1];
+                  //data_out->set_data_sample(i, "depth", std::stoi(c_max));
+                  std::vector<double> f= {static_cast<double>(spike_detectors_[d]->timestamp_detected_spike()),static_cast<double>(channel+max_index+1), amp[max_index]};
+                  data_out->set_data_sample(spike_number, f);
+                  LOG(INFO)<< "detected 1 spike: " << amp[max_index]  << " channel: "<< channel+max_index+1 << " - index: " << max_index;
+                  spike_number++;
+                }
+            }
+            d++;
         }
 
         data_out->set_source_timestamp();
