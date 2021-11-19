@@ -38,10 +38,11 @@ class SpikeFeatures : public IProcessor {
   PortIn<TimeSeriesType<double>> *data_in_port_;
   PortOut<ColumnsType<double>> *data_out_port_;
 
-
 protected:
- options::Value< std::map<std::string, double>, false> channel_pos_{};
  std::vector<std::unique_ptr<dsp::algorithms::SpikeDetector>> spike_detectors_;
+
+ size_t nsamples_;
+ size_t ncolumns_;
 
 
  // STATES
@@ -51,7 +52,8 @@ protected:
 
  // CONSTANTS
 public:
- const uint32_t MAX_NCHANNELS=385;
+ const uint32_t MAX_NCHANNELS=384;
+ const uint32_t MAX_NSPIKES=100;
  const std::string PEAK_LIFETIME = "peak lifetime";
  const std::string THRESHOLD = "threshold";
  std::vector<std::string> feature_labels_;
@@ -60,5 +62,6 @@ public:
 private:
  options::Double initial_threshold_{70.};
  options::Measurement<unsigned int, false> initial_peak_lifetime_{1, "sample"};
-
+ options::Value< std::map<std::string, double>, false> channel_pos_{};
+ options::Bool invert_signal_{true};
 };

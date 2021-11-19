@@ -30,6 +30,9 @@ SpikeFeatures::SpikeFeatures() : IProcessor(){
   add_option(PEAK_LIFETIME, initial_peak_lifetime_,
              "Peak life time in samples");
 
+  add_option("invert_signal", invert_signal_,
+             "invert a signal to detect negative spikes");
+
 }
 
 void SpikeFeatures::CreatePorts(){
@@ -51,12 +54,17 @@ void SpikeFeatures::CreatePorts(){
 
 void SpikeFeatures::CompleteStreamInfo() {
     data_out_port_->streaminfo(0).set_parameters(ColumnsType<double>::Parameters(feature_labels_, 1000));
+
+    nsamples_= data_in_port_->slot(0)->streaminfo().parameters().nsamples;
+    ncolumns_ = data_in_port_->slot(0)->streaminfo().parameters().ncolumns;
 }
 
 void SpikeFeatures::Prepare(GlobalContext &context) {
     for(uint16_t i=0; i< data_in_port_->streaminfo(0).parameters().ncolumns/ngroup_; i++ ){
-        spike_detectors_.push_back(std::make_unique<dsp::algorithms::SpikeDetector>(ngroup_, initial_threshold_(), initial_peak_lifetime_()));
+        spike_detectors_.push_back(std::make_unique<dsp::algorithms::SpikeDetector>(ngroup_, initial_threshold_(),
+                                                                                    initial_peak_lifetime_(), invert_signal_()));
     }
+
 }
 
 
@@ -71,10 +79,6 @@ void SpikeFeatures::Process(ProcessingContext &context) {
         }
         // claim output data buckets
         data_out = data_out_port_->slot(0)->ClaimData(false);
-
-
-        // if invert signal
-        // ?? --- Removed because not needed for now
 
         // detect spikes sample by sample and collect each detected spike
         unsigned int spike_number = 0;
@@ -99,7 +103,7 @@ void SpikeFeatures::Process(ProcessingContext &context) {
                   //data_out->set_data_sample(i, "depth", std::stoi(c_max));
                   std::vector<double> f= {static_cast<double>(spike_detectors_[d]->timestamp_detected_spike()),static_cast<double>(channel+max_index+1), amp[max_index]};
                   data_out->set_data_sample(spike_number, f);
-                  LOG(INFO)<< "detected 1 spike: " << amp[max_index]  << " channel: "<< channel+max_index+1 << " - index: " << max_index;
+                  LOG(INFO)<< "detected 1 spike: " << amp[max_index]  << " channel: "<< channel+max_index ;
                   spike_number++;
                 }
             }
