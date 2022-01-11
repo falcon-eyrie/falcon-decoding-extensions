@@ -41,9 +41,6 @@ class SpikeFeatures : public IProcessor {
 protected:
  std::vector<std::unique_ptr<dsp::algorithms::SpikeDetector>> spike_detectors_;
 
- size_t nsamples_;
- size_t ncolumns_;
-
 
  // STATES
 protected:
