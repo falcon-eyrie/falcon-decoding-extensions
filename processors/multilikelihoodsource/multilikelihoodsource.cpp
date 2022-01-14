@@ -41,7 +41,7 @@ void MultiLikelihoodSource::CreatePorts() {
       PortInPolicy(SlotRange(0, MAX_NCHANNELS)));
 
   data_out_port_ = create_output_port<ColumnsType<double>>(
-      "Logl", ColumnsType<double>::Parameters({"Logl"}),
+      "data", ColumnsType<double>::Parameters({"logL"}),
       PortOutPolicy(SlotRange(0, 1)));
 }
 
@@ -51,12 +51,16 @@ void MultiLikelihoodSource::CompleteStreamInfo() {
 
   for (s_ = 0; s_ < nslots_; ++s_) {
       auto stream_name = data_in_port_->prototype(s_).streamname();
+      if (not path_exists(path_ + "/" + stream_name + ".hdf5")){
+              throw ProcessingConfigureError(". The path for the model does not exists: " + path_, name());
+      }
       likelihoods_[stream_name] = PoissonLikelihood::load_from_hdf5( path_ + "/" + stream_name + ".hdf5");
   }
-  grid_size_ = likelihoods_.begin()->second->ndim_stimulus();
+  grid_size_ = likelihoods_.begin()->second->grid().size();
 
-  data_out_port_->streaminfo(0).set_parameters(ColumnsType<double>::Parameters({"Logl"}, grid_size_));
+  data_out_port_->streaminfo(0).set_parameters(ColumnsType<double>::Parameters({"logL"}, grid_size_, data_in_port_->prototype(0).streamname()));
   data_out_port_->streaminfo(0).set_stream_rate(data_in_port_->streaminfo(0).stream_rate());
+
 }
 
 void MultiLikelihoodSource::Process(ProcessingContext &context){
