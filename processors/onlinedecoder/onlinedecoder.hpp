@@ -1,4 +1,4 @@
-// ---------------------------------------------------------------------
+﻿// ---------------------------------------------------------------------
 // This file is part of falcon-core.
 //
 // Copyright (C) 2021-now Neuro-Electronics Research Flanders
@@ -37,24 +37,18 @@ class OnlineDecoder : public IProcessor{
     // VARIABLES
    protected:
     unsigned int grid_size_;
-    std::vector<double> prior_;
     std::unique_ptr<Decoder>  decoder_;
-
+    unsigned int s_;
+    SlotType nslots_;
 
     // DATA PORTS
    protected:
     PortIn<ColumnsType<double>> *data_in_port_;
     PortOut<ColumnsType<double>> *data_out_port_; //2d map posterior values
-    //ReadableObjectState<Decoder> *shared_decoder_;
-
-
     // OPTIONS
    protected:
     options::Bool normalize_{true};
     options::String model_path_{};
     options::String model_name_{};
-
-    int MAX_MAP_WIDTH = 20;
-    int MAX_NSOURCES = 4;
 
 };

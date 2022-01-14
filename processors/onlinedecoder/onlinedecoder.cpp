@@ -42,32 +42,26 @@ void OnlineDecoder::CreatePorts(){
                                                             PortInPolicy(SlotRange(0, decoder_->nsources())));
 
     data_out_port_ = create_output_port<ColumnsType<double>>("data", ColumnsType<double>::Parameters({"posterior likelihood"},
-                                                                                                        decoder_->grid_size()),
-
+                                                             decoder_->grid_size()),
                                                              PortOutPolicy());
-
-    //shared_decoder_ = create_readable_shared_object(
-    //            "decoder", *decoder.get(), Permission::READ);
 }
 
 void OnlineDecoder::CompleteStreamInfo() {
-    //grid_size_ = shared_decoder_->get().grid_size();
     grid_size_ = decoder_->grid_size();
+    nslots_ = data_in_port_->number_of_slots();
 
-    data_out_port_->streaminfo(0).set_stream_rate(
-                data_in_port_->streaminfo(0).stream_rate());
+    data_out_port_->streaminfo(0).set_stream_rate(data_in_port_->streaminfo(0).stream_rate());
 
-    for (int index = 0; index <  data_in_port_->number_of_slots(); ++index) {
-        if(data_in_port_->prototype(index).nsamples() != grid_size_){
-            throw ProcessingStreamInfoError(". the stimulus grid size does not match between the likelihood sent in input "
+    for (s_ = 0; s_ <  nslots_; ++s_) {
+        if(data_in_port_->prototype(s_).nsamples() != grid_size_){
+            throw ProcessingStreamInfoError(". the stimulus grid size does not match between the likelihood size sent in input "
                                             "and the decoder model used by this processor.", name());
         }
     }
 }
 
 void OnlineDecoder::Process(ProcessingContext &context){
-    auto nslots = data_in_port_->number_of_slots();
-    int index = 0;
+
     ColumnsType<double>::Data* data_in = nullptr;
     ColumnsType<double>::Data *data_out = nullptr;
 
@@ -76,10 +70,8 @@ void OnlineDecoder::Process(ProcessingContext &context){
 
     while (!context.terminated()) {
 
-        // Log in a vector all logL for each sources
-
-        for (index = 0; index < nslots; ++index) {
-            if (!data_in_port_->slot(index)->RetrieveData(data_in)) {
+        for (s_ = 0; s_ < nslots_; ++s_) {
+            if (!data_in_port_->slot(s_)->RetrieveData(data_in)) {
                 break;
             }
 
@@ -87,18 +79,18 @@ void OnlineDecoder::Process(ProcessingContext &context){
             std::transform(logL, logL+grid_size_, data_in->data().begin(),
                            data_in->data().begin(), std::plus<double>());
 
-            data_in_port_->slot(index)->ReleaseData();
+            data_in_port_->slot(s_)->ReleaseData();
         }
 
-        //shared_decoder_->get().compute_posterior(logL, 0, normalize_()); //0 because union are not supported in online decodig
-        decoder_->compute_posterior(logL, 0, normalize_());
+        decoder_->compute_posterior(logL, 0, normalize_()); //0 because union are not supported in online decoding
 
         data_out = data_out_port_->slot(0)->ClaimData(false);
-        data_out->CloneTimestamps(*data_in);
+
+        data_out->source_timestamp();
+        // Hardware timestamps that makes sense here ?
 
         std::vector<double> out(logL, logL + grid_size_);
         data_out->set_data_column("posterior likelihood", out);
-        // publish and release data
         data_out_port_->slot(0)->PublishData();
     }
 
