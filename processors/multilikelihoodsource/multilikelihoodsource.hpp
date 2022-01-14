@@ -20,9 +20,7 @@
 
 #include "iprocessor.hpp"
 #include "columnsdata/columnsdata.hpp"
-#include "timeseriesdata/timeseriesdata.hpp"
 #include "compressed_decoder_custom/compressed_decoder_custom.hpp"
-#include "recording_utilities/channellist.hpp"
 
 class MultiLikelihoodSource : public IProcessor{
     // CONSTRUCTOR and OVERLOADED METHODS
@@ -33,27 +31,26 @@ class MultiLikelihoodSource : public IProcessor{
     void CompleteStreamInfo() override;
     void Process(ProcessingContext &context) override;
 
-
     // VARIABLES
    protected:
    std::map<std::string, std::shared_ptr<PoissonLikelihood>> likelihoods_;
-   int grid_size_;
-   const int MAX_NCHANNELS=383;
+   unsigned int grid_size_;
    std::string path_;
+   unsigned int s_;
+   SlotType nslots_;
 
     // DATA PORTS
    protected:
     PortIn<ColumnsType<double>> *data_in_port_;
     PortOut<ColumnsType<double>> *data_out_port_;
 
-    //FollowerState<std::shared_ptr<Decoder> > *shared_decoder_;
-    std::shared_ptr<Decoder> decoder_; // ideally should be remove in favor of the shared_decoder_
-
     // OPTIONS
    protected:
     options::Double delta_t_{20};
-    options::Value<ChannelMap, false> channelmap_;
     options::String model_path_{};
-    options::String model_name_{};
+
+   // CONSTANT
+   protected:
+    const int MAX_NCHANNELS=383;
 
 };

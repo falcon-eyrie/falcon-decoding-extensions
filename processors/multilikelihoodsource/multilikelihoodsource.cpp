@@ -22,9 +22,7 @@
 
 MultiLikelihoodSource::MultiLikelihoodSource(): IProcessor(){
     add_option("decode ripple bin", delta_t_, "other called delta_t");
-    add_option("channelmap", channelmap_, "Mapping of columns in different datastreams.", true);
-    add_option("decoding model/path", model_path_, "path of the hdf5 decoding model compute offline.", true); // ideally should be remove to use shared object
-    add_option("decoding model/name", model_name_, "name of the hdf5 decoding model compute offline.", true); // ideally should be remove to use shared object
+    add_option("decoding model/path", model_path_, "path of the hdf5 decoding model compute offline.", true);
 }
 
 void MultiLikelihoodSource::Configure(const GlobalContext &context){
@@ -37,27 +35,29 @@ void MultiLikelihoodSource::Configure(const GlobalContext &context){
 
 void MultiLikelihoodSource::CreatePorts() {
 
-  std::vector<std::string> feature_labels({"hardware ts", "depth","amplitude", "slope"});
+  std::vector<std::string> feature_labels({"hardware ts","depth","amplitude","slope"}); // Don't think the hardware ts should be part of the feature ??
+
   data_in_port_ = create_input_port<ColumnsType<double>>(
-      "features",
       ColumnsType<double>::Capabilities(feature_labels),
       PortInPolicy(SlotRange(0, MAX_NCHANNELS)));
 
   data_out_port_ = create_output_port<ColumnsType<double>>(
       "Logl", ColumnsType<double>::Parameters({"Logl"}),
-      PortOutPolicy(SlotRange(1)));
+      PortOutPolicy(SlotRange(0, 1)));
 }
 
 void MultiLikelihoodSource::CompleteStreamInfo() {
-  data_out_port_->streaminfo(0).set_parameters(
-            ColumnsType<double>::Parameters({"Logl"}, grid_size_));  // 1 columns {"Logl"}, and N samples = N linearized position bins (set in the trained model)
-  data_out_port_->streaminfo(0).set_stream_rate(data_in_port_->streaminfo(0).stream_rate());
 
-  for (unsigned int s = 0; s < data_in_port_->number_of_slots(); ++s) {
-      auto stream_name = data_in_port_->prototype(s).streamname() + ".hdf5";
-      likelihoods_[stream_name] = PoissonLikelihood::load_from_hdf5(stream_name, path_);
+  nslots_ = data_in_port_->number_of_slots();
+
+  for (s_ = 0; s_ < nslots_; ++s_) {
+      auto stream_name = data_in_port_->prototype(s_).streamname();
+      likelihoods_[stream_name] = PoissonLikelihood::load_from_hdf5(stream_name+ ".hdf5", path_);
   }
   grid_size_ = likelihoods_.begin()->second->ndim_stimulus();
+
+  data_out_port_->streaminfo(0).set_parameters(ColumnsType<double>::Parameters({"Logl"}, grid_size_));
+  data_out_port_->streaminfo(0).set_stream_rate(data_in_port_->streaminfo(0).stream_rate());
 }
 
 void MultiLikelihoodSource::Process(ProcessingContext &context){
@@ -65,23 +65,26 @@ void MultiLikelihoodSource::Process(ProcessingContext &context){
     ColumnsType<double>::Data *data_out = nullptr;
 
     while (!context.terminated()) {
-        double result[grid_size_];
+        double result[grid_size_]; // improve this step once the decoding lib has been refactor to use iterator
         std::fill_n(result, grid_size_, 0);
 
-        for (unsigned int s = 0; s < data_in_port_->number_of_slots(); ++s) {
+        for (s_ = 0; s_ < nslots_; ++s_) {
 
-            if (!data_in_port_->slot(0)->RetrieveData(data_in)) {
+            if (!data_in_port_->slot(s_)->RetrieveData(data_in)) {
               break;
             }
 
-            data_out = data_out_port_->slot(0)->ClaimData(false);
-            double event[data_out->ncolumns()*data_out->nsamples()];
-            std::copy(data_out->data().begin(), data_out->data().end(), event);
+            double event[data_in->ncolumns()*data_in->nsamples()];  // improve this step once the decoding lib has been refactor to use iterator
+            std::copy(data_in->data().begin(), data_in->data().end(), event);
+
             likelihoods_[data_in->streamname()]->logL(event, data_in->nsamples(), delta_t_(), result );
+
+            data_in_port_->slot(s_)->ReleaseData();
         }
 
-        std::vector<double> out(result, result + grid_size_);
-         // Output needed = logL being the addition of logL from each sources
+
+        data_out = data_out_port_->slot(0)->ClaimData(false);
+        std::vector<double> out(result, result + grid_size_); // improve this step once the decoding lib has been refactor to use iterator
         data_out->set_data_column(0, out);
         data_out_port_->slot(0)->PublishData();
     }
