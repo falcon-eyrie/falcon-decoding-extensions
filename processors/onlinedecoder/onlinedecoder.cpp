@@ -21,20 +21,17 @@
 
 OnlineDecoder::OnlineDecoder() : IProcessor(){
     add_option("normalize", normalize_, "enable likelihood normalization");
-    add_option("decoding model/path", model_path_, "path of the hdf5 decoding model compute offline.", true);
-    add_option("decoding model/name", model_name_, "name of the hdf5 decoding model compute offline.", true);
-
+    add_option("decoding model path", model_path_, "path of the hdf5 decoding model compute offline.", true);
 }
 void OnlineDecoder::Configure(const GlobalContext &context){
 
-    auto full_model_path = context.resolve_path(model_path_());
-    LOG(INFO) << "Construct model in path: " << full_model_path;
-    std::string full_path = full_model_path+ "/" + model_name_();
-    if (not path_exists(full_path)){
-            throw ProcessingConfigureError(". The path for the model does not exists: " + full_path, name());
+    auto path = context.resolve_path(model_path_());
+    LOG(INFO) << "Construct model in path: " << path;
+    if (not path_exists(path)){
+            throw ProcessingConfigureError(". The path for the model does not exists: " + path, name());
     }
 
-    decoder_ = Decoder::load_from_hdf5(model_name_(),full_model_path);
+    decoder_ = Decoder::load_from_hdf5(path);
 }
 
 void OnlineDecoder::CreatePorts(){

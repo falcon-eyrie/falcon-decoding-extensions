@@ -49,6 +49,4 @@ class OnlineDecoder : public IProcessor{
    protected:
     options::Bool normalize_{true};
     options::String model_path_{};
-    options::String model_name_{};
-
 };
