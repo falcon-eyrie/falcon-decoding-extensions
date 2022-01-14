@@ -22,12 +22,11 @@
 
 MultiLikelihoodSource::MultiLikelihoodSource(): IProcessor(){
     add_option("decode ripple bin", delta_t_, "other called delta_t");
-    add_option("decoding model/path", model_path_, "path of the hdf5 decoding model compute offline.", true);
+    add_option("decoding model path", model_path_, "path of the hdf5 decoding model compute offline.", true);
 }
 
 void MultiLikelihoodSource::Configure(const GlobalContext &context){
     path_ = context.resolve_path(model_path_());
-    LOG(INFO) << "Construct model in path: " << path_;
     if (not path_exists(path_)){
             throw ProcessingConfigureError(". The path for the model does not exists: " + path_, name());
     }
@@ -52,7 +51,7 @@ void MultiLikelihoodSource::CompleteStreamInfo() {
 
   for (s_ = 0; s_ < nslots_; ++s_) {
       auto stream_name = data_in_port_->prototype(s_).streamname();
-      likelihoods_[stream_name] = PoissonLikelihood::load_from_hdf5(stream_name+ ".hdf5", path_);
+      likelihoods_[stream_name] = PoissonLikelihood::load_from_hdf5( path_ + "/" + stream_name + ".hdf5");
   }
   grid_size_ = likelihoods_.begin()->second->ndim_stimulus();
 
@@ -73,7 +72,6 @@ void MultiLikelihoodSource::Process(ProcessingContext &context){
             if (!data_in_port_->slot(s_)->RetrieveData(data_in)) {
               break;
             }
-
             double event[data_in->ncolumns()*data_in->nsamples()];  // improve this step once the decoding lib has been refactor to use iterator
             std::copy(data_in->data().begin(), data_in->data().end(), event);
 
