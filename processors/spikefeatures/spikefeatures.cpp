@@ -22,7 +22,7 @@
 
 SpikeFeatures::SpikeFeatures() : IProcessor(){
 
-    feature_labels_ = {"hardware ts", "depth","amplitude", "slope"};
+    feature_labels_ = {"depth","amplitude", "slope"};
 
     //add_option("channelmap", channel_pos_, "Relation between channel number and depth.", false);
 
@@ -118,7 +118,7 @@ void SpikeFeatures::Process(ProcessingContext &context) {
                     auto amp = spike_detectors_[k]->amplitudes_detected_spike();
                     auto max_index =std::max_element(amp.begin(), amp.end()) - amp.begin();
                     std::string channel_label = data_in->labels()[static_cast<double>(max_index)];
-                    data_out->set_data_sample(spike_number, "hardware ts", static_cast<double>(spike_detectors_[k]->timestamp_detected_spike()));
+                    //data_out->set_data_sample(spike_number, "hardware ts", static_cast<double>(spike_detectors_[k]->timestamp_detected_spike()));
                     data_out->set_data_sample(spike_number, "depth", std::stod(channel_label));  // transform the channel label from string to double
                     data_out->set_data_sample(spike_number, "amplitude", amp[max_index]);
                     data_out->set_data_sample(spike_number, "slope",  spike_detectors_[k]->slopes_detected_spike()[max_index]);
