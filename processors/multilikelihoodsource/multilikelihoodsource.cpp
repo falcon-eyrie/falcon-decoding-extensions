@@ -34,7 +34,7 @@ void MultiLikelihoodSource::Configure(const GlobalContext &context){
 
 void MultiLikelihoodSource::CreatePorts() {
 
-  std::vector<std::string> feature_labels({"hardware ts","depth","amplitude","slope"}); // Don't think the hardware ts should be part of the feature ??
+  std::vector<std::string> feature_labels({"depth","amplitude","slope"});
 
   data_in_port_ = create_input_port<ColumnsType<double>>(
       ColumnsType<double>::Capabilities(feature_labels),
