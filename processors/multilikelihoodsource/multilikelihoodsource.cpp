@@ -50,7 +50,7 @@ void MultiLikelihoodSource::CompleteStreamInfo() {
   nslots_ = data_in_port_->number_of_slots();
 
   for (s_ = 0; s_ < nslots_; ++s_) {
-      auto stream_name = data_in_port_->prototype(s_).streamname();
+      auto stream_name = data_in_port_->streaminfo(s_).stream_name();
       if (not path_exists(path_ + "/" + stream_name + ".hdf5")){
               throw ProcessingConfigureError(". The path for the model does not exists: " + path_, name());
       }
@@ -58,7 +58,7 @@ void MultiLikelihoodSource::CompleteStreamInfo() {
   }
   grid_size_ = likelihoods_.begin()->second->grid().size();
 
-  data_out_port_->streaminfo(0).set_parameters(ColumnsType<double>::Parameters({"logL"}, grid_size_, data_in_port_->prototype(0).streamname()));
+  data_out_port_->streaminfo(0).set_parameters(ColumnsType<double>::Parameters({"logL"}, grid_size_));
   data_out_port_->streaminfo(0).set_stream_rate(data_in_port_->streaminfo(0).stream_rate());
 
 }
@@ -76,10 +76,11 @@ void MultiLikelihoodSource::Process(ProcessingContext &context){
             if (!data_in_port_->slot(s_)->RetrieveData(data_in)) {
               break;
             }
+
             double event[data_in->ncolumns()*data_in->nsamples()];  // improve this step once the decoding lib has been refactor to use iterator
             std::copy(data_in->data().begin(), data_in->data().end(), event);
 
-            likelihoods_[data_in->streamname()]->logL(event, data_in->nsamples(), delta_t_(), result );
+            likelihoods_[data_in_port_->streaminfo(s_).stream_name()]->logL(event, data_in->nsamples(), delta_t_(), result );
 
             data_in_port_->slot(s_)->ReleaseData();
         }

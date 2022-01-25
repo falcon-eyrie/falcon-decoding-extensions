@@ -47,7 +47,7 @@ void OnlineDecoder::CompleteStreamInfo() {
     grid_size_ = decoder_->grid_size();
     nslots_ = data_in_port_->number_of_slots();
 
-    data_out_port_->streaminfo(0).set_stream_rate(data_in_port_->streaminfo(0).stream_rate());
+    data_out_port_->streaminfo(0).set_stream_parameters(data_in_port_->streaminfo(0));
 
     for (s_ = 0; s_ <  nslots_; ++s_) {
         if(data_in_port_->prototype(s_).nsamples() != grid_size_){
