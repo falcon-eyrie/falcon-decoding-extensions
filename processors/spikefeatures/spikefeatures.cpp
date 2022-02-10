@@ -22,9 +22,9 @@
 
 SpikeFeatures::SpikeFeatures() : IProcessor(){
 
-    feature_labels_ = {"depth","amplitude", "slope"};
+    add_option("features", features_, "Selection of features to compute.", true);
 
-    //add_option("channelmap", channel_pos_, "Relation between channel number and depth.", false);
+    add_option("channelmap", channel_pos_, "Relation between channel number and depth.");
 
     add_option(THRESHOLD, initial_threshold_,
                "Spike detection threshold in data units.");
@@ -36,6 +36,33 @@ SpikeFeatures::SpikeFeatures() : IProcessor(){
 
 }
 
+void SpikeFeatures::Configure(const GlobalContext &context){
+    features_labels_ = {};
+    default_features_ = YAML::Load( "{ "
+                                        "amplitude: false,"
+                                        "slope: false,"
+                                        "channel index: false,"
+                                        "depth: false"
+                                    "}");
+
+
+    for(auto label: features_()){
+
+        if (!default_features_[label]){
+           throw ProcessingConfigureError("The " + label + " is not implemented.", name());
+        }
+
+        default_features_[label] = true;
+        features_labels_.push_back(label);
+    }
+
+    if(default_features_["depth"].as<bool>() and channel_pos_().size() == 0){
+        throw  ProcessingConfigureError("If the depth feature is selected, the channelmap option "
+                                        "needs to give the mapping between channel label and depth.", name());
+
+    }
+}
+
 void SpikeFeatures::CreatePorts(){
     data_in_port_ = create_input_port<TimeSeriesType<double>>(
                     TimeSeriesType<double>::Capabilities(ChannelRange(1, MAX_NCHANNELS)),
@@ -43,7 +70,7 @@ void SpikeFeatures::CreatePorts(){
 
 
     data_out_port_ = create_output_port<ColumnsType<double>>(
-                     ColumnsType<double>::Parameters(feature_labels_, 1000),
+                     ColumnsType<double>::Parameters(features_labels_, MAX_NSPIKES),
                      PortOutPolicy(SlotRange(1, MAX_NCHANNELS)));
 
     threshold_ = create_static_state(THRESHOLD, initial_threshold_(), true,
@@ -65,27 +92,31 @@ void SpikeFeatures::CompleteStreamInfo() {
         throw ProcessingStreamInfoError(err_msg, name());
     }
 
-    for (int k = 0; k < data_in_port_->number_of_slots(); ++k) {
-        data_out_port_->streaminfo(k).set_stream_parameters(data_in_port_->streaminfo(k));
+    for (s_ = 0; s_ < data_in_port_->number_of_slots(); ++s_) {
+        data_out_port_->streaminfo(s_).set_stream_parameters(data_in_port_->streaminfo(s_));
 
-        data_out_port_->streaminfo(k).set_parameters(
-                    ColumnsType<double>::Parameters(feature_labels_, 1000));
+        data_out_port_->streaminfo(s_).set_parameters(
+                    ColumnsType<double>::Parameters(features_labels_, MAX_NSPIKES));
     }
 
 }
 
 void SpikeFeatures::Prepare(GlobalContext &context) {
     // Create an independent spike detector by data stream input
-    for (int k = 0; k < data_in_port_->number_of_slots(); ++k) {
+    spike_detectors_.clear();
+
+    for (s_ = 0; s_ < data_in_port_->number_of_slots(); ++s_) {
 
         if(invert_signal_()){
             spike_detectors_.push_back(
-                        std::make_unique<dsp::algorithms::SpikeDetector>(data_in_port_->prototype(k).ncolumns(), initial_threshold_(),
+                        std::make_unique<dsp::algorithms::SpikeDetector>(data_in_port_->prototype(s_).ncolumns(),
+                                                                         initial_threshold_(),
                                                                          initial_peak_lifetime_(),
                                                                          dsp::algorithms::SpikeDetectionSign::DOWN));
         }else{
             spike_detectors_.push_back(
-                        std::make_unique<dsp::algorithms::SpikeDetector>(data_in_port_->prototype(k).ncolumns(), initial_threshold_(),
+                        std::make_unique<dsp::algorithms::SpikeDetector>(data_in_port_->prototype(s_).ncolumns(),
+                                                                         initial_threshold_(),
                                                                          initial_peak_lifetime_(),
                                                                          dsp::algorithms::SpikeDetectionSign::UP));
         }
@@ -96,44 +127,67 @@ void SpikeFeatures::Prepare(GlobalContext &context) {
 void SpikeFeatures::Process(ProcessingContext &context) {
     TimeSeriesType<double>::Data *data_in = nullptr;
     ColumnsType<double>::Data *data_out = nullptr;
+    std::string channel_label;
+    std::vector<double> amp;
+    double max_index;
+    std::string feature_str;
+    size_t sample = 0;
 
     while (!context.terminated()) {
-        for (int k = 0; k < data_in_port_->number_of_slots(); ++k) {
-            if (!data_in_port_->slot(k)->RetrieveData(data_in) ){
+        for (s_ = 0; s_ < data_in_port_->number_of_slots(); ++s_) {
+
+            if (!data_in_port_->slot(s_)->RetrieveData(data_in) ){
                 break;
             }
             // claim output data buckets
-            data_out = data_out_port_->slot(k)->ClaimData(false);
-            spike_detectors_[k]->set_threshold(threshold_->get());
-            spike_detectors_[k]->set_peak_life_time(peak_lifetime_->get());
+            data_out = data_out_port_->slot(s_)->ClaimData(false);
+            spike_detectors_[s_]->set_threshold(threshold_->get());
+            spike_detectors_[s_]->set_peak_life_time(peak_lifetime_->get());
 
             unsigned int spike_number = 0;
-            for (size_t sample = 0; sample < data_in->nsamples();++sample) {
+            for (sample = 0; sample < data_in->nsamples();++sample) {
 
-                if (spike_detectors_[k]->is_spike<double *>(
+                if (spike_detectors_[s_]->is_spike<double *>(
                             data_in->sample_timestamp(sample),
                             data_in->begin_sample(sample))) {
 
-                    auto amp = spike_detectors_[k]->amplitudes_detected_spike();
-                    auto max_index =std::max_element(amp.begin(), amp.end()) - amp.begin();
-                    std::string channel_label = data_in->labels()[static_cast<double>(max_index)];
-                    //data_out->set_data_sample(spike_number, "hardware ts", static_cast<double>(spike_detectors_[k]->timestamp_detected_spike()));
-                    data_out->set_data_sample(spike_number, "depth", std::stod(channel_label));  // transform the channel label from string to double
-                    data_out->set_data_sample(spike_number, "amplitude", amp[max_index]);
-                    data_out->set_data_sample(spike_number, "slope",  spike_detectors_[k]->slopes_detected_spike()[max_index]);
+                    amp = spike_detectors_[s_]->amplitudes_detected_spike();
+                    max_index = std::max_element(amp.begin(), amp.end()) - amp.begin();
+                    channel_label = data_in->labels()[static_cast<double>(max_index)];
 
+                    feature_str = "(";
+                    if(default_features_["channel index"].as<bool>()){
+                        data_out->set_data_sample(spike_number, "channel index", std::stod(channel_label));
+                        feature_str += "channel index: " + channel_label;
+                    }
 
-                    LOG(INFO)<< "detected 1 spike: " << amp[max_index]  << " channel: "<< channel_label ;
+                    if(default_features_["amplitude"].as<bool>()){
+                         data_out->set_data_sample(spike_number, "amplitude", amp[max_index]);
+                         feature_str += "amplitude: " + std::to_string(data_out->data_sample(spike_number, "amplitude"));
+                    }
+
+                    if(default_features_["slope"].as<bool>()){
+                        data_out->set_data_sample(spike_number, "slope",  spike_detectors_[s_]->slopes_detected_spike()[max_index]);
+                        feature_str += "slope: " + std::to_string(data_out->data_sample(spike_number, "slope"));
+                    }
+
+                    if(default_features_["depth"].as<bool>()){
+                        data_out->set_data_sample(spike_number, "depth",  channel_pos_().at(channel_label));
+                        feature_str += "depth: " + std::to_string(data_out->data_sample(spike_number, "depth"));
+                    }
+
+                    LOG(DEBUG)<< "Spike detected : " + feature_str + ")";
                     spike_number++;
                 }
             }
 
+            data_out->set_nreal_samples(spike_number);
             data_out->set_source_timestamp();
             data_out->set_hardware_timestamp(data_in->hardware_timestamp());
 
             // publish and release data
-            data_out_port_->slot(k)->PublishData();
-            data_in_port_->slot(k)->ReleaseData();
+            data_out_port_->slot(s_)->PublishData();
+            data_in_port_->slot(s_)->ReleaseData();
         }
     }
 }

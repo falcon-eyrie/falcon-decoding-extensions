@@ -27,11 +27,11 @@ class SpikeFeatures : public IProcessor {
   // CONSTRUCTOR and OVERLOADED METHODS
  public:
   SpikeFeatures();
+  void Configure(const GlobalContext &context) override;
   void CreatePorts() override;
   void CompleteStreamInfo() override;
   void Prepare(GlobalContext &context) override;
   void Process(ProcessingContext &context) override;
-
 
   // DATA PORTS
  protected:
@@ -53,12 +53,14 @@ public:
  const uint32_t MAX_NSPIKES=100;
  const std::string PEAK_LIFETIME = "peak lifetime";
  const std::string THRESHOLD = "threshold";
- std::vector<std::string> feature_labels_;
- const uint16_t ngroup_ = 1;
+ std::vector<std::string> features_labels_;
+ YAML::Node default_features_;
+ int s_ = 0;
 
 private:
  options::Double initial_threshold_{70.};
  options::Measurement<unsigned int, false> initial_peak_lifetime_{1, "sample"};
- options::Value< std::map<std::string, double>, false> channel_pos_{};
+ options::Value<std::vector<std::string>, false> features_{};
+ options::Value<std::map<std::string, double>, false> channel_pos_{};
  options::Bool invert_signal_{true};
 };
