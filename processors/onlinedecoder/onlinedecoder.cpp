@@ -25,7 +25,7 @@ OnlineDecoder::OnlineDecoder() : IProcessor(){
 }
 void OnlineDecoder::Configure(const GlobalContext &context){
 
-    auto path = context.resolve_path(model_path_());
+    auto path = context.resolve_path(model_path_())+"/decoder.hdf5";
     LOG(INFO) << "Construct model in path: " << path;
     if (not path_exists(path)){
             throw ProcessingConfigureError(". The path for the model does not exists: " + path, name());
@@ -61,34 +61,37 @@ void OnlineDecoder::Process(ProcessingContext &context){
 
     ColumnsType<double>::Data* data_in = nullptr;
     ColumnsType<double>::Data *data_out = nullptr;
+    uint64_t hardware_ts;
 
-    double logL[grid_size_];
-    std::fill_n(logL, grid_size_, 0);
+    std::vector<double> logL(grid_size_);
+
 
     while (!context.terminated()) {
-
+        std::fill(logL.begin(), logL.end(), 0);
         for (s_ = 0; s_ < nslots_; ++s_) {
             if (!data_in_port_->slot(s_)->RetrieveData(data_in)) {
                 break;
             }
 
             // Merge all logL sources by summation
-            std::transform(logL, logL+grid_size_, data_in->data().begin(),
-                           data_in->data().begin(), std::plus<double>());
+            std::transform(logL.begin(), logL.end(), data_in->data().begin(),
+                           logL.begin(), std::plus<double>());
+
+            if(s_==0){
+                hardware_ts = data_in->hardware_timestamp();
+            }
 
             data_in_port_->slot(s_)->ReleaseData();
-        }
 
-        decoder_->compute_posterior(logL, 0, normalize_()); //0 because union are not supported in online decoding
+        }
+        decoder_->compute_posterior(logL.data(), 0, normalize_()); //0 because union are not supported in online decoding
 
         data_out = data_out_port_->slot(0)->ClaimData(false);
-
-        data_out->source_timestamp();
-        // Hardware timestamps that makes sense here ?
-
-        std::vector<double> out(logL, logL + grid_size_);
-        data_out->set_data_column("posterior likelihood", out);
+        data_out->set_hardware_timestamp(hardware_ts);
+        data_out->set_source_timestamp();
+        data_out->set_data_column("posterior likelihood", logL);
         data_out_port_->slot(0)->PublishData();
+
     }
 
 }

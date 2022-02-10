@@ -34,10 +34,8 @@ void MultiLikelihoodSource::Configure(const GlobalContext &context){
 
 void MultiLikelihoodSource::CreatePorts() {
 
-  std::vector<std::string> feature_labels({"depth","amplitude","slope"});
-
   data_in_port_ = create_input_port<ColumnsType<double>>(
-      ColumnsType<double>::Capabilities(feature_labels),
+      ColumnsType<double>::Capabilities(ChannelRange(1, std::numeric_limits<uint32_t>::max())),
       PortInPolicy(SlotRange(0, MAX_NCHANNELS)));
 
   data_out_port_ = create_output_port<ColumnsType<double>>(
@@ -52,10 +50,20 @@ void MultiLikelihoodSource::CompleteStreamInfo() {
   for (s_ = 0; s_ < nslots_; ++s_) {
       auto stream_name = data_in_port_->streaminfo(s_).stream_name();
       if (not path_exists(path_ + "/" + stream_name + ".hdf5")){
-              throw ProcessingConfigureError(". The path for the model does not exists: " + path_, name());
+          throw ProcessingConfigureError(". The path for the model does not exists: " + path_, name());
       }
       likelihoods_[stream_name] = PoissonLikelihood::load_from_hdf5( path_ + "/" + stream_name + ".hdf5");
+
+      if(data_in_port_->prototype(s_).labels().size() != likelihoods_[stream_name]->ndim_events()){
+          throw ProcessingConfigureError(". The event dimension ("
+                                         + std::to_string(data_in_port_->prototype(0).labels().size()) +
+                                         ") does not match with the event dimension ("
+                                         + std::to_string(likelihoods_[stream_name]->ndim_events()) +
+                                         ") used to train the model.", name());
+      }
   }
+
+
   grid_size_ = likelihoods_.begin()->second->grid().size();
 
   data_out_port_->streaminfo(0).set_parameters(ColumnsType<double>::Parameters({"logL"}, grid_size_));
@@ -66,30 +74,33 @@ void MultiLikelihoodSource::CompleteStreamInfo() {
 void MultiLikelihoodSource::Process(ProcessingContext &context){
     ColumnsType<double>::Data *data_in = nullptr;
     ColumnsType<double>::Data *data_out = nullptr;
+    uint64_t hardware_ts;
+    std::vector<double> logL(grid_size_);
 
     while (!context.terminated()) {
-        double result[grid_size_]; // improve this step once the decoding lib has been refactor to use iterator
-        std::fill_n(result, grid_size_, 0);
+
+        std::fill(logL.begin(), logL.end(), 0);
 
         for (s_ = 0; s_ < nslots_; ++s_) {
-
             if (!data_in_port_->slot(s_)->RetrieveData(data_in)) {
               break;
             }
 
-            double event[data_in->ncolumns()*data_in->nsamples()];  // improve this step once the decoding lib has been refactor to use iterator
-            std::copy(data_in->data().begin(), data_in->data().end(), event);
-
-            likelihoods_[data_in_port_->streaminfo(s_).stream_name()]->logL(event, data_in->nsamples(), delta_t_(), result );
-
+            likelihoods_[data_in_port_->streaminfo(s_).stream_name()]->logL(data_in->data().data(),
+                                                                            data_in->nreal_samples(),
+                                                                            delta_t_(),
+                                                                            logL.data());
+            if(s_==0){
+                hardware_ts = data_in->hardware_timestamp();
+            }
             data_in_port_->slot(s_)->ReleaseData();
-        }
+       }
 
-
-        data_out = data_out_port_->slot(0)->ClaimData(false);
-        std::vector<double> out(result, result + grid_size_); // improve this step once the decoding lib has been refactor to use iterator
-        data_out->set_data_column(0, out);
-        data_out_port_->slot(0)->PublishData();
+       data_out = data_out_port_->slot(0)->ClaimData(false);
+       data_out->set_data_column("logL", logL);
+       data_out->set_hardware_timestamp(hardware_ts);
+       data_out->set_source_timestamp();
+       data_out_port_->slot(0)->PublishData();
     }
 }
 
