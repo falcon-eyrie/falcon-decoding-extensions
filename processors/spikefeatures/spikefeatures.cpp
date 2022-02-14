@@ -39,6 +39,7 @@ SpikeFeatures::SpikeFeatures() : IProcessor(){
 void SpikeFeatures::Configure(const GlobalContext &context){
     features_labels_ = {};
     default_features_ = YAML::Load( "{ "
+                                        "time: false,"
                                         "amplitude: false,"
                                         "slope: false,"
                                         "channel index: false,"
@@ -94,7 +95,6 @@ void SpikeFeatures::CompleteStreamInfo() {
 
     for (s_ = 0; s_ < data_in_port_->number_of_slots(); ++s_) {
         data_out_port_->streaminfo(s_).set_stream_parameters(data_in_port_->streaminfo(s_));
-
         data_out_port_->streaminfo(s_).set_parameters(
                     ColumnsType<double>::Parameters(features_labels_, MAX_NSPIKES));
     }
@@ -156,6 +156,12 @@ void SpikeFeatures::Process(ProcessingContext &context) {
                     channel_label = data_in->labels()[static_cast<double>(max_index)];
 
                     feature_str = "(";
+
+                    if(default_features_["time"].as<bool>()){
+                        data_out->set_data_sample(spike_number, "time", sample+data_in->hardware_timestamp());
+                        feature_str += "time: " + std::to_string(sample+data_in->hardware_timestamp());
+                    }
+
                     if(default_features_["channel index"].as<bool>()){
                         data_out->set_data_sample(spike_number, "channel index", std::stod(channel_label));
                         feature_str += "channel index: " + channel_label;
@@ -180,7 +186,6 @@ void SpikeFeatures::Process(ProcessingContext &context) {
                     spike_number++;
                 }
             }
-
             data_out->set_nreal_samples(spike_number);
             data_out->set_source_timestamp();
             data_out->set_hardware_timestamp(data_in->hardware_timestamp());
