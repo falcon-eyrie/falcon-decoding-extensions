@@ -46,7 +46,7 @@ class MultiLikelihoodSource : public IProcessor{
 
     // OPTIONS
    protected:
-    options::Double delta_t_{20};
+    options::Double delta_t_{0.02};
     options::String model_path_{};
 
    // CONSTANT
