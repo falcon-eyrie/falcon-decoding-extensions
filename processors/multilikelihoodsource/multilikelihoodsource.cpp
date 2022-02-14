@@ -28,14 +28,14 @@ MultiLikelihoodSource::MultiLikelihoodSource(): IProcessor(){
 void MultiLikelihoodSource::Configure(const GlobalContext &context){
     path_ = context.resolve_path(model_path_());
     if (not path_exists(path_)){
-            throw ProcessingConfigureError(". The path for the model does not exists: " + path_, name());
+            throw ProcessingConfigureError("The path for the model does not exists: " + path_, name());
     }
 }
 
 void MultiLikelihoodSource::CreatePorts() {
 
   data_in_port_ = create_input_port<ColumnsType<double>>(
-      ColumnsType<double>::Capabilities(ChannelRange(1, std::numeric_limits<uint32_t>::max())),
+      ColumnsType<double>::Capabilities(ChannelRange(1, MAX_NCHANNELS)),
       PortInPolicy(SlotRange(0, MAX_NCHANNELS)));
 
   data_out_port_ = create_output_port<ColumnsType<double>>(
@@ -50,12 +50,12 @@ void MultiLikelihoodSource::CompleteStreamInfo() {
   for (s_ = 0; s_ < nslots_; ++s_) {
       auto stream_name = data_in_port_->streaminfo(s_).stream_name();
       if (not path_exists(path_ + "/" + stream_name + ".hdf5")){
-          throw ProcessingConfigureError(". The path for the model does not exists: " + path_, name());
+          throw ProcessingConfigureError("The path for the model does not exists: " + path_, name());
       }
       likelihoods_[stream_name] = PoissonLikelihood::load_from_hdf5( path_ + "/" + stream_name + ".hdf5");
 
       if(data_in_port_->prototype(s_).labels().size() != likelihoods_[stream_name]->ndim_events()){
-          throw ProcessingConfigureError(". The event dimension ("
+          throw ProcessingConfigureError("The event dimension ("
                                          + std::to_string(data_in_port_->prototype(0).labels().size()) +
                                          ") does not match with the event dimension ("
                                          + std::to_string(likelihoods_[stream_name]->ndim_events()) +
@@ -93,6 +93,7 @@ void MultiLikelihoodSource::Process(ProcessingContext &context){
             if(s_==0){
                 hardware_ts = data_in->hardware_timestamp();
             }
+
             data_in_port_->slot(s_)->ReleaseData();
        }
 
