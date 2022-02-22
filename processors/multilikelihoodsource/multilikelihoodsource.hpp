@@ -38,6 +38,8 @@ class MultiLikelihoodSource : public IProcessor{
    std::string path_;
    unsigned int s_;
    SlotType nslots_;
+   size_t buffer_packet_size_;
+   std::vector<std::vector<double>> events_;
 
     // DATA PORTS
    protected:
@@ -46,11 +48,12 @@ class MultiLikelihoodSource : public IProcessor{
 
     // OPTIONS
    protected:
-    options::Double delta_t_{0.02};
+    options::Measurement<double, false> delta_t_{
+        0.02, "second", options::positive<double>()};
     options::String model_path_{};
 
    // CONSTANT
    protected:
-    const int MAX_NCHANNELS=383;
+    const int MAX_NCHANNELS=400;
 
 };
