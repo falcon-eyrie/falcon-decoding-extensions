@@ -61,6 +61,8 @@ void MultiLikelihoodSource::CompleteStreamInfo() {
                                          + std::to_string(likelihoods_[stream_name]->ndim_events()) +
                                          ") used to train the model.", name());
       }
+
+      events_.push_back({});
   }
 
 
@@ -69,6 +71,7 @@ void MultiLikelihoodSource::CompleteStreamInfo() {
   data_out_port_->streaminfo(0).set_parameters(ColumnsType<double>::Parameters({"logL"}, grid_size_));
   data_out_port_->streaminfo(0).set_stream_rate(data_in_port_->streaminfo(0).stream_rate());
 
+  buffer_packet_size_ =data_in_port_->streaminfo(0).stream_rate()*delta_t_();
 }
 
 void MultiLikelihoodSource::Process(ProcessingContext &context){
@@ -76,32 +79,49 @@ void MultiLikelihoodSource::Process(ProcessingContext &context){
     ColumnsType<double>::Data *data_out = nullptr;
     uint64_t hardware_ts;
     std::vector<double> logL(grid_size_);
+    size_t npacket = 0;
 
     while (!context.terminated()) {
-
-        std::fill(logL.begin(), logL.end(), 0);
 
         for (s_ = 0; s_ < nslots_; ++s_) {
             if (!data_in_port_->slot(s_)->RetrieveData(data_in)) {
               break;
             }
 
-            likelihoods_[data_in_port_->streaminfo(s_).stream_name()]->logL(data_in->data().data(),
-                                                                            data_in->nreal_samples(),
-                                                                            delta_t_(),
-                                                                            logL.data());
-            if(s_==0){
+            std::copy(data_in->data().begin(),
+                      data_in->data().begin() + data_in->nreal_samples(),
+                      std::back_inserter(events_[s_]));
+
+
+            if(s_==0 and npacket == 0){
                 hardware_ts = data_in->hardware_timestamp();
             }
 
             data_in_port_->slot(s_)->ReleaseData();
        }
 
-       data_out = data_out_port_->slot(0)->ClaimData(false);
-       data_out->set_data_column("logL", logL);
-       data_out->set_hardware_timestamp(hardware_ts);
-       data_out->set_source_timestamp();
-       data_out_port_->slot(0)->PublishData();
+       npacket++;
+
+       if(npacket  == buffer_packet_size_){
+
+           std::fill(logL.begin(), logL.end(), 0);
+
+           for (s_ = 0; s_ < nslots_; ++s_) {
+               likelihoods_[data_in_port_->streaminfo(s_).stream_name()]->logL(events_[s_].data(),
+                                                                                   events_[s_].size(),
+                                                                                   delta_t_(),
+                                                                                   logL.data());
+               events_[s_].clear();
+           }
+
+           npacket =0;
+           data_out = data_out_port_->slot(0)->ClaimData(false);
+           data_out->set_data_column("logL", logL);
+           data_out->set_hardware_timestamp(hardware_ts);
+           data_out->set_source_timestamp();
+           data_out_port_->slot(0)->PublishData();
+       }
+
     }
 }
 
