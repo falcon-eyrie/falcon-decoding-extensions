@@ -73,7 +73,6 @@ void SpatialFilter::Process(ProcessingContext &context) {
   TimeSeriesType<double>::Data *data_in = nullptr;
   TimeSeriesType<double>::Data *data_out = nullptr;
   auto nslots = data_in_port_->number_of_slots();
-  std::vector<double> time_taken_reshape, time_taken_multiplication, time_taken_reshape_out;
 
   mat data_mat;
   while (!context.terminated()) {
@@ -88,37 +87,14 @@ void SpatialFilter::Process(ProcessingContext &context) {
 
       // filter incoming data
 
-      auto start = std::chrono::high_resolution_clock::now();
-
       data_mat= conv_to<mat>::from(data_in->data());
       data_mat.reshape(data_in->ncolumns(), data_in->nsamples());
 
-      auto time_reshape = std::chrono::high_resolution_clock::now();
-
       data_mat = weights_*data_mat;
-      auto time_multi = std::chrono::high_resolution_clock::now();
-
       data_mat.reshape(data_in->ncolumns()*data_in->nsamples(), 1);
 
       auto out = conv_to<std::vector<double>>::from(data_mat.col(0));
-
       data_out->set_data(out);
-      /*for (unsigned int column=0; column<data_in->ncolumns(); column++) {
-          auto out = conv_to<std::vector<double>>::from(data_mat.row(column));
-          data_out->set_data_column(column, out);
-      }
-      */
-
-      auto time_reshape_out = std::chrono::high_resolution_clock::now();
-
-      time_taken_reshape.push_back(
-            std::chrono::duration_cast<std::chrono::nanoseconds>(time_reshape - start).count());
-
-      time_taken_multiplication.push_back(
-            std::chrono::duration_cast<std::chrono::nanoseconds>(time_multi - time_reshape).count());
-
-      time_taken_reshape_out.push_back(
-            std::chrono::duration_cast<std::chrono::nanoseconds>(time_reshape_out - time_multi).count());
 
       data_mat.reset();
       data_out->set_sample_timestamps(data_in->sample_timestamps());
@@ -130,14 +106,6 @@ void SpatialFilter::Process(ProcessingContext &context) {
       data_in_port_->slot(k)->ReleaseData();
     }
   }
-
-  LOG(INFO) << "Reshape time: "
-            << std::accumulate(time_taken_reshape.begin(), time_taken_reshape.end(), 0)/time_taken_reshape.size();
-  LOG(INFO) << "Multiplication time: "
-            << std::accumulate(time_taken_multiplication.begin(), time_taken_multiplication.end(), 0)/time_taken_reshape.size();
-  LOG(INFO) << "Reshape time for output: "
-            << std::accumulate(time_taken_reshape_out.begin(), time_taken_reshape_out.end(), 0)/time_taken_reshape.size();
-
 }
 
 REGISTERPROCESSOR(SpatialFilter)
