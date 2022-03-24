@@ -21,7 +21,7 @@
 #include "utilities/string.hpp"
 
 MultiLikelihoodSource::MultiLikelihoodSource(): IProcessor(){
-    add_option("decode ripple bin", delta_t_, "other called delta_t");
+    add_option("decode bin", delta_t_, "other called delta_t");
     add_option("decoding model path", model_path_, "path of the hdf5 decoding model compute offline.", true);
 }
 
