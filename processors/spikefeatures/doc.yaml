@@ -1,0 +1,48 @@
+Description: Detect spikes in a TimeSeries data stream and emits a column data type packet containing all selected features for the decoding.
+
+Long description: possible features available are timestamp, amplitude, slope, channel index, channel depth. These features are disabled by default and need to be enabled in the graph options.
+
+Input ports:
+  - name: data
+    type: TimeSerieType <double>
+    slots: 1-385
+    description:
+
+Output port:
+  - name: data
+    type: ColumnData <double>
+    slots: 1-385
+    description: data packet containing spikes with the selected features (fixed size of 100 spikes - filled with 0 spikes)
+
+Options:
+  - &threshold
+    name: threshold
+    type: double
+    default: 70.0
+    description: Spike detection threshold in data units.
+  - name: invert signal
+    type: bool
+    default: True
+    description: Invert signal before spike detection.
+  - &peaklifetime
+    name: peak lifetime
+    type: unsigned int
+    default: 1 samples
+    description: Peak life time in samples
+  - name: features
+    type : vector of string
+    default: empty, required option
+    description: list of features to use in output
+  - name: channelmap
+    type: map of string / double
+    default: empty, mandatory when the depth feature is activated
+    description: mapping between channel number and channel depth
+
+States:
+  Static:
+    - <<: *threshold
+      shared: true
+      external access: write
+    - <<: *peaklifetime
+      shared: true
+      external access: write
