@@ -38,7 +38,7 @@ class OnlineDecoder : public IProcessor{
    protected:
     unsigned int grid_size_;
     std::unique_ptr<Decoder>  decoder_;
-    unsigned int s_;
+    unsigned int slot_;
     SlotType nslots_;
 
     // DATA PORTS
