@@ -33,10 +33,10 @@ class MultiLikelihoodSource : public IProcessor{
 
     // VARIABLES
    protected:
-   std::map<std::string, std::shared_ptr<PoissonLikelihood>> likelihoods_;
+   std::map<std::string, std::shared_ptr<PoissonLikelihood>> model_;
    unsigned int grid_size_;
    std::string path_;
-   unsigned int s_;
+   unsigned int slot_;
    SlotType nslots_;
    size_t buffer_packet_size_;
    std::vector<std::vector<double>> events_;

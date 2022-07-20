@@ -8,16 +8,16 @@ Input ports:
 
 Output port:
   - name: events
-    type: ColumnType
+    type: ColumnType<double>
     slots: 1
     description: log likelihood unique column with n samples = to the grid size
 
 Options:
-  - name: decode bin
+  - name: decoding size
     type: double
     default: 0.02 second
-    description: bin size to compute the log likelihood
+    description: Time bin size for decoding (aka delta_t)
   - name: decoding model path
     type: string
     default: empty, required option
-    description: path of the trained offline model
+    description: ppath of the hdf5 decoding model computed offline.
