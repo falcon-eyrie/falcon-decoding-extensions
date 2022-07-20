@@ -21,8 +21,8 @@
 #include "utilities/string.hpp"
 
 MultiLikelihoodSource::MultiLikelihoodSource(): IProcessor(){
-    add_option("decode bin", delta_t_, "other called delta_t");
-    add_option("decoding model path", model_path_, "path of the hdf5 decoding model compute offline.", true);
+    add_option("decoding size", delta_t_, "Time bin size for decoding (aka delta_t).");
+    add_option("decoding model path", model_path_, "path of the hdf5 decoding model computed offline.", true);
 }
 
 void MultiLikelihoodSource::Configure(const GlobalContext &context){
@@ -39,7 +39,7 @@ void MultiLikelihoodSource::CreatePorts() {
       PortInPolicy(SlotRange(0, MAX_NCHANNELS)));
 
   data_out_port_ = create_output_port<ColumnsType<double>>(
-      "data", ColumnsType<double>::Parameters({"logL"}),
+      "loglikelihood", ColumnsType<double>::Parameters({"logL"}),
       PortOutPolicy(SlotRange(0, 1)));
 }
 
@@ -47,18 +47,18 @@ void MultiLikelihoodSource::CompleteStreamInfo() {
 
   nslots_ = data_in_port_->number_of_slots();
 
-  for (s_ = 0; s_ < nslots_; ++s_) {
-      auto stream_name = data_in_port_->streaminfo(s_).stream_name();
+  for (slot_ = 0; slot_ < nslots_; ++slot_) {
+      auto stream_name = data_in_port_->streaminfo(slot_).stream_name();
       if (not path_exists(path_ + "/" + stream_name + ".hdf5")){
           throw ProcessingConfigureError("The path for the model does not exists: " + path_, name());
       }
-      likelihoods_[stream_name] = PoissonLikelihood::load_from_hdf5( path_ + "/" + stream_name + ".hdf5");
+      model_[stream_name] = PoissonLikelihood::load_from_hdf5( path_ + "/" + stream_name + ".hdf5");
 
-      if(data_in_port_->prototype(s_).labels().size() != likelihoods_[stream_name]->ndim_events()){
+      if(data_in_port_->prototype(slot_).labels().size() != model_[stream_name]->ndim_events()){
           throw ProcessingConfigureError("The event dimension ("
                                          + std::to_string(data_in_port_->prototype(0).labels().size()) +
                                          ") does not match with the event dimension ("
-                                         + std::to_string(likelihoods_[stream_name]->ndim_events()) +
+                                         + std::to_string(model_[stream_name]->ndim_events()) +
                                          ") used to train the model.", name());
       }
 
@@ -66,10 +66,10 @@ void MultiLikelihoodSource::CompleteStreamInfo() {
   }
 
 
-  grid_size_ = likelihoods_.begin()->second->grid().size();
+  grid_size_ = model_.begin()->second->grid().size();
 
   data_out_port_->streaminfo(0).set_parameters(ColumnsType<double>::Parameters({"logL"}, grid_size_));
-  data_out_port_->streaminfo(0).set_stream_rate(data_in_port_->streaminfo(0).stream_rate());
+  data_out_port_->streaminfo(0).set_stream_rate(1/delta_t_());
 
   buffer_packet_size_ =data_in_port_->streaminfo(0).stream_rate()*delta_t_();
 }
@@ -83,21 +83,21 @@ void MultiLikelihoodSource::Process(ProcessingContext &context){
 
     while (!context.terminated()) {
 
-        for (s_ = 0; s_ < nslots_; ++s_) {
-            if (!data_in_port_->slot(s_)->RetrieveData(data_in)) {
+        for (slot_ = 0; slot_ < nslots_; ++slot_) {
+            if (!data_in_port_->slot(slot_)->RetrieveData(data_in)) {
               break;
             }
 
             std::copy(data_in->data().begin(),
                       data_in->data().begin() + data_in->nreal_samples(),
-                      std::back_inserter(events_[s_]));
+                      std::back_inserter(events_[slot_]));
 
 
-            if(s_==0 and npacket == 0){
+            if(slot_==0 and npacket == 0){
                 hardware_ts = data_in->hardware_timestamp();
             }
 
-            data_in_port_->slot(s_)->ReleaseData();
+            data_in_port_->slot(slot_)->ReleaseData();
        }
 
        npacket++;
@@ -106,12 +106,12 @@ void MultiLikelihoodSource::Process(ProcessingContext &context){
 
            std::fill(logL.begin(), logL.end(), 0);
 
-           for (s_ = 0; s_ < nslots_; ++s_) {
-               likelihoods_[data_in_port_->streaminfo(s_).stream_name()]->logL(events_[s_].data(),
-                                                                                   events_[s_].size(),
+           for (slot_ = 0; slot_ < nslots_; ++slot_) {
+               model_[data_in_port_->streaminfo(slot_).stream_name()]->logL(events_[slot_].data(),
+                                                                                   events_[slot_].size(),
                                                                                    delta_t_(),
                                                                                    logL.data());
-               events_[s_].clear();
+               events_[slot_].clear();
            }
 
            npacket =0;

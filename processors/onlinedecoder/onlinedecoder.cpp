@@ -21,12 +21,12 @@
 
 OnlineDecoder::OnlineDecoder() : IProcessor(){
     add_option("normalize", normalize_, "enable likelihood normalization");
-    add_option("decoding model path", model_path_, "path of the hdf5 decoding model compute offline.", true);
+    add_option("decoding model path", model_path_, "path of the hdf5 decoding model computed offline.", true);
 }
 void OnlineDecoder::Configure(const GlobalContext &context){
 
     auto path = context.resolve_path(model_path_())+"/decoder.hdf5";
-    LOG(INFO) << "Construct model in path: " << path;
+    LOG(DEBUG) << "Using decoding model in path: " << path;
     if (not path_exists(path)){
             throw ProcessingConfigureError(". The path for the model does not exists: " + path, name());
     }
@@ -35,10 +35,10 @@ void OnlineDecoder::Configure(const GlobalContext &context){
 }
 
 void OnlineDecoder::CreatePorts(){
-    data_in_port_ = create_input_port<ColumnsType<double>>("data", ColumnsType<double>::Capabilities({"logL"}),
+    data_in_port_ = create_input_port<ColumnsType<double>>("loglikelihood", ColumnsType<double>::Capabilities({"logL"}),
                                                             PortInPolicy(SlotRange(0, decoder_->nsources())));
 
-    data_out_port_ = create_output_port<ColumnsType<double>>("data", ColumnsType<double>::Parameters({"posterior likelihood"},
+    data_out_port_ = create_output_port<ColumnsType<double>>("posterior", ColumnsType<double>::Parameters({"posterior likelihood"},
                                                              decoder_->grid_size()),
                                                              PortOutPolicy());
 }
@@ -49,8 +49,8 @@ void OnlineDecoder::CompleteStreamInfo() {
 
     data_out_port_->streaminfo(0).set_stream_parameters(data_in_port_->streaminfo(0));
 
-    for (s_ = 0; s_ <  nslots_; ++s_) {
-        if(data_in_port_->prototype(s_).nsamples() != grid_size_){
+    for (slot_ = 0; slot_ <  nslots_; ++slot_) {
+        if(data_in_port_->prototype(slot_).nsamples() != grid_size_){
             throw ProcessingStreamInfoError(". the stimulus grid size does not match between the likelihood size sent in input "
                                             "and the decoder model used by this processor.", name());
         }
@@ -68,8 +68,8 @@ void OnlineDecoder::Process(ProcessingContext &context){
 
     while (!context.terminated()) {
         std::fill(logL.begin(), logL.end(), 0);
-        for (s_ = 0; s_ < nslots_; ++s_) {
-            if (!data_in_port_->slot(s_)->RetrieveData(data_in)) {
+        for (slot_ = 0; slot_ < nslots_; ++slot_) {
+            if (!data_in_port_->slot(slot_)->RetrieveData(data_in)) {
                 break;
             }
 
@@ -77,11 +77,11 @@ void OnlineDecoder::Process(ProcessingContext &context){
             std::transform(logL.begin(), logL.end(), data_in->data().begin(),
                            logL.begin(), std::plus<double>());
 
-            if(s_==0){
+            if(slot_==0){
                 hardware_ts = data_in->hardware_timestamp();
             }
 
-            data_in_port_->slot(s_)->ReleaseData();
+            data_in_port_->slot(slot_)->ReleaseData();
 
         }
         decoder_->compute_posterior(logL.data(), 0, normalize_()); //0 because union are not supported in online decoding
