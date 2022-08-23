@@ -46,25 +46,29 @@ void MultiLikelihoodSource::CreatePorts() {
 void MultiLikelihoodSource::CompleteStreamInfo() {
 
   nslots_ = data_in_port_->number_of_slots();
+  std::string stream_name;
 
   for (slot_ = 0; slot_ < nslots_; ++slot_) {
-      auto stream_name = data_in_port_->streaminfo(slot_).stream_name();
+      stream_name = data_in_port_->streaminfo(slot_).stream_name();
       if (not path_exists(path_ + "/" + stream_name + ".hdf5")){
           throw ProcessingConfigureError("The path for the model does not exists: " + path_, name());
       }
       model_[stream_name] = PoissonLikelihood::load_from_hdf5( path_ + "/" + stream_name + ".hdf5");
-
-      if(data_in_port_->prototype(slot_).labels().size() != model_[stream_name]->ndim_events()){
-          throw ProcessingConfigureError("The event dimension ("
-                                         + std::to_string(data_in_port_->prototype(0).labels().size()) +
-                                         ") does not match with the event dimension ("
-                                         + std::to_string(model_[stream_name]->ndim_events()) +
-                                         ") used to train the model.", name());
+      std::vector<std::string> feats(model_[stream_name]->event_distribution().space().specification().names());
+      feats.resize(model_[stream_name]->ndim_events());
+      bool result = std::equal(feats.begin(),
+                               feats.end(),
+                               data_in_port_->prototype(slot_).labels().begin(),
+                               data_in_port_->prototype(slot_).labels().end());
+      if(!result){
+          throw ProcessingConfigureError("The features used to train the model seems "
+                                         "different than the one used here. \nModel features are : "
+                                         + join(feats,", ")
+                                         + "\nFalcon features are: "
+                                         + join(data_in_port_->prototype(slot_).labels(), ", "));
       }
-
       events_.push_back({});
   }
-
 
   grid_size_ = model_.begin()->second->grid().size();
 
@@ -89,7 +93,7 @@ void MultiLikelihoodSource::Process(ProcessingContext &context){
             }
 
             std::copy(data_in->data().begin(),
-                      data_in->data().begin() + data_in->nreal_samples(),
+                      data_in->data().begin() + data_in->nsamples(),
                       std::back_inserter(events_[slot_]));
 
 
