@@ -31,30 +31,24 @@ void OnlineDecoder::Configure(const GlobalContext &context){
             throw ProcessingConfigureError(". The path for the model does not exists: " + path, name());
     }
 
-    decoder_ = Decoder::load_from_hdf5(path);
+    prior_ = load_prior_from_file(path)[0];
 }
 
 void OnlineDecoder::CreatePorts(){
     data_in_port_ = create_input_port<ColumnsType<double>>("loglikelihood", ColumnsType<double>::Capabilities({"logL"}),
-                                                            PortInPolicy(SlotRange(0, decoder_->nsources())));
+                                                            PortInPolicy(SlotRange(0, 400)));
 
     data_out_port_ = create_output_port<ColumnsType<double>>("posterior", ColumnsType<double>::Parameters({"posterior likelihood"},
-                                                             decoder_->grid_size()),
+                                                             10),
                                                              PortOutPolicy());
 }
 
 void OnlineDecoder::CompleteStreamInfo() {
-    grid_size_ = decoder_->grid_size();
+    grid_size_ = data_in_port_->prototype(0).nsamples(); //decoder_->grid_size();
     nslots_ = data_in_port_->number_of_slots();
 
     data_out_port_->streaminfo(0).set_stream_parameters(data_in_port_->streaminfo(0));
-
-    for (slot_ = 0; slot_ <  nslots_; ++slot_) {
-        if(data_in_port_->prototype(slot_).nsamples() != grid_size_){
-            throw ProcessingStreamInfoError(". the stimulus grid size does not match between the likelihood size sent in input "
-                                            "and the decoder model used by this processor.", name());
-        }
-    }
+    data_out_port_->streaminfo(0).set_parameters(ColumnsType<double>::Parameters({"posterior likelihood"}, grid_size_));
 }
 
 void OnlineDecoder::Process(ProcessingContext &context){
@@ -84,8 +78,8 @@ void OnlineDecoder::Process(ProcessingContext &context){
             data_in_port_->slot(slot_)->ReleaseData();
 
         }
-        decoder_->compute_posterior(logL.data(), 0, normalize_()); //0 because union are not supported in online decoding
 
+        compute_posterior(logL.data(), prior_, grid_size_, normalize_());
         data_out = data_out_port_->slot(0)->ClaimData(false);
         data_out->set_hardware_timestamp(hardware_ts);
         data_out->set_source_timestamp();
