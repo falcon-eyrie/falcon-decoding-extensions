@@ -71,7 +71,11 @@ void SpikeFeatures::CreatePorts(){
 
 
     data_out_port_ = create_output_port<ColumnsType<double>>(
+<<<<<<< HEAD
                      ColumnsType<double>::Parameters(features_labels_, 0),
+=======
+                     ColumnsType<double>::Parameters(features_labels_, 0, true),
+>>>>>>> add_decoding_feature_processor
                      PortOutPolicy(SlotRange(1, MAX_NCHANNELS)));
 
     threshold_ = create_static_state(THRESHOLD, initial_threshold_(), true,
@@ -96,7 +100,8 @@ void SpikeFeatures::CompleteStreamInfo() {
     for (s_ = 0; s_ < data_in_port_->number_of_slots(); ++s_) {
         data_out_port_->streaminfo(s_).set_stream_parameters(data_in_port_->streaminfo(s_));
         data_out_port_->streaminfo(s_).set_parameters(
-                    ColumnsType<double>::Parameters(features_labels_, 0));
+                    ColumnsType<double>::Parameters(features_labels_, 0, true));
+
     }
 
 }
