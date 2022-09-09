@@ -37,7 +37,7 @@ class OnlineDecoder : public IProcessor{
     // VARIABLES
    protected:
     unsigned int grid_size_;
-    std::unique_ptr<Decoder>  decoder_;
+    std::vector<double>  prior_;
     unsigned int slot_;
     SlotType nslots_;
 
