@@ -24,7 +24,7 @@ SpikeFeatures::SpikeFeatures() : IProcessor(){
 
     add_option("features", features_, "Selection of features to compute.", true);
 
-    add_option("channelmap", channel_pos_, "Relation between channel number and depth.");
+    add_option("channeldepths", channel_pos_, "Relation between channel number and depth.");
 
     add_option(THRESHOLD, initial_threshold_,
                "Spike detection threshold in data units.");
@@ -71,7 +71,7 @@ void SpikeFeatures::CreatePorts(){
 
 
     data_out_port_ = create_output_port<ColumnsType<double>>(
-                     ColumnsType<double>::Parameters(features_labels_, MAX_NSPIKES),
+                     ColumnsType<double>::Parameters(features_labels_, 0),
                      PortOutPolicy(SlotRange(1, MAX_NCHANNELS)));
 
     threshold_ = create_static_state(THRESHOLD, initial_threshold_(), true,
@@ -96,7 +96,7 @@ void SpikeFeatures::CompleteStreamInfo() {
     for (s_ = 0; s_ < data_in_port_->number_of_slots(); ++s_) {
         data_out_port_->streaminfo(s_).set_stream_parameters(data_in_port_->streaminfo(s_));
         data_out_port_->streaminfo(s_).set_parameters(
-                    ColumnsType<double>::Parameters(features_labels_, MAX_NSPIKES));
+                    ColumnsType<double>::Parameters(features_labels_, 0));
     }
 
 }
@@ -186,7 +186,7 @@ void SpikeFeatures::Process(ProcessingContext &context) {
                     spike_number++;
                 }
             }
-            data_out->set_nreal_samples(spike_number);
+
             data_out->set_source_timestamp();
             data_out->set_hardware_timestamp(data_in->hardware_timestamp());
 
