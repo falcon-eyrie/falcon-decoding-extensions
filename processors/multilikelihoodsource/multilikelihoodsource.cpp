@@ -35,7 +35,7 @@ void MultiLikelihoodSource::Configure(const GlobalContext &context){
 void MultiLikelihoodSource::CreatePorts() {
 
   data_in_port_ = create_input_port<ColumnsType<double>>(
-      ColumnsType<double>::Capabilities(ChannelRange(1, MAX_NCHANNELS)),
+      ColumnsType<double>::Capabilities(ChannelRange(1, MAX_NCHANNELS), SampleRange(0, MAX_NCHANNELS)),
       PortInPolicy(SlotRange(0, MAX_NCHANNELS)));
 
   data_out_port_ = create_output_port<ColumnsType<double>>(
@@ -54,19 +54,30 @@ void MultiLikelihoodSource::CompleteStreamInfo() {
           throw ProcessingConfigureError("The path for the model does not exists: " + path_, name());
       }
       model_[stream_name] = PoissonLikelihood::load_from_hdf5( path_ + "/" + stream_name + ".hdf5");
+
+
       std::vector<std::string> feats(model_[stream_name]->event_distribution().space().specification().names());
       feats.resize(model_[stream_name]->ndim_events());
-      bool result = std::equal(feats.begin(),
-                               feats.end(),
-                               data_in_port_->prototype(slot_).labels().begin(),
-                               data_in_port_->prototype(slot_).labels().end());
-      if(!result){
-          throw ProcessingConfigureError("The features used to train the model seems "
-                                         "different than the one used here. \nModel features are : "
+
+      if(model_[stream_name]->ndim_events() != data_in_port_->prototype(slot_).ncolumns()){
+          throw ProcessingConfigureError("There is not the same number of features between"
+                                           " what was used to train model and the one used here."
+                                           " \nModel features are : "
                                          + join(feats,", ")
                                          + "\nFalcon features are: "
                                          + join(data_in_port_->prototype(slot_).labels(), ", "));
       }
+
+      for(uint i=0; i< feats.size(); i++){
+          if(feats[i].compare(data_in_port_->prototype(slot_).labels()[i])!=0){
+              throw ProcessingConfigureError("The features used to train the model seems "
+                                             "different than the one used here. \nModel features are : "
+                                             + join(feats,", ")
+                                             + "\nFalcon features are: "
+                                             + join(data_in_port_->prototype(slot_).labels(), ", "));
+          }
+      }
+
       events_.push_back({});
   }
 
@@ -75,7 +86,8 @@ void MultiLikelihoodSource::CompleteStreamInfo() {
   data_out_port_->streaminfo(0).set_parameters(ColumnsType<double>::Parameters({"logL"}, grid_size_));
   data_out_port_->streaminfo(0).set_stream_rate(1/delta_t_());
 
-  buffer_packet_size_ =data_in_port_->streaminfo(0).stream_rate()*delta_t_();
+  buffer_packet_size_ = data_in_port_->streaminfo(0).stream_rate()*delta_t_();
+  LOG(INFO) << "buffer packet size" << buffer_packet_size_;
 }
 
 void MultiLikelihoodSource::Process(ProcessingContext &context){
@@ -93,9 +105,8 @@ void MultiLikelihoodSource::Process(ProcessingContext &context){
             }
 
             std::copy(data_in->data().begin(),
-                      data_in->data().begin() + data_in->nsamples(),
-                      std::back_inserter(events_[slot_]));
-
+                      data_in->data().end(),
+                       std::back_inserter(events_[slot_]));
 
             if(slot_==0 and npacket == 0){
                 hardware_ts = data_in->hardware_timestamp();
@@ -105,16 +116,18 @@ void MultiLikelihoodSource::Process(ProcessingContext &context){
        }
 
        npacket++;
-
        if(npacket  == buffer_packet_size_){
 
            std::fill(logL.begin(), logL.end(), 0);
 
            for (slot_ = 0; slot_ < nslots_; ++slot_) {
+               for(auto i: events_[slot_]){
+                   LOG(UPDATE) << i;
+               }
                model_[data_in_port_->streaminfo(slot_).stream_name()]->logL(events_[slot_].data(),
-                                                                                   events_[slot_].size(),
-                                                                                   delta_t_(),
-                                                                                   logL.data());
+                                                                            events_[slot_].size(),
+                                                                            delta_t_(),
+                                                                            logL.data());
                events_[slot_].clear();
            }
 
