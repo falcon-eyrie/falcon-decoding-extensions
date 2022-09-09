@@ -87,7 +87,6 @@ void MultiLikelihoodSource::CompleteStreamInfo() {
   data_out_port_->streaminfo(0).set_stream_rate(1/delta_t_());
 
   buffer_packet_size_ = data_in_port_->streaminfo(0).stream_rate()*delta_t_();
-  LOG(INFO) << "buffer packet size" << buffer_packet_size_;
 }
 
 void MultiLikelihoodSource::Process(ProcessingContext &context){
