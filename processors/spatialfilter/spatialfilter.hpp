@@ -38,8 +38,7 @@ class SpatialFilter : public IProcessor {
 
   // VARIABLES
  protected:
-  fmat weights_;
-  //mat data_mat;
+  //std::vector<std::vector<double>> weights_;
 
   // DATA PORTS
  protected:

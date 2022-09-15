@@ -24,17 +24,18 @@
 #include <string>
 
 SpatialFilter::SpatialFilter() : IProcessor() {
-  add_option("filter weight", weight_def_, "Filter weight definition.", true);
+  add_option("filter weight", weight_def_, "Filter weight definition.");
 }
 
 void SpatialFilter::Configure(const GlobalContext &context) {
 
-  std::string f = context.resolve_path(
-        weight_def_()["file"].as<std::string>(), "filters");
-
-  if(!weights_.load(f)){
-    LOG(WARNING) << "problem with loading the weight file";
-  }
+//  std::string f = context.resolve_path(
+//        weight_def_()["file"].as<std::string>(), "filters");
+//  try{
+//      weights_= YAML::LoadFile(f).as<std::vector<std::vector<double>>>();
+//  } catch(...){
+//    LOG(WARNING) << "problem with loading the weight file";
+//  }
 }
 
 void SpatialFilter::CreatePorts() {
@@ -73,30 +74,39 @@ void SpatialFilter::Process(ProcessingContext &context) {
   TimeSeriesType<double>::Data *data_in = nullptr;
   TimeSeriesType<double>::Data *data_out = nullptr;
   auto nslots = data_in_port_->number_of_slots();
+  double sum;
+  //std::vector<double> weighted_sample;
+  //weighted_sample.reserve(data_in_port_->prototype(0).ncolumns());
 
-  mat data_mat;
+
   while (!context.terminated()) {
-    // go through all slots
+
     for (unsigned int k = 0; k < nslots; ++k) {
-      // retrieve new data
       if (!data_in_port_->slot(k)->RetrieveData(data_in)) {
         break;
       }
       // claim output data buckets
       data_out = data_out_port_->slot(k)->ClaimData(false);
 
-      // filter incoming data
-
-      data_mat= conv_to<mat>::from(data_in->data());
-      data_mat.reshape(data_in->ncolumns(), data_in->nsamples());
-
-      data_mat = weights_*data_mat;
-      data_mat.reshape(data_in->ncolumns()*data_in->nsamples(), 1);
-
-      auto out = conv_to<std::vector<double>>::from(data_mat.col(0));
-      data_out->set_data(out);
-
-      data_mat.reset();
+//      // Weighted spatial filter -- too slow
+//      for(unsigned int sample=0; sample<data_in->nsamples(); sample++){
+//          weighted_sample.clear();
+//          for(unsigned int col=0; col<data_in->ncolumns(); col++){
+//              std::transform(data_in->begin_sample(sample),data_in->end_sample(sample), weights_[std::stod(data_in->labels()[col])].begin(),
+//                             std::back_inserter(weighted_sample), std::multiplies<double>());
+//              sum = std::accumulate(weighted_sample.begin(),weighted_sample.end(), 0);
+//              sum = sum/std::accumulate(weights_[col].begin(),weights_[col].end(), 0);
+//              data_out->set_data_sample(sample, col, data_in->data_sample(sample, col)-sum);
+//          }
+//      }
+        // Global CAR
+        for(unsigned int sample=0; sample<data_in->nsamples(); sample++){
+               sum = std::accumulate(data_in->begin_sample(sample),data_in->end_sample(sample), 0);
+               sum = sum/data_in->ncolumns();
+               std::transform(data_in->begin_sample(sample),data_in->end_sample(sample),
+                              data_out->begin_sample(sample),
+                              [sum](auto& value){return value-sum;});
+        }
       data_out->set_sample_timestamps(data_in->sample_timestamps());
       data_out->set_hardware_timestamp(data_in->hardware_timestamp());
       data_out->set_source_timestamp();
