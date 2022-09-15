@@ -71,11 +71,7 @@ void SpikeFeatures::CreatePorts(){
 
 
     data_out_port_ = create_output_port<ColumnsType<double>>(
-<<<<<<< HEAD
-                     ColumnsType<double>::Parameters(features_labels_, 0),
-=======
                      ColumnsType<double>::Parameters(features_labels_, 0, true),
->>>>>>> add_decoding_feature_processor
                      PortOutPolicy(SlotRange(1, MAX_NCHANNELS)));
 
     threshold_ = create_static_state(THRESHOLD, initial_threshold_(), true,
