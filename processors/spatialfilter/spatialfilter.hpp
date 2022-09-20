@@ -25,7 +25,7 @@
 #include "iprocessor.hpp"
 #include "timeseriesdata/timeseriesdata.hpp"
 #include <dsp/filter.hpp>
-#include <armadillo>
+//#include <armadillo>
 using namespace arma;
 class SpatialFilter : public IProcessor {
   // CONSTRUCTOR and OVERLOADED METHODS
