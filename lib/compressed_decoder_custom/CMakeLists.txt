@@ -3,6 +3,7 @@ include(FetchContent)
 FetchContent_Declare(
             decodelib
             GIT_REPOSITORY https://bitbucket.org/kloostermannerflab/py-compressed-kde
+            GIT_TAG falcon_decoding
             GIT_SHALLOW	ON
         )
 
