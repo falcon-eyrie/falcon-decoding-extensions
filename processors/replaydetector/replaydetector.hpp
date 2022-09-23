@@ -29,7 +29,6 @@ class ReplayDetector : public IProcessor {
   // CONSTRUCTOR and OVERLOADED METHODS
  public:
   ReplayDetector();
-   void Configure(const GlobalContext &context) override;
   void CreatePorts() override;
   void Process(ProcessingContext &context) override;
 
@@ -41,15 +40,18 @@ class ReplayDetector : public IProcessor {
 
  // STATES
 protected:
-  StaticState<int> *history_;
-  std::shared_ptr<Decoder> decoder_;
+  StaticState<unsigned long> *history_size_;
+  std::vector<double>* peakiness_history_;
 
 private:
- options::Int initial_history_{10};
- options::Double min_peakiness_{10};
- options::Double min_peakiness_avg_{10};
- options::Double max_2nd_derivative_{10};
+ options::Value<unsigned long, true> initial_history_{3};
+ options::Double min_peakiness_{0.2};
+ options::Double min_peakiness_avg_{0.65};
+ options::Double max_2nd_derivative_{6.5};
  options::Int update_interval_{10};
- options::String model_path_{};
+ options::Value<unsigned long, true>  half_integration_window_{4};
+
+
+
 
 };

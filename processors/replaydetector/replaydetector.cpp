@@ -20,6 +20,21 @@
 
 #include "replaydetector.hpp"
 
+double compute_slope(const std::vector<double>& data)
+{
+    double xSum = 0, ySum = 0, xxSum = 0, xySum = 0, slope;
+
+    for (double i = 0.0; i < data.size(); i++)
+    {
+        xSum += i;
+        xxSum += i*i;
+        xySum += i * data[i];
+        ySum += data[i];
+    }
+    slope = (data.size() * xySum - xSum * ySum) / (data.size() * xxSum - xSum * xSum);
+    return slope;
+}
+
 ReplayDetector::ReplayDetector() : IProcessor(){
 
     add_option("history size", initial_history_,
@@ -28,31 +43,23 @@ ReplayDetector::ReplayDetector() : IProcessor(){
     add_option("min peakiness avg", min_peakiness_avg_,"");
     add_option("max 2nd derivative", max_2nd_derivative_,"");
     add_option("update interval", update_interval_,"");
-    add_option("decoding model path", model_path_,
-               "path of the hdf5 decoding model computed offline.", true);
+    add_option("half integration window", half_integration_window_,
+               "");
 }
-void ReplayDetector::Configure(const GlobalContext &context){
-    std::string path = context.resolve_path(model_path_());
-    if (not path_exists(path)){
-            throw ProcessingConfigureError("The path for the model does not exists: " + path, name());
-    }
-    decoder_ = Decoder::load_from_hdf5( path + "/decoder.hdf5");
 
-}
 
 void ReplayDetector::CreatePorts(){
     data_in_port_ = create_input_port<ColumnsType<double>>(
-                    ColumnsType<double>::Capabilities(ChannelRange(1)),
-                    PortInPolicy(SlotRange(1)));
+                                                              ColumnsType<double>::Capabilities(ChannelRange(1)),
+                                                              PortInPolicy(SlotRange(1)));
 
 
     data_out_port_ = create_output_port<EventType>(
-                     EventType::Parameters("Replay"),
-                     PortOutPolicy(SlotRange(1)));
+                EventType::Parameters("Replay"),
+                PortOutPolicy(SlotRange(1)));
 
 
-    history_= create_static_state("history size", initial_history_(), true,
-                                       Permission::WRITE);
+    history_size_= create_static_state("history size", initial_history_(), true, Permission::WRITE);
 
 }
 
@@ -62,37 +69,72 @@ void ReplayDetector::Process(ProcessingContext &context) {
     ColumnsType<double>::Data *data_in = nullptr;
     EventType::Data *data_out = nullptr;
     std::vector<double>::iterator iter_max;
-    int max;
+    unsigned long peak_grid_index;
+    double peakiness;
+    unsigned long  win_half1, win_half2;
+    peakiness_history_->clear();
+    double peakiness_history_avg, prev_slope, slope=0;
+    bool posterior_criteria_met;
+
     while (!context.terminated()) {
-        for (int s_ = 0; s_ < data_in_port_->number_of_slots(); ++s_) {
+        peakiness = 0;
 
-            if (!data_in_port_->slot(s_)->RetrieveData(data_in) ){
-                break;
+        if (!data_in_port_->slot(0)->RetrieveData(data_in) ){
+            break;
+        }
+
+        iter_max = std::max_element(data_in->data().begin(), data_in->data().end());
+        peak_grid_index = std::distance(data_in->data().begin(), iter_max);
+        // compute peakiness
+
+        win_half1 = std::min(half_integration_window_(), peak_grid_index);
+        win_half2 = std::min(half_integration_window_(), data_in->nsamples() - peak_grid_index - 1);
+
+        for (auto g = peak_grid_index - win_half1; g <= peak_grid_index + win_half2; ++ g) {
+            peakiness += data_in->data()[g];
+        }
+
+        peakiness= peakiness /  std::accumulate(data_in->data().begin(), data_in->data().end(), 0);
+
+        data_in_port_->slot(0)->ReleaseData();
+
+        // compute peakiness average across history
+        peakiness_history_->push_back(peakiness);
+        // compute slope differences (2nd derivative)
+        // compute linear regression on the history
+        // save the slope
+        prev_slope = slope;
+        slope = compute_slope(*peakiness_history_);
+
+        // do the diff with the previous slope
+
+        if(peakiness_history_->size() >= history_size_->get()){
+
+            peakiness_history_avg = std::accumulate(peakiness_history_->end()-history_size_->get(),
+                                                    peakiness_history_->end(), 0)/ history_size_->get();
+
+            if(peakiness_history_->size() == history_size_->get()){
+                LOG(INFO)<< name() << "Enough history has been agregated. Peakiness average is " << peakiness_history_avg;
             }
 
-            // compute peakiness
-            // compute peakiness average across history
-            // compute slope differences (2nd derivative)
+            posterior_criteria_met = peakiness > min_peakiness_() &&
+                    peakiness_history_avg > min_peakiness_avg_() &&
+                    std::abs(slope-prev_slope) < max_2nd_derivative_();
 
-            iter_max = std::max_element(data_in->data().begin(), data_in->data().end());
-            max = std::distance(data_in->data().begin(), iter_max);
-            bool posterior_criteria_met = peakiness > min_peakiness_() &&
-                                          peakiness_history_avg > min_peakiness_avg_() &&
-                                          std::abs(slope_differences()).min() < max_2nd_derivative_()
-            // claim output data buckets
             if(posterior_criteria_met){
-               data_out = data_out_port_->slot(s_)->ClaimData(false);
+                data_out = data_out_port_->slot(0)->ClaimData(false);
 
-               data_out->set_source_timestamp();
-               data_out->set_hardware_timestamp(data_in->hardware_timestamp());
-               data_out->set_event("replay");
-               data_out_port_->slot(s_)->PublishData();
+                data_out->set_source_timestamp();
+                data_out->set_hardware_timestamp(data_in->hardware_timestamp());
+                data_out->set_event("replay");
+                data_out_port_->slot(0)->PublishData();
             }
 
-            data_in_port_->slot(s_)->ReleaseData();
         }
     }
 }
+
+
 
 
 REGISTERPROCESSOR(ReplayDetector)
