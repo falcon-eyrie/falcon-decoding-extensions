@@ -12,7 +12,7 @@ Output port:
   - name: data
     type: ColumnData <double>
     slots: 1-385
-    description: data packet containing spikes with the selected features (fixed size of 100 spikes - filled with 0 spikes)
+    description: data packet containing spikes with the selected features. The packet is expandable - aka nsamples is resized for the real number of spikes.
 
 Options:
   - &threshold
