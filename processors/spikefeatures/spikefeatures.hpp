@@ -55,7 +55,7 @@ public:
  const std::string THRESHOLD = "threshold";
  std::vector<std::string> features_labels_;
  YAML::Node default_features_;
- int s_ = 0;
+ int slot_ = 0;
 
 private:
  options::Double initial_threshold_{70.};
