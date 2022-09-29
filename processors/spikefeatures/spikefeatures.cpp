@@ -102,7 +102,7 @@ void SpikeFeatures::CompleteStreamInfo() {
             for(auto chan: data_in_port_->prototype(slot_).labels()){
                 try {
                     channel_pos_().at(chan);
-                } catch (std::out_of_range) {
+                } catch (const std::out_of_range& oor) {
                     throw  ProcessingConfigureError("The depth feature is selected but the channelmap given in input "
                                                     "does not contain the corresponding depth to the channel " + chan, name());
                 }
