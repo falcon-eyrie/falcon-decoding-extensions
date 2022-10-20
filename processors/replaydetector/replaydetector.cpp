@@ -68,7 +68,7 @@ void ReplayDetector::CreatePorts(){
 void ReplayDetector::Process(ProcessingContext &context) {
     ColumnsType<double>::Data *data_in = nullptr;
     EventType::Data *data_out = nullptr;
-    std::vector<double>::iterator iter_max;
+    ColumnsType<double>::Data::column_iterator iter_max;
     unsigned long peak_grid_index;
     double peakiness;
     unsigned long  win_half1, win_half2;
@@ -83,18 +83,15 @@ void ReplayDetector::Process(ProcessingContext &context) {
             break;
         }
 
-        iter_max = std::max_element(data_in->data().begin(), data_in->data().end());
-        peak_grid_index = std::distance(data_in->data().begin(), iter_max);
+        iter_max = std::max_element(data_in->begin_column("posterior"), data_in->end_column("posterior"));
+        peak_grid_index = std::distance(data_in->begin_column("posterior"), iter_max);
         // compute peakiness
 
         win_half1 = std::min(half_integration_window_(), peak_grid_index);
         win_half2 = std::min(half_integration_window_(), data_in->nsamples() - peak_grid_index - 1);
 
-        for (auto g = peak_grid_index - win_half1; g <= peak_grid_index + win_half2; ++ g) {
-            peakiness += data_in->data()[g];
-        }
-
-        peakiness= peakiness /  std::accumulate(data_in->data().begin(), data_in->data().end(), 0);
+        peakiness= std::accumulate(iter_max - win_half1,
+                                   iter_max + win_half2, 0.0)/data_in->sum_column("posterior");
 
         data_in_port_->slot(0)->ReleaseData();
 
