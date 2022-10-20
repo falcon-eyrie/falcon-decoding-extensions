@@ -68,7 +68,7 @@ void OnlineDecoder::Process(ProcessingContext &context){
             }
 
             // Merge all logL sources by summation
-            std::transform(logL.begin(), logL.end(), data_in->data().begin(),
+            std::transform(logL.begin(), logL.end(), data_in->begin_column("logL"),
                            logL.begin(), std::plus<double>());
 
             if(slot_==0){

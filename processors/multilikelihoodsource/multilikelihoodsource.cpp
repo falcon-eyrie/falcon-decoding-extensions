@@ -105,7 +105,7 @@ void MultiLikelihoodSource::Process(ProcessingContext &context){
 
             std::copy(data_in->data().begin(),
                       data_in->data().end(),
-                       std::back_inserter(events_[slot_]));
+                      std::back_inserter(events_[slot_]));
 
             if(slot_==0 and npacket == 0){
                 hardware_ts = data_in->hardware_timestamp();
@@ -129,7 +129,6 @@ void MultiLikelihoodSource::Process(ProcessingContext &context){
                                                                             logL.data());
                events_[slot_].clear();
            }
-
            npacket =0;
            data_out = data_out_port_->slot(0)->ClaimData(false);
            data_out->set_data_column("logL", logL);
