@@ -157,16 +157,15 @@ void SpikeFeatures::Process(ProcessingContext &context) {
             spike_detectors_[slot_]->set_peak_life_time(peak_lifetime_->get());
 
             unsigned int spike_number = 0;
-            for (sample = 0; sample < data_in->nsamples();++sample) {
+            for (sample = 0; sample < data_in->nsamples();sample++) {
 
-                if (spike_detectors_[slot_]->is_spike<double *>(
+                if (spike_detectors_[slot_]->is_spike<ColumnsType<double>::Data::sample_iterator>(
                             data_in->sample_timestamp(sample),
                             data_in->begin_sample(sample))) {
 
                     amp = spike_detectors_[slot_]->amplitudes_detected_spike();
                     max_index = std::max_element(amp.begin(), amp.end()) - amp.begin();
-                    channel_label = data_in->labels()[static_cast<double>(max_index)];
-
+                    channel_label = data_in->labels()[max_index];
                     feature_str = "(";
 
                     if(default_features_["time"].as<bool>()){
@@ -175,6 +174,7 @@ void SpikeFeatures::Process(ProcessingContext &context) {
                     }
 
                     if(default_features_["channel index"].as<bool>()){
+
                         data_out->set_data_sample(spike_number, "channel index", std::stod(channel_label));
                         feature_str += "channel index: " + channel_label;
                     }
@@ -190,11 +190,12 @@ void SpikeFeatures::Process(ProcessingContext &context) {
                     }
 
                     if(default_features_["depth"].as<bool>()){
+                        channel_label = data_in->labels()[max_index];
                         data_out->set_data_sample(spike_number, "depth",  channel_pos_().at(channel_label));
                         feature_str += "depth: " + std::to_string(data_out->data_sample(spike_number, "depth"));
                     }
 
-                    LOG(DEBUG)<< "Spike detected : " + feature_str + ")";
+                    LOG(DEBUG) << name() << " Spike detected : " + feature_str + ") ts= " << sample << " channel =" << channel_label;
                     spike_number++;
                 }
             }
