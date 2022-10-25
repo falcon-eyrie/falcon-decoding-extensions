@@ -36,7 +36,8 @@ class SpikeFeatures : public IProcessor {
   // DATA PORTS
  protected:
   PortIn<TimeSeriesType<double>> *data_in_port_;
-  PortOut<ColumnsType<double>> *data_out_port_;
+  PortOut<ColumnsType<double>> *encoding_out_port_;
+  PortOut<ColumnsType<double>> *decoding_out_port_;
 
 protected:
  std::vector<std::unique_ptr<dsp::algorithms::SpikeDetector>> spike_detectors_;
@@ -46,7 +47,7 @@ protected:
 protected:
  StaticState<double> *threshold_;
  StaticState<unsigned int> *peak_lifetime_;
-
+ FollowerState<bool> *to_decode_;
  // CONSTANTS
 public:
  const uint32_t MAX_NCHANNELS=384;
@@ -63,4 +64,5 @@ private:
  options::Value<std::vector<std::string>, false> features_{};
  options::Value<std::map<std::string, double>, false> channel_pos_{};
  options::Bool invert_signal_{true};
+ options::Bool do_encoding_{true};
 };
