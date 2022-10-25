@@ -37,11 +37,13 @@ class ReplayDetector : public IProcessor {
  protected:
   PortIn<ColumnsType<double>> *data_in_port_;
   PortOut<EventType> *data_out_port_;
+  PortIn<EventType> *event_in_port_;
 
  // STATES
 protected:
   StaticState<unsigned long> *history_size_;
   std::vector<double>* peakiness_history_;
+  std::vector<double>* peak_history_;
 
 private:
  options::Value<unsigned long, true> initial_history_{3};
@@ -51,7 +53,7 @@ private:
  options::Int update_interval_{10};
  options::Value<unsigned long, true>  half_integration_window_{4};
 
-
+ options::Bool spiking_activity_{false};
 
 
 };

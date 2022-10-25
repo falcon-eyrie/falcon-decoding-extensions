@@ -43,17 +43,20 @@ ReplayDetector::ReplayDetector() : IProcessor(){
     add_option("min peakiness avg", min_peakiness_avg_,"");
     add_option("max 2nd derivative", max_2nd_derivative_,"");
     add_option("update interval", update_interval_,"");
-    add_option("half integration window", half_integration_window_,
-               "");
+    add_option("half integration window", half_integration_window_,"");
+    add_option("spiking activity sync", spiking_activity_,
+               "deliver replay event when synchronize with another spiking activity (ripple, burst...)");
 }
 
 
 void ReplayDetector::CreatePorts(){
-    data_in_port_ = create_input_port<ColumnsType<double>>(
-                                                              ColumnsType<double>::Capabilities(ChannelRange(1)),
+    data_in_port_ = create_input_port<ColumnsType<double>>(ColumnsType<double>::Capabilities(ChannelRange(1)),
                                                               PortInPolicy(SlotRange(1)));
 
-
+    if(spiking_activity_()){
+        event_in_port_ = create_input_port<EventType>(EventType::Capabilities(),
+                                                     PortInPolicy(SlotRange(1)));
+    }
     data_out_port_ = create_output_port<EventType>(
                 EventType::Parameters("Replay"),
                 PortOutPolicy(SlotRange(1)));
@@ -68,6 +71,7 @@ void ReplayDetector::CreatePorts(){
 void ReplayDetector::Process(ProcessingContext &context) {
     ColumnsType<double>::Data *data_in = nullptr;
     EventType::Data *data_out = nullptr;
+    EventType::Data *spiking_event_in = nullptr;
     ColumnsType<double>::Data::column_iterator iter_max;
     unsigned long peak_grid_index;
     double peakiness;
@@ -75,6 +79,7 @@ void ReplayDetector::Process(ProcessingContext &context) {
     peakiness_history_->clear();
     double peakiness_history_avg, prev_slope, slope=0;
     bool posterior_criteria_met;
+    int spiking_event_received;
 
     while (!context.terminated()) {
         peakiness = 0;
@@ -82,7 +87,13 @@ void ReplayDetector::Process(ProcessingContext &context) {
         if (!data_in_port_->slot(0)->RetrieveData(data_in) ){
             break;
         }
+        if(spiking_activity_()){
+            if (!event_in_port_->slot(0)->RetrieveData(spiking_event_in, 0) ){
+                break;
+            }
 
+            spiking_event_received = event_in_port_->slot(0)->status_read();
+        }
         iter_max = std::max_element(data_in->begin_column("posterior"), data_in->end_column("posterior"));
         peak_grid_index = std::distance(data_in->begin_column("posterior"), iter_max);
         // compute peakiness
@@ -97,11 +108,12 @@ void ReplayDetector::Process(ProcessingContext &context) {
 
         // compute peakiness average across history
         peakiness_history_->push_back(peakiness);
+        peak_history_->push_back(peak_grid_index);
         // compute slope differences (2nd derivative)
         // compute linear regression on the history
         // save the slope
         prev_slope = slope;
-        slope = compute_slope(*peakiness_history_);
+        slope = compute_slope(*peak_history_);
 
         // do the diff with the previous slope
 
@@ -116,7 +128,8 @@ void ReplayDetector::Process(ProcessingContext &context) {
 
             posterior_criteria_met = peakiness > min_peakiness_() &&
                     peakiness_history_avg > min_peakiness_avg_() &&
-                    std::abs(slope-prev_slope) < max_2nd_derivative_();
+                    std::abs(slope-prev_slope) < max_2nd_derivative_()
+                    && (!spiking_activity_() or spiking_event_received > 0);
 
             if(posterior_criteria_met){
                 data_out = data_out_port_->slot(0)->ClaimData(false);
