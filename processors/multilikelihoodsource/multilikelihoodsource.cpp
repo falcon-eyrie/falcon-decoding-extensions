@@ -41,17 +41,21 @@ void MultiLikelihoodSource::CreatePorts() {
   data_out_port_ = create_output_port<ColumnsType<double>>(
       "loglikelihood", ColumnsType<double>::Parameters({"logL"}),
       PortOutPolicy(SlotRange(0, 1)));
+
+
+  to_decode_ = create_follower_state("to decode", true, Permission::READ);
 }
 
 void MultiLikelihoodSource::CompleteStreamInfo() {
 
   nslots_ = data_in_port_->number_of_slots();
-  std::string stream_name;
+  std::string stream_name, likelihood_path;
 
   for (slot_ = 0; slot_ < nslots_; ++slot_) {
       stream_name = data_in_port_->streaminfo(slot_).stream_name();
-      if (not path_exists(path_ + "/" + stream_name + ".hdf5")){
-          throw ProcessingConfigureError("The path for the model does not exists: " + path_, name());
+      likelihood_path = path_ + "/" + stream_name + ".hdf5";
+      if (not path_exists(likelihood_path)){
+          throw ProcessingConfigureError("The path for the model does not exists: " + likelihood_path, name());
       }
       model_[stream_name] = PoissonLikelihood::load_from_hdf5( path_ + "/" + stream_name + ".hdf5");
 
@@ -102,11 +106,11 @@ void MultiLikelihoodSource::Process(ProcessingContext &context){
             if (!data_in_port_->slot(slot_)->RetrieveData(data_in)) {
               break;
             }
-
-            std::copy(data_in->data().begin(),
-                      data_in->data().end(),
-                      std::back_inserter(events_[slot_]));
-
+            if(to_decode_->get()){
+                std::copy(data_in->data().begin(),
+                          data_in->data().end(),
+                          std::back_inserter(events_[slot_]));
+            }
             if(slot_==0 and npacket == 0){
                 hardware_ts = data_in->hardware_timestamp();
             }
