@@ -1,0 +1,23 @@
+Description: Merge all log likelihood given in input and compute the posterior likelihoods based on an offline model.
+
+Input ports:
+  - name: data
+    type: ColumnType <double>
+    slots: 1-N
+    description: log likelihood column x grid size samples
+
+Output port:
+  - name: data
+    type: ColumnType
+    slots: 1
+    description: posterior likelihood column x grid size samples
+
+Options:
+  - name: normalize
+    type: bool
+    default: True
+    description: normalize the posterior likelihood
+  - name: decoding model path
+    type: string
+    default: empty, required option
+    description: path of the trained offline model
