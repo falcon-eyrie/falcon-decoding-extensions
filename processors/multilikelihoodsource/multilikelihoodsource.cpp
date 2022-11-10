@@ -22,83 +22,65 @@
 
 MultiLikelihoodSource::MultiLikelihoodSource(): IProcessor(){
     add_option("decoding size", delta_t_, "Time bin size for decoding (aka delta_t).");
-    add_option("decoding model path", model_path_, "path of the hdf5 decoding model computed offline.", true);
 }
 
-void MultiLikelihoodSource::Configure(const GlobalContext &context){
-    path_ = context.resolve_path(model_path_());
-    if (not path_exists(path_)){
-            throw ProcessingConfigureError("The path for the model does not exists: " + path_, name());
-    }
-}
 
 void MultiLikelihoodSource::CreatePorts() {
 
   data_in_port_ = create_input_port<ColumnsType<double>>(
-      ColumnsType<double>::Capabilities(ChannelRange(1, MAX_NCHANNELS), SampleRange(0, MAX_NCHANNELS)),
+      ColumnsType<double>::Capabilities(ChannelRange(1, MAX_NCHANNELS), SampleRange(0, 30000)),
       PortInPolicy(SlotRange(0, MAX_NCHANNELS)));
 
   data_out_port_ = create_output_port<ColumnsType<double>>(
-      "loglikelihood", ColumnsType<double>::Parameters({"logL"}),
-      PortOutPolicy(SlotRange(0, 1)));
-
+      "loglikelihood", ColumnsType<double>::Parameters({"logL"}, 0, true),
+      PortOutPolicy(SlotRange(1)));
 
   to_decode_ = create_follower_state("to decode", true, Permission::READ);
+
+  shared_likelihoods_ = create_follower_state("likelihoods",
+                                              (std::map<std::string, std::shared_ptr<PoissonLikelihood>>*)nullptr,
+                                              Permission::NONE);
 }
 
 void MultiLikelihoodSource::CompleteStreamInfo() {
 
   nslots_ = data_in_port_->number_of_slots();
-  std::string stream_name, likelihood_path;
 
   for (slot_ = 0; slot_ < nslots_; ++slot_) {
-      stream_name = data_in_port_->streaminfo(slot_).stream_name();
-      likelihood_path = path_ + "/" + stream_name + ".hdf5";
-      if (not path_exists(likelihood_path)){
-          throw ProcessingConfigureError("The path for the model does not exists: " + likelihood_path, name());
-      }
-      model_[stream_name] = PoissonLikelihood::load_from_hdf5( path_ + "/" + stream_name + ".hdf5");
-
-
-      std::vector<std::string> feats(model_[stream_name]->event_distribution().space().specification().names());
-      feats.resize(model_[stream_name]->ndim_events());
-
-      if(model_[stream_name]->ndim_events() != data_in_port_->prototype(slot_).ncolumns()){
-          throw ProcessingConfigureError("There is not the same number of features between"
-                                           " what was used to train model and the one used here."
-                                           " \nModel features are : "
-                                         + join(feats,", ")
-                                         + "\nFalcon features are: "
-                                         + join(data_in_port_->prototype(slot_).labels(), ", "));
-      }
-
-      for(uint i=0; i< feats.size(); i++){
-          if(feats[i].compare(data_in_port_->prototype(slot_).labels()[i])!=0){
-              throw ProcessingConfigureError("The features used to train the model seems "
-                                             "different than the one used here. \nModel features are : "
-                                             + join(feats,", ")
-                                             + "\nFalcon features are: "
-                                             + join(data_in_port_->prototype(slot_).labels(), ", "));
-          }
-      }
-
       events_.push_back({});
   }
 
-  grid_size_ = model_.begin()->second->grid().size();
-
-  data_out_port_->streaminfo(0).set_parameters(ColumnsType<double>::Parameters({"logL"}, grid_size_));
   data_out_port_->streaminfo(0).set_stream_rate(1/delta_t_());
-
   buffer_packet_size_ = data_in_port_->streaminfo(0).stream_rate()*delta_t_();
+}
+
+void MultiLikelihoodSource::Prepare(GlobalContext &context){
+
+    if( shared_likelihoods_->get() == nullptr){
+        throw ProcessingPrepareError("The Multilikelihood processor is not connected "
+                                     "to an Encoding processor (used for load/update the model).", name());
+    }
+
+    grid_size_= shared_likelihoods_->get()->begin()->second->grid().size();
+
+    for (slot_ = 0; slot_ < nslots_; ++slot_) {
+        try {
+             shared_likelihoods_->get()->at(data_in_port_->streaminfo(slot_).stream_name());
+        } catch (const std::out_of_range& e) {
+           throw ProcessingPrepareError("The decoding model does not contain this likelihood label: "
+                                        + data_in_port_->streaminfo(slot_).stream_name());
+        }
+    }
 }
 
 void MultiLikelihoodSource::Process(ProcessingContext &context){
     ColumnsType<double>::Data *data_in = nullptr;
     ColumnsType<double>::Data *data_out = nullptr;
     uint64_t hardware_ts;
-    std::vector<double> logL(grid_size_);
+
     size_t npacket = 0;
+
+    std::vector<double> logL(grid_size_);
 
     while (!context.terminated()) {
 
@@ -124,10 +106,7 @@ void MultiLikelihoodSource::Process(ProcessingContext &context){
            std::fill(logL.begin(), logL.end(), 0);
 
            for (slot_ = 0; slot_ < nslots_; ++slot_) {
-               for(auto i: events_[slot_]){
-                   LOG(UPDATE) << i;
-               }
-               model_[data_in_port_->streaminfo(slot_).stream_name()]->logL(events_[slot_].data(),
+               shared_likelihoods_->get()->at(data_in_port_->streaminfo(slot_).stream_name())->logL(events_[slot_].data(),
                                                                             events_[slot_].size(),
                                                                             delta_t_(),
                                                                             logL.data());
@@ -140,7 +119,6 @@ void MultiLikelihoodSource::Process(ProcessingContext &context){
            data_out->set_source_timestamp();
            data_out_port_->slot(0)->PublishData();
        }
-
     }
 }
 

@@ -21,34 +21,22 @@
 
 OnlineDecoder::OnlineDecoder() : IProcessor(){
     add_option("normalize", normalize_, "enable likelihood normalization");
-    add_option("decoding model path", model_path_, "path of the hdf5 decoding model computed offline.", true);
-}
-void OnlineDecoder::Configure(const GlobalContext &context){
-
-    auto path = context.resolve_path(model_path_())+"/decoder.hdf5";
-    LOG(DEBUG) << "Using decoding model in path: " << path;
-    if (not path_exists(path)){
-            throw ProcessingConfigureError(". The path for the model does not exists: " + path, name());
-    }
-
-    prior_ = load_prior_from_file(path)[0];
 }
 
 void OnlineDecoder::CreatePorts(){
-    data_in_port_ = create_input_port<ColumnsType<double>>("loglikelihood", ColumnsType<double>::Capabilities({"logL"}),
+    data_in_port_ = create_input_port<ColumnsType<double>>("loglikelihood", ColumnsType<double>::Capabilities({"logL"}, SampleRange(0, 30000)),
                                                             PortInPolicy(SlotRange(0, 400)));
 
-    data_out_port_ = create_output_port<ColumnsType<double>>("posterior", ColumnsType<double>::Parameters({"posterior likelihood"},
-                                                             10),
-                                                             PortOutPolicy());
+    data_out_port_ = create_output_port<ColumnsType<double>>("posterior", ColumnsType<double>::Parameters({"posterior likelihood"}, 0, true),
+                                                             PortOutPolicy(SlotRange(1)));
+
+    shared_priors_ = create_follower_state("priors", (std::vector<double>*)nullptr, Permission::NONE);
+
 }
 
 void OnlineDecoder::CompleteStreamInfo() {
-    grid_size_ = data_in_port_->prototype(0).nsamples(); //decoder_->grid_size();
     nslots_ = data_in_port_->number_of_slots();
-
     data_out_port_->streaminfo(0).set_stream_parameters(data_in_port_->streaminfo(0));
-    data_out_port_->streaminfo(0).set_parameters(ColumnsType<double>::Parameters({"posterior likelihood"}, grid_size_));
 }
 
 void OnlineDecoder::Process(ProcessingContext &context){
@@ -56,15 +44,20 @@ void OnlineDecoder::Process(ProcessingContext &context){
     ColumnsType<double>::Data* data_in = nullptr;
     ColumnsType<double>::Data *data_out = nullptr;
     uint64_t hardware_ts;
-
-    std::vector<double> logL(grid_size_);
-
+    std::vector<double> logL;
 
     while (!context.terminated()) {
-        std::fill(logL.begin(), logL.end(), 0);
+
         for (slot_ = 0; slot_ < nslots_; ++slot_) {
             if (!data_in_port_->slot(slot_)->RetrieveData(data_in)) {
                 break;
+            }
+            grid_size_ = data_in->nsamples();
+
+            if(slot_ == 0){
+                logL.resize(grid_size_);
+                std::fill_n(logL.begin(), grid_size_, 0);
+                LOG(INFO) << grid_size_;
             }
 
             // Merge all logL sources by summation
@@ -76,10 +69,9 @@ void OnlineDecoder::Process(ProcessingContext &context){
             }
 
             data_in_port_->slot(slot_)->ReleaseData();
-
         }
 
-        compute_posterior(logL.data(), prior_, grid_size_, normalize_());
+        compute_posterior(logL.data(), *shared_priors_->get(), grid_size_, normalize_());
         data_out = data_out_port_->slot(0)->ClaimData(false);
         data_out->set_hardware_timestamp(hardware_ts);
         data_out->set_source_timestamp();

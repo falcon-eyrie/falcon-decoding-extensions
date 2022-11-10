@@ -29,7 +29,6 @@ class OnlineDecoder : public IProcessor{
     // CONSTRUCTOR and OVERLOADED METHODS
    public:
     OnlineDecoder();
-    void Configure(const GlobalContext &context) override;
     void CreatePorts() override;
     void CompleteStreamInfo() override;
     void Process(ProcessingContext &context) override;
@@ -37,7 +36,7 @@ class OnlineDecoder : public IProcessor{
     // VARIABLES
    protected:
     unsigned int grid_size_;
-    std::vector<double>  prior_;
+    FollowerState<std::vector<double>*> *shared_priors_ ;
     unsigned int slot_;
     SlotType nslots_;
 
@@ -48,5 +47,4 @@ class OnlineDecoder : public IProcessor{
     // OPTIONS
    protected:
     options::Bool normalize_{true};
-    options::String model_path_{};
 };

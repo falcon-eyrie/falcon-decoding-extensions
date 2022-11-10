@@ -27,15 +27,14 @@ class MultiLikelihoodSource : public IProcessor{
    public:
     MultiLikelihoodSource();
     void CreatePorts() override;
-    void Configure(const GlobalContext &context) override;
     void CompleteStreamInfo() override;
+    void Prepare(GlobalContext &context) override;
     void Process(ProcessingContext &context) override;
 
     // VARIABLES
    protected:
-   std::map<std::string, std::shared_ptr<PoissonLikelihood>> model_;
+   FollowerState<std::map<std::string, std::shared_ptr<PoissonLikelihood>>*> *shared_likelihoods_ ;
    unsigned int grid_size_;
-   std::string path_;
    unsigned int slot_;
    SlotType nslots_;
    size_t buffer_packet_size_;
@@ -50,7 +49,6 @@ class MultiLikelihoodSource : public IProcessor{
    protected:
     options::Measurement<double, false> delta_t_{
         0.02, "second", options::positive<double>()};
-    options::String model_path_{};
 
    // CONSTANT
    protected:
