@@ -33,11 +33,10 @@ class OnlineEncoder : public IProcessor{
     void CreatePorts() override;
     void CompleteStreamInfo() override;
     void Process(ProcessingContext &context) override;
+    void Postprocess(ProcessingContext &context) override;
 
     // VARIABLES
    protected:
-    unsigned int grid_size_;
-    std::vector<double>  prior_;
     unsigned int slot_;
     SlotType nslots_;
     std::string path_;
@@ -48,15 +47,14 @@ class OnlineEncoder : public IProcessor{
     PortIn<ColumnsType<double>> *  data_in_port_;
     FollowerState<bool> *to_decode_;
 
-    std::shared_ptr<Decoder> model_;
-    //BroadcasterState<std::map<std::string, std::shared_ptr<PoissonLikelihood>>*> shared_likelihoods_ ;
-    //BroadcasterState<std::vector<double>> shared_priors_ ;
+    BroadcasterState<std::map<std::string, std::shared_ptr<PoissonLikelihood>>*> *shared_likelihoods_ ;
+    BroadcasterState<std::vector<double>*> *shared_priors_ ;
 
     std::map<std::string, std::shared_ptr<PoissonLikelihood>> likelihoods_;
 
-    //PortOut<ColumnsType<double>> *data_out_port_; //2d map posterior values
     // OPTIONS
    protected:
     options::Double update_frequency_{1};
     options::String model_path_{};
+    options::Bool save_model_{true};
 };

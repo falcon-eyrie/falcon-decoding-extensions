@@ -20,20 +20,23 @@
 #include "onlineencoder.hpp"
 
 OnlineEncoder::OnlineEncoder() : IProcessor(){
-    add_option("decoding model path", model_path_, "path of the hdf5 decoding model computed offline.", true);
-
+    add_option("model path", model_path_, "path of the hdf5 decoding model computed offline.", true);
     add_option("update model", update_frequency_, "frequency to update the model.");
-
+    add_option("save model", save_model_, "save model after processing");
 }
-void OnlineEncoder::Configure(const GlobalContext &context){
 
+void OnlineEncoder::Configure(const GlobalContext &context){
+    LOG(INFO) << model_path_();
     path_ = context.resolve_path(model_path_());
-    LOG(DEBUG) << "Using decoding model in path: " << path_;
+
     if (not path_exists(path_)){
             throw ProcessingConfigureError(". The path for the model does not exists: " + path_, name());
     }
+    LOG(DEBUG) << "Using decoding model in path: " << path_;
 
-
+    if (not path_exists(path_+"/decoder.hdf5")){
+            throw ProcessingConfigureError(". The path for the decoder does not exists: " + path_+"/decoder.hdf5", name());
+    }
 }
 
 void OnlineEncoder::CreatePorts(){
@@ -42,16 +45,13 @@ void OnlineEncoder::CreatePorts(){
         ColumnsType<double>::Capabilities(ChannelRange(1, MAX_NCHANNELS), SampleRange(0, MAX_NCHANNELS)),
         PortInPolicy(SlotRange(0, MAX_NCHANNELS)));
 
-
-    /*data_out_port_ = create_output_port<ColumnsType<double>>("posterior", ColumnsType<double>::Parameters({"posterior likelihood"},
-                                                             10),
-                                                             PortOutPolicy());*/
-
     to_decode_ = create_follower_state("to decode", true, Permission::READ);
 
-    // TO FIX
-    //shared_likelihoods_ = create_broadcaster_state("likelihoods_", nullptr, Permission::NONE);
-    //shared_priors_ = create_broadcaster_state("priors", model_->prior_), Permission::NONE);
+    shared_likelihoods_ = create_broadcaster_state("likelihoods",
+                                                   (std::map<std::string, std::shared_ptr<PoissonLikelihood>>*)nullptr,
+                                                   Permission::NONE);
+
+    shared_priors_ = create_broadcaster_state("priors", (std::vector<double>*)nullptr, Permission::NONE);
 }
 
 void OnlineEncoder::CompleteStreamInfo() {
@@ -69,15 +69,17 @@ void OnlineEncoder::CompleteStreamInfo() {
 
 
         std::vector<std::string> feats(likelihoods_[stream_name]->event_distribution().space().specification().names());
-        feats.resize(likelihoods_[stream_name]->ndim_events());
+        if(feats.size() != data_in_port_->prototype(slot_).ncolumns()){ // test if encoding feature in input
+            if(likelihoods_[stream_name]->ndim_events() != data_in_port_->prototype(slot_).ncolumns()){ // test if decoding feature only in input
+                throw ProcessingConfigureError("There is not the same number of features between"
+                                                 " what was used to train model and the one used here."
+                                                 " \nModel features are : "
+                                               + join(feats,", ")
+                                               + "\nFalcon features are: "
+                                               + join(data_in_port_->prototype(slot_).labels(), ", "));
+            }
 
-        if(likelihoods_[stream_name]->ndim_events() != data_in_port_->prototype(slot_).ncolumns()){
-            throw ProcessingConfigureError("There is not the same number of features between"
-                                             " what was used to train model and the one used here."
-                                             " \nModel features are : "
-                                           + join(feats,", ")
-                                           + "\nFalcon features are: "
-                                           + join(data_in_port_->prototype(slot_).labels(), ", "));
+            feats.resize(likelihoods_[stream_name]->ndim_events());
         }
 
         for(uint i=0; i< feats.size(); i++){
@@ -89,22 +91,22 @@ void OnlineEncoder::CompleteStreamInfo() {
                                                + join(data_in_port_->prototype(slot_).labels(), ", "));
             }
         }
+        shared_likelihoods_->set(&likelihoods_);
+    }
+    // prior_ = load_prior_from_file(path_+"/decoder.hdf5")[0]; Does not work anymore ??? why??
 
-        model_ = Decoder::load_from_hdf5(path_);
 
-        //shared_likelihoods_.set(likelihoods_);
-        //shared_priors_.set(model_.priors());
-
-}
 }
 
 void OnlineEncoder::Process(ProcessingContext &context){
 
     ColumnsType<double>::Data* data_in = nullptr;
-
-    std::vector<double> logL(grid_size_);
     int npacket = 0;
     bool to_encode;
+    // fix priors to 0 in waiting to find the bug
+    std::vector<double> prior(shared_likelihoods_->get()->begin()->second->grid().size());
+    std::fill_n(prior.begin(), shared_likelihoods_->get()->begin()->second->grid().size(), 0);
+    shared_priors_->set(&prior);
 
     while (!context.terminated()) {
         to_encode = not to_decode_->get();
@@ -116,25 +118,27 @@ void OnlineEncoder::Process(ProcessingContext &context){
             }
 
             if(to_encode){
-                // Train model / likelihood
-
-
+                likelihoods_[data_in_port_->streaminfo(slot_).stream_name()]->add_events(data_in->data());
             }
 
-
-
             data_in_port_->slot(slot_)->ReleaseData();
-
         }
 
         if(to_encode){npacket++;}
 
         if(npacket >= update_frequency_()){
-            //shared_likelihoods_.set(likelihoods_);
-            //shared_priors_.set(model_.priors());
+            shared_likelihoods_->set(&likelihoods_);
         }
     }
+}
 
+void OnlineEncoder::Postprocess(ProcessingContext &context) {
+    if(save_model_()){
+        for (slot_ = 0; slot_ < nslots_; ++slot_) {
+            likelihoods_[data_in_port_->streaminfo(slot_).stream_name()]->save_to_hdf5(
+                        path_+"/falcon/"+data_in_port_->streaminfo(slot_).stream_name());
+        }
+    }
 }
 
 REGISTERPROCESSOR(OnlineEncoder)
