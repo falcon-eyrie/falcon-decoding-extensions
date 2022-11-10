@@ -42,8 +42,6 @@ class ReplayDetector : public IProcessor {
  // STATES
 protected:
   StaticState<unsigned long> *history_size_;
-  std::vector<double>* peakiness_history_;
-  std::vector<double>* peak_history_;
 
 private:
  options::Value<unsigned long, true> initial_history_{3};

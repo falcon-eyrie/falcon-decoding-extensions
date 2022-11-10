@@ -50,19 +50,21 @@ ReplayDetector::ReplayDetector() : IProcessor(){
 
 
 void ReplayDetector::CreatePorts(){
-    data_in_port_ = create_input_port<ColumnsType<double>>(ColumnsType<double>::Capabilities(ChannelRange(1)),
+    data_in_port_ = create_input_port<ColumnsType<double>>("posterior", ColumnsType<double>::Capabilities(ChannelRange(1), SampleRange(0, 30000)),
                                                               PortInPolicy(SlotRange(1)));
 
     if(spiking_activity_()){
-        event_in_port_ = create_input_port<EventType>(EventType::Capabilities(),
+        event_in_port_ = create_input_port<EventType>("spiking activity", EventType::Capabilities(),
                                                      PortInPolicy(SlotRange(1)));
     }
+
     data_out_port_ = create_output_port<EventType>(
                 EventType::Parameters("Replay"),
                 PortOutPolicy(SlotRange(1)));
 
 
     history_size_= create_static_state("history size", initial_history_(), true, Permission::WRITE);
+
 
 }
 
@@ -76,10 +78,12 @@ void ReplayDetector::Process(ProcessingContext &context) {
     unsigned long peak_grid_index;
     double peakiness;
     unsigned long  win_half1, win_half2;
-    peakiness_history_->clear();
     double peakiness_history_avg, prev_slope, slope=0;
     bool posterior_criteria_met;
     int spiking_event_received;
+
+    std::vector<double> peakiness_history;
+    std::vector<double> peak_history;
 
     while (!context.terminated()) {
         peakiness = 0;
@@ -94,35 +98,37 @@ void ReplayDetector::Process(ProcessingContext &context) {
 
             spiking_event_received = event_in_port_->slot(0)->status_read();
         }
-        iter_max = std::max_element(data_in->begin_column("posterior"), data_in->end_column("posterior"));
-        peak_grid_index = std::distance(data_in->begin_column("posterior"), iter_max);
+
+        iter_max = std::max_element(data_in->begin_column("posterior likelihood"), data_in->end_column("posterior likelihood"));
+        peak_grid_index = std::distance(data_in->begin_column("posterior likelihood"), iter_max);
+
         // compute peakiness
 
         win_half1 = std::min(half_integration_window_(), peak_grid_index);
         win_half2 = std::min(half_integration_window_(), data_in->nsamples() - peak_grid_index - 1);
 
         peakiness= std::accumulate(iter_max - win_half1,
-                                   iter_max + win_half2, 0.0)/data_in->sum_column("posterior");
+                                   iter_max + win_half2, 0.0)/data_in->sum_column("posterior likelihood");
 
         data_in_port_->slot(0)->ReleaseData();
 
         // compute peakiness average across history
-        peakiness_history_->push_back(peakiness);
-        peak_history_->push_back(peak_grid_index);
+        peakiness_history.push_back(peakiness);
+        peak_history.push_back(peak_grid_index);
         // compute slope differences (2nd derivative)
         // compute linear regression on the history
         // save the slope
         prev_slope = slope;
-        slope = compute_slope(*peak_history_);
+        slope = compute_slope(peak_history);
 
         // do the diff with the previous slope
 
-        if(peakiness_history_->size() >= history_size_->get()){
+        if(peakiness_history.size() >= history_size_->get()){
 
-            peakiness_history_avg = std::accumulate(peakiness_history_->end()-history_size_->get(),
-                                                    peakiness_history_->end(), 0)/ history_size_->get();
+            peakiness_history_avg = std::accumulate(peakiness_history.end()-history_size_->get(),
+                                                    peakiness_history.end(), 0)/ history_size_->get();
 
-            if(peakiness_history_->size() == history_size_->get()){
+            if(peakiness_history.size() == history_size_->get()){
                 LOG(INFO)<< name() << "Enough history has been agregated. Peakiness average is " << peakiness_history_avg;
             }
 
