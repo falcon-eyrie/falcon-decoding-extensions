@@ -22,21 +22,31 @@
 SpatialFeatures::SpatialFeatures() : IProcessor(){}
 
 void SpatialFeatures::CreatePorts(){
-    positions_in_port_ = create_input_port<ColumnsType<double>>("positions", ColumnsType<double>::Capabilities({"logL"}),
-                                                            PortInPolicy(SlotRange(0, 400)));
 
-    spike_in_port_ = create_input_port<ColumnsType<double>>("spikefeatures", ColumnsType<double>::Capabilities({"logL"}),
+    positions_in_port_ = create_input_port<TrackingType>("position", TrackingType::Capabilities(),
+                                                         PortInPolicy(SlotRange(1)));
+
+    spike_in_port_ = create_input_port<ColumnsType<double>>("spike features", ColumnsType<double>::Capabilities(ChannelRange(1, 10), SampleRange(0, 30000)),
                                                             PortInPolicy(SlotRange(0, 400)));
 
     data_out_port_ = create_output_port<ColumnsType<double>>("spatial features",
-                                                             ColumnsType<double>::Parameters({"position"}, 0),
-                                                             PortOutPolicy(SlotRange(0, 385)));
+                                                             ColumnsType<double>::Parameters({"position"}, 0, true),
+                                                             PortOutPolicy(SlotRange(0, 400)));
 }
 
 void SpatialFeatures::CompleteStreamInfo() {
 
     nslots_ = spike_in_port_->number_of_slots();
     std::vector<std::string> features;
+    if (spike_in_port_->number_of_slots() != data_out_port_->number_of_slots()) {
+        auto err_msg = "Number of output slots (" +
+                std::to_string(data_out_port_->number_of_slots()) +
+                ") on port '" + data_out_port_->name() +
+                "' does not match number of input slots (" +
+                std::to_string(spike_in_port_->number_of_slots()) +
+                ") on port '" + spike_in_port_->name() + "'.";
+        throw ProcessingStreamInfoError(err_msg, name());
+    }
 
     for(slot_=0; slot_<nslots_; slot_++){
         features.clear();
@@ -44,17 +54,16 @@ void SpatialFeatures::CompleteStreamInfo() {
 
         features = spike_in_port_->prototype(0).labels();
         features.push_back("position");
-        data_out_port_->streaminfo(0).set_parameters(ColumnsType<double>::Parameters(features, 0));
+        data_out_port_->streaminfo(slot_).set_parameters(ColumnsType<double>::Parameters(features, 0, true));
     }
 
-    bins_ = spike_in_port_->streaminfo(0).stream_rate()/ positions_in_port_->streaminfo(0).stream_rate();
-
+    bins_ = spike_in_port_->streaminfo(0).stream_rate()/positions_in_port_->streaminfo(0).stream_rate();
 }
 
 void SpatialFeatures::Process(ProcessingContext &context){
 
     ColumnsType<double>::Data* spike_in = nullptr;
-    std::vector<ColumnsType<double>::Data*> position_in;
+    std::vector<TrackingType::Data*> position_in;
 
     std::queue<ColumnsType<double>::Data*> spikes_received;
 
@@ -71,7 +80,7 @@ void SpatialFeatures::Process(ProcessingContext &context){
         }
 
         for(auto position: position_in){
-            position_linearized = linearize(position->data_sample(0, "x"), position->data_sample(0, "y"));
+            position_linearized = position->linearized_position();
             if(prev_linearized_position == -1){
                 LOG(DEBUG) << "Received first position - wait the next one for start encoding";
                 prev_linearized_position = position_linearized;
@@ -98,8 +107,7 @@ void SpatialFeatures::Process(ProcessingContext &context){
            // spikes_received.empty(); Clear the queue ?
         }
 
-
-        positions_in_port_->slot(slot_)->ReleaseData();
+        positions_in_port_->slot(0)->ReleaseData();
 
         for (slot_ = 0; slot_ < nslots_; ++slot_) {
             if (!spike_in_port_->slot(slot_)->RetrieveData(spike_in, 0)) {
@@ -108,7 +116,6 @@ void SpatialFeatures::Process(ProcessingContext &context){
 
             spikes_received.push(spike_in);
             data_out = data_out_port_->slot(0)->ClaimData(false);
-
 
             spike_in_port_->slot(slot_)->ReleaseData();
         }

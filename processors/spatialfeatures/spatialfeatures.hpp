@@ -20,19 +20,20 @@
 
 #include "iprocessor.hpp"
 #include "columnsdata/columnsdata.hpp"
-
-
-double linearize(float x, float y){
-    return 0;
-}
+#include "trackingdata/trackingdata.hpp"
 
 std::vector<double> interpolate(float pos1, float pos2, int bins){
-    return {};
+    float dx = abs(pos2-pos1)/bins;
+
+    std::vector<double> output(bins);
+
+    for(int i=0; i<bins; i++){
+        output[i] = pos1 + dx*i;
+    }
+    return output;
 }
 
 class SpatialFeatures : public IProcessor{
-
-
     // CONSTRUCTOR and OVERLOADED METHODS
    public:
     SpatialFeatures();
@@ -50,7 +51,7 @@ class SpatialFeatures : public IProcessor{
     // DATA PORTS
    protected:
     PortIn<ColumnsType<double>> *spike_in_port_;
-    PortIn<ColumnsType<double>> *positions_in_port_;
+    PortIn<TrackingType> *positions_in_port_;
     PortOut<ColumnsType<double>> *data_out_port_;
 
 };
