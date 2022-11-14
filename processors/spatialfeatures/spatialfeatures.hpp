@@ -20,18 +20,6 @@
 
 #include "iprocessor.hpp"
 #include "columnsdata/columnsdata.hpp"
-#include "trackingdata/trackingdata.hpp"
-
-std::vector<double> interpolate(float pos1, float pos2, int bins){
-    float dx = abs(pos2-pos1)/bins;
-
-    std::vector<double> output(bins);
-
-    for(int i=0; i<bins; i++){
-        output[i] = pos1 + dx*i;
-    }
-    return output;
-}
 
 class SpatialFeatures : public IProcessor{
     // CONSTRUCTOR and OVERLOADED METHODS
@@ -46,12 +34,12 @@ class SpatialFeatures : public IProcessor{
    protected:
     unsigned int slot_;
     SlotType nslots_;
-    double bins_;
 
     // DATA PORTS
    protected:
     PortIn<ColumnsType<double>> *spike_in_port_;
-    PortIn<TrackingType> *positions_in_port_;
+    PortIn<ColumnsType<double>> *spatial_in_port_;
     PortOut<ColumnsType<double>> *data_out_port_;
+    options::Value<std::vector<std::string>, false> spatial_features_{};
 
 };
