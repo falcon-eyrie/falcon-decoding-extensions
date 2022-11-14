@@ -42,8 +42,9 @@ void OnlineEncoder::Configure(const GlobalContext &context){
 void OnlineEncoder::CreatePorts(){
 
     data_in_port_ = create_input_port<ColumnsType<double>>(
-        ColumnsType<double>::Capabilities(ChannelRange(1, MAX_NCHANNELS), SampleRange(0, MAX_NCHANNELS)),
-        PortInPolicy(SlotRange(0, MAX_NCHANNELS)));
+        ColumnsType<double>::Capabilities(ChannelRange(1, MAX_NCHANNELS),
+                                          SampleRange(0, std::numeric_limits<uint32_t>::max()), true),
+        PortInPolicy(SlotRange(1, MAX_NCHANNELS)));
 
     to_decode_ = create_follower_state("to decode", true, Permission::READ);
 
