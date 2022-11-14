@@ -1,0 +1,3 @@
+
+ADD_LIBRARY(multilikelihoodsource "multilikelihoodsource.cpp")
+TARGET_LINK_LIBRARIES(multilikelihoodsource compressed_decoder_custom)

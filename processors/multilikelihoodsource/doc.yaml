@@ -1,0 +1,23 @@
+Description: Compute the logarithmic likelihood of spikes features given in input based on an offline model.
+
+Input ports:
+  - name: data
+    type: ColumnType <double>
+    slots: 1-N
+    description: spike features
+
+Output port:
+  - name: events
+    type: ColumnType<double>
+    slots: 1
+    description: log likelihood unique column with n samples = to the grid size
+
+Options:
+  - name: decoding size
+    type: double
+    default: 0.02 second
+    description: Time bin size for decoding (aka delta_t)
+  - name: decoding model path
+    type: string
+    default: empty, required option
+    description: ppath of the hdf5 decoding model computed offline.
