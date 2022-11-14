@@ -24,8 +24,10 @@ OnlineDecoder::OnlineDecoder() : IProcessor(){
 }
 
 void OnlineDecoder::CreatePorts(){
-    data_in_port_ = create_input_port<ColumnsType<double>>("loglikelihood", ColumnsType<double>::Capabilities({"logL"}, SampleRange(0, 30000)),
-                                                            PortInPolicy(SlotRange(0, 400)));
+    data_in_port_ = create_input_port<ColumnsType<double>>("loglikelihood",
+                                                           ColumnsType<double>::Capabilities({"logL"},
+                                                                                             SampleRange(0, std::numeric_limits<uint32_t>::max()), true),
+                                                            PortInPolicy(SlotRange(0, MAX_NCHANNELS)));
 
     data_out_port_ = create_output_port<ColumnsType<double>>("posterior", ColumnsType<double>::Parameters({"posterior likelihood"}, 0, true),
                                                              PortOutPolicy(SlotRange(1)));

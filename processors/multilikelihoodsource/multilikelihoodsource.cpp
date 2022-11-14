@@ -28,7 +28,8 @@ MultiLikelihoodSource::MultiLikelihoodSource(): IProcessor(){
 void MultiLikelihoodSource::CreatePorts() {
 
   data_in_port_ = create_input_port<ColumnsType<double>>(
-      ColumnsType<double>::Capabilities(ChannelRange(1, MAX_NCHANNELS), SampleRange(0, 30000)),
+      ColumnsType<double>::Capabilities(ChannelRange(1, MAX_NCHANNELS),
+                                        SampleRange(0, std::numeric_limits<uint32_t>::max()), true),
       PortInPolicy(SlotRange(0, MAX_NCHANNELS)));
 
   data_out_port_ = create_output_port<ColumnsType<double>>(

@@ -39,7 +39,7 @@ class OnlineDecoder : public IProcessor{
     FollowerState<std::vector<double>*> *shared_priors_ ;
     unsigned int slot_;
     SlotType nslots_;
-
+    const int MAX_NCHANNELS = 385;
     // DATA PORTS
    protected:
     PortIn<ColumnsType<double>> *data_in_port_;
