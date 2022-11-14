@@ -34,6 +34,7 @@ class SpatialFeatures : public IProcessor{
    protected:
     unsigned int slot_;
     SlotType nslots_;
+    const int MAX_NCHANNELS=385;
 
     // DATA PORTS
    protected:

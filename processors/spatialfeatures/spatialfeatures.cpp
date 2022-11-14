@@ -29,18 +29,23 @@ SpatialFeatures::SpatialFeatures() : IProcessor(){
 
 void SpatialFeatures::CreatePorts(){
 
-    spatial_in_port_ = create_input_port<ColumnsType<double>>("spatial features", ColumnsType<double>::Capabilities(ChannelRange(1, 10), SampleRange(0, 30000)),
-                                                         PortInPolicy(SlotRange(1)));
+    spatial_in_port_ = create_input_port<ColumnsType<double>>("spatial features",
+                                                              ColumnsType<double>::Capabilities(ChannelRange(1, std::numeric_limits<uint32_t>::max()),
+                                                                                                SampleRange(0, std::numeric_limits<uint32_t>::max()), true),
+                                                                PortInPolicy(SlotRange(1)));
 
-    spike_in_port_ = create_input_port<ColumnsType<double>>("spike features", ColumnsType<double>::Capabilities(ChannelRange(1, 10), SampleRange(0, 30000)),
-                                                            PortInPolicy(SlotRange(0, 400)));
+    spike_in_port_ = create_input_port<ColumnsType<double>>("spike features",
+                                                            ColumnsType<double>::Capabilities(ChannelRange(1, std::numeric_limits<uint32_t>::max()),
+                                                                                              SampleRange(0, std::numeric_limits<uint32_t>::max()), true),
+                                                            PortInPolicy(SlotRange(0, MAX_NCHANNELS)));
 
     data_out_port_ = create_output_port<ColumnsType<double>>("features",
                                                              ColumnsType<double>::Parameters(spatial_features_(), 0, true),
-                                                             PortOutPolicy(SlotRange(0, 400)));
+                                                             PortOutPolicy(SlotRange(0, MAX_NCHANNELS)));
 }
 
 void SpatialFeatures::CompleteStreamInfo() {
+
     nslots_ = spike_in_port_->number_of_slots();
     std::vector<std::string> features;
     if (spike_in_port_->number_of_slots() != data_out_port_->number_of_slots()) {
@@ -67,12 +72,12 @@ void SpatialFeatures::CompleteStreamInfo() {
     for(slot_=0; slot_<nslots_; slot_++){
         features.clear();
         data_out_port_->streaminfo(slot_).set_stream_parameters(spike_in_port_->streaminfo(slot_));
-
         features = spike_in_port_->prototype(slot_).labels();
         std::copy(spatial_features_().begin(), spatial_features_().end(),  std::back_inserter(features));
 
         data_out_port_->streaminfo(slot_).set_parameters(ColumnsType<double>::Parameters(features, 0, true));
     }
+
 }
 
 void SpatialFeatures::Process(ProcessingContext &context){
