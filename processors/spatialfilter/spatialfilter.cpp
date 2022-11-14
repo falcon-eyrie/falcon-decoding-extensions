@@ -40,11 +40,12 @@ void SpatialFilter::Configure(const GlobalContext &context) {
 
 void SpatialFilter::CreatePorts() {
   data_in_port_ = create_input_port<TimeSeriesType<double>>(
-      "data", TimeSeriesType<double>::Capabilities(ChannelRange(1, 385)),
-      PortInPolicy(SlotRange(0, 385)));
+      "data", TimeSeriesType<double>::Capabilities(ChannelRange(1, std::numeric_limits<uint32_t>::max())),
+      PortInPolicy(SlotRange(0, std::numeric_limits<uint16_t>::max())));
 
   data_out_port_ = create_output_port<TimeSeriesType<double>>(
-      "data", TimeSeriesType<double>::Parameters(), PortOutPolicy(SlotRange(0, 385)));
+      "data", TimeSeriesType<double>::Parameters(),
+              PortOutPolicy(SlotRange(0, std::numeric_limits<uint16_t>::max())));
 }
 
 void SpatialFilter::CompleteStreamInfo() {
