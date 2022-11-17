@@ -1,0 +1,2 @@
+ADD_LIBRARY(likelihoodsmerger "likelihoodsmerger.cpp")
+target_link_libraries(likelihoodsmerger compressed_decoder_custom)

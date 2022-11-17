@@ -35,11 +35,13 @@ class OnlineDecoder : public IProcessor{
 
     // VARIABLES
    protected:
-    unsigned int grid_size_;
-    FollowerState<std::vector<double>*> *shared_priors_ ;
+    FollowerState<std::unique_ptr<Decoder>*> *shared_decoder_ ;
+    FollowerState<bool> *to_decode_;
     unsigned int slot_;
     SlotType nslots_;
     const int MAX_NCHANNELS = 385;
+    size_t buffer_packet_size_;
+    std::vector<double*> events_;
     // DATA PORTS
    protected:
     PortIn<ColumnsType<double>> *data_in_port_;
@@ -47,4 +49,6 @@ class OnlineDecoder : public IProcessor{
     // OPTIONS
    protected:
     options::Bool normalize_{true};
+    options::Measurement<double, false> delta_t_{
+        0.02, "second", options::positive<double>()};
 };
