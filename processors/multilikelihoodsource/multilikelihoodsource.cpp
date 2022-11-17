@@ -78,16 +78,15 @@ void MultiLikelihoodSource::Process(ProcessingContext &context){
     ColumnsType<double>::Data *data_in = nullptr;
     ColumnsType<double>::Data *data_out = nullptr;
     uint64_t hardware_ts;
-
     size_t npacket = 0;
-
     std::vector<double> logL(grid_size_);
+    bool should_break = false;
 
-    while (!context.terminated()) {
-
+    while (!context.terminated() and !should_break) {
         for (slot_ = 0; slot_ < nslots_; ++slot_) {
             if (!data_in_port_->slot(slot_)->RetrieveData(data_in)) {
-              break;
+                should_break = true;
+                continue;
             }
             if(to_decode_->get()){
                 std::copy(data_in->data().begin(),

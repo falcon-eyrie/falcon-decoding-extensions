@@ -21,24 +21,31 @@
 
 OnlineDecoder::OnlineDecoder() : IProcessor(){
     add_option("normalize", normalize_, "enable likelihood normalization");
+   add_option("decoding size", delta_t_, "Time bin size for decoding (aka delta_t).");
 }
 
 void OnlineDecoder::CreatePorts(){
-    data_in_port_ = create_input_port<ColumnsType<double>>("loglikelihood",
-                                                           ColumnsType<double>::Capabilities({"logL"},
-                                                                                             SampleRange(0, std::numeric_limits<uint32_t>::max()), true),
-                                                            PortInPolicy(SlotRange(0, MAX_NCHANNELS)));
+    data_in_port_ = create_input_port<ColumnsType<double>>(
+        ColumnsType<double>::Capabilities(ChannelRange(1, MAX_NCHANNELS),
+                                          SampleRange(0, std::numeric_limits<uint32_t>::max()), true),
+        PortInPolicy(SlotRange(0, MAX_NCHANNELS)));
 
     data_out_port_ = create_output_port<ColumnsType<double>>("posterior", ColumnsType<double>::Parameters({"posterior likelihood"}, 0, true),
                                                              PortOutPolicy(SlotRange(1)));
+    to_decode_ = create_follower_state("to decode", true, Permission::READ);
 
-    shared_priors_ = create_follower_state("priors", (std::vector<double>*)nullptr, Permission::NONE);
+    shared_decoder_ = create_follower_state("decoder", (std::unique_ptr<Decoder>*)nullptr, Permission::NONE);
 
 }
 
 void OnlineDecoder::CompleteStreamInfo() {
     nslots_ = data_in_port_->number_of_slots();
-    data_out_port_->streaminfo(0).set_stream_parameters(data_in_port_->streaminfo(0));
+    for (slot_ = 0; slot_ < nslots_; ++slot_) {
+        events_.push_back({});
+    }
+
+    data_out_port_->streaminfo(0).set_stream_rate(1/delta_t_());
+    buffer_packet_size_ = data_in_port_->streaminfo(0).stream_rate()*delta_t_();
 }
 
 void OnlineDecoder::Process(ProcessingContext &context){
@@ -47,38 +54,48 @@ void OnlineDecoder::Process(ProcessingContext &context){
     ColumnsType<double>::Data *data_out = nullptr;
     uint64_t hardware_ts;
     std::vector<double> logL;
+    bool should_break=false;
 
-    while (!context.terminated()) {
+    std::vector<unsigned int> nevents;
+    std::fill(nevents.begin(), nevents.end(), 0);
+    size_t npacket = 0;
 
+    while (!context.terminated() and ! should_break) {
         for (slot_ = 0; slot_ < nslots_; ++slot_) {
             if (!data_in_port_->slot(slot_)->RetrieveData(data_in)) {
-                break;
+                should_break = true;
+                continue;
             }
-            grid_size_ = data_in->nsamples();
-
-            if(slot_ == 0){
-                logL.resize(grid_size_);
-                std::fill_n(logL.begin(), grid_size_, 0);
-                LOG(INFO) << grid_size_;
+            if(to_decode_->get()){
+                std::copy(data_in->data().begin(),
+                          data_in->data().end(),
+                          events_[slot_]+nevents[slot_]);
+                nevents[slot_] += data_in->nsamples();
             }
-
-            // Merge all logL sources by summation
-            std::transform(logL.begin(), logL.end(), data_in->begin_column("logL"),
-                           logL.begin(), std::plus<double>());
-
-            if(slot_==0){
+            if(slot_==0 and npacket == 0){
                 hardware_ts = data_in->hardware_timestamp();
             }
 
             data_in_port_->slot(slot_)->ReleaseData();
-        }
+       }
+        npacket++;
+        if(npacket  == buffer_packet_size_){
 
-        compute_posterior(logL.data(), *shared_priors_->get(), grid_size_, normalize_());
-        data_out = data_out_port_->slot(0)->ClaimData(false);
-        data_out->set_hardware_timestamp(hardware_ts);
-        data_out->set_source_timestamp();
-        data_out->set_data_column("posterior likelihood", logL);
-        data_out_port_->slot(0)->PublishData();
+            std::fill(logL.begin(), logL.end(), 0);
+            shared_decoder_->get()->get()->decode(events_,
+                                                   nevents,
+                                                   delta_t_(),
+                                                   logL.data(), 0,
+                                                   normalize_());
+
+            npacket =0;
+            std::fill(nevents.begin(), nevents.end(), 0);
+            data_out = data_out_port_->slot(0)->ClaimData(false);
+            data_out->set_hardware_timestamp(hardware_ts);
+            data_out->set_source_timestamp();
+            data_out->set_data_column("posterior likelihood", logL);
+            data_out_port_->slot(0)->PublishData();
+        }
 
     }
 
