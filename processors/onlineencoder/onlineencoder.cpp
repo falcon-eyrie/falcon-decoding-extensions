@@ -53,6 +53,8 @@ void OnlineEncoder::CreatePorts(){
                                                    Permission::NONE);
 
     shared_priors_ = create_broadcaster_state("priors", (std::vector<double>*)nullptr, Permission::NONE);
+    shared_decoder_ = create_broadcaster_state("decoder", (std::unique_ptr<Decoder>*)nullptr, Permission::NONE);
+
 }
 
 void OnlineEncoder::CompleteStreamInfo() {
@@ -94,9 +96,8 @@ void OnlineEncoder::CompleteStreamInfo() {
         }
         shared_likelihoods_->set(&likelihoods_);
     }
-    // prior_ = load_prior_from_file(path_+"/decoder.hdf5")[0]; Does not work anymore ??? why??
-
-
+    auto decoder = Decoder::load_from_hdf5(path_ + "/decoder.hdf5");
+    shared_decoder_->set(&decoder);
 }
 
 void OnlineEncoder::Process(ProcessingContext &context){
@@ -107,7 +108,7 @@ void OnlineEncoder::Process(ProcessingContext &context){
     // fix priors to 0 in waiting to find the bug
     std::vector<double> prior(shared_likelihoods_->get()->begin()->second->grid().size());
     std::fill_n(prior.begin(), shared_likelihoods_->get()->begin()->second->grid().size(), 0);
-    shared_priors_->set(&prior);
+    //shared_priors_->set(&shared_decoder_->get()->get()->prior()[0]);
 
     while (!context.terminated()) {
         to_encode = not to_decode_->get();
@@ -137,7 +138,7 @@ void OnlineEncoder::Postprocess(ProcessingContext &context) {
     if(save_model_()){
         for (slot_ = 0; slot_ < nslots_; ++slot_) {
             likelihoods_[data_in_port_->streaminfo(slot_).stream_name()]->save_to_hdf5(
-                        path_+"/falcon/"+data_in_port_->streaminfo(slot_).stream_name());
+                        path_+"/falcon/"+data_in_port_->streaminfo(slot_).stream_name()+".hdf5");
         }
     }
 }
