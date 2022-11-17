@@ -3,9 +3,11 @@ include(FetchContent)
 FetchContent_Declare(
             decodelib
             GIT_REPOSITORY https://bitbucket.org/kloostermannerflab/py-compressed-kde
-            GIT_TAG master
+            GIT_TAG test-decoding
             GIT_SHALLOW	ON
         )
+#SET(FETCHCONTENT_SOURCE_DIR_DECODELIB "/home/chaputmarine/Documents/py-compressed-kde")
+#SET(DECODER_SOURCE_DIR "/home/chaputmarine/Documents/py-compressed-kde")
 
 message(STATUS "Populating compressed_decoder  ...")
 FetchContent_MakeAvailable(decodelib)
