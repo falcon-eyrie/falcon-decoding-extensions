@@ -50,6 +50,7 @@ class OnlineEncoder : public IProcessor{
     BroadcasterState<std::map<std::string, std::shared_ptr<PoissonLikelihood>>*> *shared_likelihoods_ ;
     BroadcasterState<std::vector<double>*> *shared_priors_ ;
 
+    BroadcasterState<std::unique_ptr<Decoder>*> *shared_decoder_ ;
     std::map<std::string, std::shared_ptr<PoissonLikelihood>> likelihoods_;
 
     // OPTIONS
