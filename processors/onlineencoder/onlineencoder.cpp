@@ -19,10 +19,11 @@
 
 #include "onlineencoder.hpp"
 
-OnlineEncoder::OnlineEncoder() : IProcessor(){
+OnlineEncoder::OnlineEncoder() : IProcessor(), prior_(nullptr){
     add_option("model path", model_path_, "path of the hdf5 decoding model computed offline.", true);
     add_option("update model", update_frequency_, "frequency to update the model.");
     add_option("save model", save_model_, "save model after processing");
+    add_option("model training", training_, "should we just share the model or train it as well.");
 }
 
 void OnlineEncoder::Configure(const GlobalContext &context){
@@ -53,7 +54,7 @@ void OnlineEncoder::CreatePorts(){
                                                    Permission::NONE);
 
     shared_priors_ = create_broadcaster_state("priors", (std::vector<double>*)nullptr, Permission::NONE);
-    shared_decoder_ = create_broadcaster_state("decoder", (std::unique_ptr<Decoder>*)nullptr, Permission::NONE);
+    shared_decoder_ = create_broadcaster_state("decoder", (std::shared_ptr<Decoder>*)nullptr, Permission::NONE);
 
 }
 
@@ -96,21 +97,28 @@ void OnlineEncoder::CompleteStreamInfo() {
         }
         shared_likelihoods_->set(&likelihoods_);
     }
-    auto decoder = Decoder::load_from_hdf5(path_ + "/decoder.hdf5");
-    shared_decoder_->set(&decoder);
+    decoder_ = Decoder::load_from_hdf5(path_ + "/decoder.hdf5");
+    shared_decoder_->set(&decoder_);
 }
 
+void OnlineEncoder::Prepare(GlobalContext &context)
+{
+    shared_priors_->set(&decoder_->prior()[0]);
+    /*prior_->resize(decoder_->grid_size());
+    std::fill(prior_->begin(), prior_->end(), 0);
+    shared_priors_->set(prior_);*/
+}
 void OnlineEncoder::Process(ProcessingContext &context){
 
     ColumnsType<double>::Data* data_in = nullptr;
     int npacket = 0;
     bool to_encode;
-    // fix priors to 0 in waiting to find the bug
-    std::vector<double> prior(shared_likelihoods_->get()->begin()->second->grid().size());
-    std::fill_n(prior.begin(), shared_likelihoods_->get()->begin()->second->grid().size(), 0);
-    //shared_priors_->set(&shared_decoder_->get()->get()->prior()[0]);
 
     while (!context.terminated()) {
+        if(!training_()){
+            break;
+
+        }
         to_encode = not to_decode_->get();
 
         for (slot_ = 0; slot_ < nslots_; ++slot_) {

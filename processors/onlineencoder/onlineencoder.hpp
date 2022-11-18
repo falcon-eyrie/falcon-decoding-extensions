@@ -32,6 +32,7 @@ class OnlineEncoder : public IProcessor{
     void Configure(const GlobalContext &context) override;
     void CreatePorts() override;
     void CompleteStreamInfo() override;
+    void Prepare(GlobalContext &context) override;
     void Process(ProcessingContext &context) override;
     void Postprocess(ProcessingContext &context) override;
 
@@ -49,13 +50,15 @@ class OnlineEncoder : public IProcessor{
 
     BroadcasterState<std::map<std::string, std::shared_ptr<PoissonLikelihood>>*> *shared_likelihoods_ ;
     BroadcasterState<std::vector<double>*> *shared_priors_ ;
-
-    BroadcasterState<std::unique_ptr<Decoder>*> *shared_decoder_ ;
+    BroadcasterState<std::shared_ptr<Decoder>*> *shared_decoder_ ;
+    std::shared_ptr<Decoder> decoder_;
     std::map<std::string, std::shared_ptr<PoissonLikelihood>> likelihoods_;
+    std::vector<double>* prior_;
 
     // OPTIONS
    protected:
     options::Double update_frequency_{1};
     options::String model_path_{};
     options::Bool save_model_{true};
+    options::Bool training_{false};
 };
