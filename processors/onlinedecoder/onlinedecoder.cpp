@@ -34,7 +34,7 @@ void OnlineDecoder::CreatePorts(){
                                                              PortOutPolicy(SlotRange(1)));
     to_decode_ = create_follower_state("to decode", true, Permission::READ);
 
-    shared_decoder_ = create_follower_state("decoder", (std::unique_ptr<Decoder>*)nullptr, Permission::NONE);
+    shared_decoder_ = create_follower_state("decoder", (std::shared_ptr<Decoder>*)nullptr, Permission::NONE);
 
 }
 
@@ -55,9 +55,6 @@ void OnlineDecoder::Process(ProcessingContext &context){
     uint64_t hardware_ts;
     std::vector<double> logL;
     bool should_break=false;
-
-    std::vector<unsigned int> nevents;
-    std::fill(nevents.begin(), nevents.end(), 0);
     size_t npacket = 0;
 
     while (!context.terminated() and ! should_break) {
@@ -69,8 +66,7 @@ void OnlineDecoder::Process(ProcessingContext &context){
             if(to_decode_->get()){
                 std::copy(data_in->data().begin(),
                           data_in->data().end(),
-                          events_[slot_]+nevents[slot_]);
-                nevents[slot_] += data_in->nsamples();
+                          std::back_inserter(events_[slot_]));
             }
             if(slot_==0 and npacket == 0){
                 hardware_ts = data_in->hardware_timestamp();
@@ -83,13 +79,11 @@ void OnlineDecoder::Process(ProcessingContext &context){
 
             std::fill(logL.begin(), logL.end(), 0);
             shared_decoder_->get()->get()->decode(events_,
-                                                   nevents,
-                                                   delta_t_(),
-                                                   logL.data(), 0,
-                                                   normalize_());
+                                           delta_t_(),
+                                           logL.data(), 0,
+                                           normalize_());
 
             npacket =0;
-            std::fill(nevents.begin(), nevents.end(), 0);
             data_out = data_out_port_->slot(0)->ClaimData(false);
             data_out->set_hardware_timestamp(hardware_ts);
             data_out->set_source_timestamp();

@@ -35,13 +35,13 @@ class OnlineDecoder : public IProcessor{
 
     // VARIABLES
    protected:
-    FollowerState<std::unique_ptr<Decoder>*> *shared_decoder_ ;
+    FollowerState<std::shared_ptr<Decoder>*> *shared_decoder_ ;
     FollowerState<bool> *to_decode_;
     unsigned int slot_;
     SlotType nslots_;
     const int MAX_NCHANNELS = 385;
     size_t buffer_packet_size_;
-    std::vector<double*> events_;
+    std::vector<std::vector<double>> events_;
     // DATA PORTS
    protected:
     PortIn<ColumnsType<double>> *data_in_port_;
