@@ -34,7 +34,7 @@ void MultiLikelihoodSource::CreatePorts() {
 
   data_out_port_ = create_output_port<ColumnsType<double>>(
       "loglikelihood", ColumnsType<double>::Parameters({"logL"}, 0, true),
-      PortOutPolicy(SlotRange(1)));
+      PortOutPolicy(SlotRange(0, MAX_NCHANNELS)));
 
   to_decode_ = create_follower_state("to decode", true, Permission::READ);
 
@@ -47,11 +47,23 @@ void MultiLikelihoodSource::CompleteStreamInfo() {
 
   nslots_ = data_in_port_->number_of_slots();
 
+
+
+  if (data_in_port_->number_of_slots() != data_out_port_->number_of_slots()) {
+    auto err_msg = "Number of output slots (" +
+                   std::to_string(data_out_port_->number_of_slots()) +
+                   ") on port '" + data_out_port_->name() +
+                   "' does not match number of input slots (" +
+                   std::to_string(data_in_port_->number_of_slots()) +
+                   ") on port '" + data_in_port_->name() + "'.";
+    throw ProcessingStreamInfoError(err_msg, name());
+
+  }
   for (slot_ = 0; slot_ < nslots_; ++slot_) {
       events_.push_back({});
+      data_out_port_->streaminfo(slot_).set_stream_rate(1/delta_t_());
   }
 
-  data_out_port_->streaminfo(0).set_stream_rate(1/delta_t_());
   buffer_packet_size_ = data_in_port_->streaminfo(0).stream_rate()*delta_t_();
 }
 
@@ -63,7 +75,6 @@ void MultiLikelihoodSource::Prepare(GlobalContext &context){
     }
 
     grid_size_= shared_likelihoods_->get()->begin()->second->grid().size();
-
     for (slot_ = 0; slot_ < nslots_; ++slot_) {
         try {
              shared_likelihoods_->get()->at(data_in_port_->streaminfo(slot_).stream_name());
@@ -75,13 +86,13 @@ void MultiLikelihoodSource::Prepare(GlobalContext &context){
 }
 
 void MultiLikelihoodSource::Process(ProcessingContext &context){
+
+
     ColumnsType<double>::Data *data_in = nullptr;
     ColumnsType<double>::Data *data_out = nullptr;
     uint64_t hardware_ts;
     size_t npacket = 0;
-    std::vector<double> logL(grid_size_);
     bool should_break = false;
-
     while (!context.terminated() and !should_break) {
         for (slot_ = 0; slot_ < nslots_; ++slot_) {
             if (!data_in_port_->slot(slot_)->RetrieveData(data_in)) {
@@ -103,23 +114,27 @@ void MultiLikelihoodSource::Process(ProcessingContext &context){
        npacket++;
        if(npacket  == buffer_packet_size_){
 
-           std::fill(logL.begin(), logL.end(), 0);
 
+#pragma omp parallel for private(data_out)
            for (slot_ = 0; slot_ < nslots_; ++slot_) {
+               data_out = data_out_port_->slot(slot_)->ClaimData(false);
+               data_out->set_nsamples(grid_size_);
                shared_likelihoods_->get()->at(data_in_port_->streaminfo(slot_).stream_name())->logL(events_[slot_].data(),
                                                                             events_[slot_].size(),
                                                                             delta_t_(),
-                                                                            logL.data());
+                                                                            data_out->begin_column("logL"));
                events_[slot_].clear();
+
+               data_out->set_hardware_timestamp(hardware_ts);
+               data_out->set_source_timestamp();
+               data_out_port_->slot(slot_)->PublishData();
            }
+
            npacket =0;
-           data_out = data_out_port_->slot(0)->ClaimData(false);
-           data_out->set_data_column("logL", logL);
-           data_out->set_hardware_timestamp(hardware_ts);
-           data_out->set_source_timestamp();
-           data_out_port_->slot(0)->PublishData();
+
        }
     }
+
 }
 
 REGISTERPROCESSOR(MultiLikelihoodSource)

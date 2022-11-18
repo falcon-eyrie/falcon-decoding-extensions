@@ -49,20 +49,20 @@ void LikelihoodsMerger::Process(ProcessingContext &context){
     std::vector<double> logL;
     bool should_break=false;
 
-    while (!context.terminated() and !should_break) {
+    while (!context.terminated()) {
 
         for (slot_ = 0; slot_ < nslots_; ++slot_) {
+
             if (!data_in_port_->slot(slot_)->RetrieveData(data_in)) {
                 should_break = true;
                 continue;
             }
-            grid_size_ = data_in->nsamples();
 
+            grid_size_ = data_in->nsamples();
             if(slot_ == 0){
                 logL.resize(grid_size_);
                 std::fill_n(logL.begin(), grid_size_, 0);
             }
-
             // Merge all logL sources by summation
             std::transform(logL.begin(), logL.end(), data_in->begin_column("logL"),
                            logL.begin(), std::plus<double>());
@@ -72,6 +72,10 @@ void LikelihoodsMerger::Process(ProcessingContext &context){
             }
 
             data_in_port_->slot(slot_)->ReleaseData();
+        }
+
+        if(should_break){
+            break;
         }
 
         compute_posterior(logL.data(), *shared_priors_->get(), grid_size_, normalize_());
