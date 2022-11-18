@@ -87,18 +87,27 @@ void MultiLikelihoodSource::Prepare(GlobalContext &context){
 
 void MultiLikelihoodSource::Process(ProcessingContext &context){
 
+#pragma omp parallel
+{
 
     ColumnsType<double>::Data *data_in = nullptr;
     ColumnsType<double>::Data *data_out = nullptr;
     uint64_t hardware_ts;
     size_t npacket = 0;
     bool should_break = false;
+
     while (!context.terminated() and !should_break) {
+   // #pragma omp for private(should_break, data_in)
+#pragma omp single
+        {
+
         for (slot_ = 0; slot_ < nslots_; ++slot_) {
             if (!data_in_port_->slot(slot_)->RetrieveData(data_in)) {
                 should_break = true;
                 continue;
             }
+
+
             if(to_decode_->get()){
                 std::copy(data_in->data().begin(),
                           data_in->data().end(),
@@ -113,6 +122,7 @@ void MultiLikelihoodSource::Process(ProcessingContext &context){
 
        npacket++;
        if(npacket  == buffer_packet_size_){
+}
 
 
 #pragma omp parallel for private(data_out)
@@ -128,13 +138,12 @@ void MultiLikelihoodSource::Process(ProcessingContext &context){
                data_out->set_hardware_timestamp(hardware_ts);
                data_out->set_source_timestamp();
                data_out_port_->slot(slot_)->PublishData();
+               npacket =0;
            }
-
-           npacket =0;
 
        }
     }
-
+}
 }
 
 REGISTERPROCESSOR(MultiLikelihoodSource)
