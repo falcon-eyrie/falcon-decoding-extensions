@@ -31,12 +31,14 @@ class LikelihoodsMerger : public IProcessor{
     LikelihoodsMerger();
     void CreatePorts() override;
     void CompleteStreamInfo() override;
+    void Prepare(GlobalContext &context) override;
     void Process(ProcessingContext &context) override;
 
     // VARIABLES
    protected:
     unsigned int grid_size_;
-    FollowerState<std::vector<double>*> *shared_priors_ ;
+    FollowerState<std::shared_ptr<std::vector<value>>*> *shared_priors_ ;
+    std::vector<value> prior_;
     unsigned int slot_;
     SlotType nslots_;
     const int MAX_NCHANNELS = 385;

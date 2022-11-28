@@ -32,17 +32,22 @@ void LikelihoodsMerger::CreatePorts(){
     data_out_port_ = create_output_port<ColumnsType<double>>("posterior", ColumnsType<double>::Parameters({"posterior likelihood"}, 0, true),
                                                              PortOutPolicy(SlotRange(1)));
 
-    shared_priors_ = create_follower_state("priors", (std::vector<double>*)nullptr, Permission::NONE);
+    shared_priors_ = create_follower_state("priors", (std::shared_ptr<std::vector<value>>*)nullptr, Permission::NONE);
 
 }
 
 void LikelihoodsMerger::CompleteStreamInfo() {
     nslots_ = data_in_port_->number_of_slots();
     data_out_port_->streaminfo(0).set_stream_parameters(data_in_port_->streaminfo(0));
+
+}
+
+void LikelihoodsMerger::Prepare(GlobalContext &context) {
+    grid_size_ = shared_priors_->get()->get()->size();
+    prior_ = *shared_priors_->get()->get();
 }
 
 void LikelihoodsMerger::Process(ProcessingContext &context){
-
     ColumnsType<double>::Data* data_in = nullptr;
     ColumnsType<double>::Data *data_out = nullptr;
     uint64_t hardware_ts;
@@ -58,18 +63,11 @@ void LikelihoodsMerger::Process(ProcessingContext &context){
                 continue;
             }
 
-            grid_size_ = data_in->nsamples();
-            if(slot_ == 0){
-                logL.resize(grid_size_);
-                std::fill_n(logL.begin(), grid_size_, 0);
-            }
+            hardware_ts = data_in->hardware_timestamp();
+
             // Merge all logL sources by summation
             std::transform(logL.begin(), logL.end(), data_in->begin_column("logL"),
                            logL.begin(), std::plus<double>());
-
-            if(slot_==0){
-                hardware_ts = data_in->hardware_timestamp();
-            }
 
             data_in_port_->slot(slot_)->ReleaseData();
         }
@@ -78,15 +76,15 @@ void LikelihoodsMerger::Process(ProcessingContext &context){
             break;
         }
 
-        compute_posterior(logL.data(), *shared_priors_->get(), grid_size_, normalize_());
+        compute_posterior(logL.data(), prior_, grid_size_, normalize_());
         data_out = data_out_port_->slot(0)->ClaimData(false);
         data_out->set_hardware_timestamp(hardware_ts);
         data_out->set_source_timestamp();
         data_out->set_data_column("posterior likelihood", logL);
         data_out_port_->slot(0)->PublishData();
+        std::fill(logL.begin(), logL.end(), 0);
 
     }
-
 }
 
 REGISTERPROCESSOR(LikelihoodsMerger)

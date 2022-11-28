@@ -37,8 +37,6 @@ class MultiLikelihoodSource : public IProcessor{
    unsigned int grid_size_;
    unsigned int slot_;
    SlotType nslots_;
-   size_t buffer_packet_size_;
-   std::vector<std::vector<double>> events_;
    FollowerState<bool> *to_decode_;
     // DATA PORTS
    protected:
