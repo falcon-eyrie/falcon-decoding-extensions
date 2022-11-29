@@ -32,7 +32,7 @@ void LikelihoodsMerger::CreatePorts(){
     data_out_port_ = create_output_port<ColumnsType<double>>("posterior", ColumnsType<double>::Parameters({"posterior likelihood"}, 0, true),
                                                              PortOutPolicy(SlotRange(1)));
 
-    shared_priors_ = create_follower_state("priors", (std::shared_ptr<std::vector<value>>*)nullptr, Permission::NONE);
+    shared_decoder_= create_follower_state("decoder", (std::shared_ptr<Decoder>*)nullptr, Permission::NONE);
 
 }
 
@@ -43,15 +43,17 @@ void LikelihoodsMerger::CompleteStreamInfo() {
 }
 
 void LikelihoodsMerger::Prepare(GlobalContext &context) {
-    grid_size_ = shared_priors_->get()->get()->size();
-    prior_ = *shared_priors_->get()->get();
+    grid_size_ = shared_decoder_->get()->get()->grid_size();
+    prior_ = shared_decoder_->get()->get()->prior();
+
 }
 
 void LikelihoodsMerger::Process(ProcessingContext &context){
     ColumnsType<double>::Data* data_in = nullptr;
     ColumnsType<double>::Data *data_out = nullptr;
     uint64_t hardware_ts;
-    std::vector<double> logL;
+    std::vector<double> logL(grid_size_);
+    std::fill(logL.begin(), logL.end(), 0);
     bool should_break=false;
 
     while (!context.terminated()) {

@@ -107,6 +107,8 @@ void MultiLikelihoodSource::Process(ProcessingContext &context){
                 data_out->set_hardware_timestamp(data_in->hardware_timestamp());
                 data_out->set_source_timestamp();
                 data_out_port_->slot(slot_)->PublishData();
+            }else{
+                LOG(INFO) << "Received a packet but it is not a decoding bin.";
             }
             data_in_port_->slot(slot_)->ReleaseData();
     }
