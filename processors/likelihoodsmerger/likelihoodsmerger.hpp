@@ -36,7 +36,9 @@ class LikelihoodsMerger : public IProcessor{
     // VARIABLES
    protected:
     unsigned int grid_size_;
-    FollowerState<std::vector<double>*> *shared_priors_ ;
+    FollowerState<std::shared_ptr<Decoder>*> *shared_decoder_ ;
+    std::vector<value> prior_;
+
     unsigned int slot_;
     SlotType nslots_;
     const int MAX_NCHANNELS = 385;
