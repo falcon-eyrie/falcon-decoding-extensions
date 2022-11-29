@@ -87,6 +87,7 @@ void SpatialFeatures::Process(ProcessingContext &context){
     ColumnsType<double>::Data* latest_spatial_data= nullptr;
 
     ColumnsType<double>::Data *data_out = nullptr;
+    size_t sample;
 
     while (!context.terminated()) {
         if (!spatial_in_port_->slot(0)->RetrieveData(spatial_data, 0)) {
@@ -96,7 +97,6 @@ void SpatialFeatures::Process(ProcessingContext &context){
         if(spatial_in_port_->slot(0)->status_read() == 1){
             latest_spatial_data = spatial_data;
             spatial_in_port_->slot(0)->ReleaseData();
-            continue;
         }
 
 
@@ -115,10 +115,10 @@ void SpatialFeatures::Process(ProcessingContext &context){
                continue;
             }
 
-            data_out = data_out_port_->slot(0)->ClaimData(false);
+            data_out = data_out_port_->slot(slot_)->ClaimData(false);
             data_out->set_nsamples(spike_in->nsamples());
 
-            for(auto sample=0; sample < spike_in->nsamples(); sample++ ){
+            for(sample=0; sample < spike_in->nsamples(); sample++ ){
                 std::copy(spike_in->begin_sample(sample), spike_in->begin_sample(sample), data_out->begin_sample(sample));
                 for(auto name: spatial_features_()){
                     data_out->set_data_sample(sample, name, latest_spatial_data->data_sample(0, name));
