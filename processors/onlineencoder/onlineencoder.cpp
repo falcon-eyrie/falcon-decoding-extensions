@@ -19,7 +19,7 @@
 
 #include "onlineencoder.hpp"
 
-OnlineEncoder::OnlineEncoder() : IProcessor(), prior_(nullptr){
+OnlineEncoder::OnlineEncoder() : IProcessor(){
     add_option("model path", model_path_, "path of the hdf5 decoding model computed offline.", true);
     add_option("update model", update_frequency_, "frequency to update the model.");
     add_option("save model", save_model_, "save model after processing");
@@ -47,13 +47,12 @@ void OnlineEncoder::CreatePorts(){
                                           SampleRange(0, std::numeric_limits<uint32_t>::max()), true),
         PortInPolicy(SlotRange(1, MAX_NCHANNELS)));
 
-    to_decode_ = create_follower_state("to decode", true, Permission::READ);
+    to_encode_ = create_follower_state("to encode", true, Permission::READ);
 
     shared_likelihoods_ = create_broadcaster_state("likelihoods",
                                                    (std::map<std::string, std::shared_ptr<PoissonLikelihood>>*)nullptr,
                                                    Permission::NONE);
 
-    shared_priors_ = create_broadcaster_state("priors", (std::vector<double>*)nullptr, Permission::NONE);
     shared_decoder_ = create_broadcaster_state("decoder", (std::shared_ptr<Decoder>*)nullptr, Permission::NONE);
 
 }
@@ -101,43 +100,35 @@ void OnlineEncoder::CompleteStreamInfo() {
     shared_decoder_->set(&decoder_);
 }
 
-void OnlineEncoder::Prepare(GlobalContext &context)
-{
-    shared_priors_->set(&decoder_->prior()[0]);
-    /*prior_->resize(decoder_->grid_size());
-    std::fill(prior_->begin(), prior_->end(), 0);
-    shared_priors_->set(prior_);*/
-}
-void OnlineEncoder::Process(ProcessingContext &context){
 
+void OnlineEncoder::Process(ProcessingContext &context){
     ColumnsType<double>::Data* data_in = nullptr;
     int npacket = 0;
     bool to_encode;
-
+    bool should_break=false;
     while (!context.terminated()) {
-        if(!training_()){
-            break;
-
-        }
-        to_encode = not to_decode_->get();
-
+        to_encode = to_encode_->get() and training_();
         for (slot_ = 0; slot_ < nslots_; ++slot_) {
-
             if (!data_in_port_->slot(slot_)->RetrieveData(data_in)) {
+                should_break = true;
                 break;
             }
 
-            if(to_encode){
+            if(to_encode and data_in->nsamples() >0 ){
                 likelihoods_[data_in_port_->streaminfo(slot_).stream_name()]->add_events(data_in->data());
             }
 
             data_in_port_->slot(slot_)->ReleaseData();
         }
 
+        if(should_break){break;}
+
         if(to_encode){npacket++;}
 
         if(npacket >= update_frequency_()){
             shared_likelihoods_->set(&likelihoods_);
+            shared_decoder_->set(&decoder_);
+            npacket = 0;
         }
     }
 }
