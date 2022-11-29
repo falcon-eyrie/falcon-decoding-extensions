@@ -137,6 +137,8 @@ void SpikeFeatures::Prepare(GlobalContext &context) {
 
 
 void SpikeFeatures::Process(ProcessingContext &context) {
+#pragma omp parallel
+{
     TimeSeriesType<double>::Data *data_in = nullptr;
     ColumnsType<double>::Data *data_out = nullptr;
     std::string channel_label;
@@ -144,21 +146,22 @@ void SpikeFeatures::Process(ProcessingContext &context) {
     double max_index;
     std::string feature_str;
     size_t sample = 0;
-
-    while (!context.terminated()) {
+    bool should_break=false;
+    while (!context.terminated() and !should_break) {
+            #pragma omp for nowait
         for (slot_ = 0; slot_ < data_in_port_->number_of_slots(); ++slot_) {
 
             if (!data_in_port_->slot(slot_)->RetrieveData(data_in) ){
-                break;
+                should_break=true;
+                continue;
             }
             // claim output data buckets
-            data_out = decoding_out_port_->slot(slot_)->ClaimData(false);
+            data_out = decoding_out_port_->slot(slot_)->ClaimData(true);
             spike_detectors_[slot_]->set_threshold(threshold_->get());
             spike_detectors_[slot_]->set_peak_life_time(peak_lifetime_->get());
 
             unsigned int spike_number = 0;
             for (sample = 0; sample < data_in->nsamples();sample++) {
-
                 if (spike_detectors_[slot_]->is_spike<ColumnsType<double>::Data::sample_iterator>(
                             data_in->sample_timestamp(sample),
                             data_in->begin_sample(sample))) {
@@ -198,15 +201,14 @@ void SpikeFeatures::Process(ProcessingContext &context) {
                     LOG(DEBUG) << name() << " Spike detected : " + feature_str + ") ts= " << sample << " channel =" << channel_label;
                     spike_number++;
                 }
+
+
             }
-
-            data_out->set_source_timestamp();
-            data_out->set_hardware_timestamp(data_in->hardware_timestamp());
-            // publish and release data
-
+            data_out->CloneTimestamps(*data_in);
             decoding_out_port_->slot(slot_)->PublishData();
             data_in_port_->slot(slot_)->ReleaseData();
         }
+    }
     }
 }
 
