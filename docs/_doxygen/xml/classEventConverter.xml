@@ -1,0 +1,162 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="classEventConverter" kind="class" language="C++" prot="public">
+    <compoundname>EventConverter</compoundname>
+    <basecompoundref prot="public" virt="non-virtual">IProcessor</basecompoundref>
+      <sectiondef kind="protected-attrib">
+      <memberdef kind="variable" id="classEventConverter_1ac2c95a0a8bf3b4aff6a419ce23f0f087" prot="protected" static="no" mutable="no">
+        <type>PortIn&lt; EventType &gt; *</type>
+        <definition>PortIn&lt;EventType&gt;* EventConverter::data_in_port_</definition>
+        <argsstring></argsstring>
+        <name>data_in_port_</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/eventconverter/eventconverter.hpp" line="37" column="10" bodyfile="processors/eventconverter/eventconverter.hpp" bodystart="37" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classEventConverter_1a15d0e70e43e9f4138c5b8fa752502615" prot="protected" static="no" mutable="no">
+        <type>PortOut&lt; EventType &gt; *</type>
+        <definition>PortOut&lt;EventType&gt;* EventConverter::data_out_port_</definition>
+        <argsstring></argsstring>
+        <name>data_out_port_</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/eventconverter/eventconverter.hpp" line="38" column="11" bodyfile="processors/eventconverter/eventconverter.hpp" bodystart="38" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classEventConverter_1a9e2a1f461df116206736737943a1d99f" prot="protected" static="no" mutable="no">
+        <type>options::String</type>
+        <definition>options::String EventConverter::event_name_</definition>
+        <argsstring></argsstring>
+        <name>event_name_</name>
+        <initializer>{&quot;stimulation&quot;, options::notempty&lt;std::string&gt;()}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/eventconverter/eventconverter.hpp" line="42" column="19" bodyfile="processors/eventconverter/eventconverter.hpp" bodystart="42" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classEventConverter_1a31b206a1799344a6d9b324de986105a9" prot="protected" static="no" mutable="no">
+        <type>options::Bool</type>
+        <definition>options::Bool EventConverter::replace_</definition>
+        <argsstring></argsstring>
+        <name>replace_</name>
+        <initializer>{true}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/eventconverter/eventconverter.hpp" line="43" column="17" bodyfile="processors/eventconverter/eventconverter.hpp" bodystart="43" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="public-func">
+      <memberdef kind="function" id="classEventConverter_1a4855ee3a5f8d3f1dbf58b307d18dd6e5" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>EventConverter::EventConverter</definition>
+        <argsstring>()</argsstring>
+        <name>EventConverter</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/eventconverter/eventconverter.hpp" line="30" column="3" bodyfile="processors/eventconverter/eventconverter.cpp" bodystart="22" bodyend="27"/>
+      </memberdef>
+      <memberdef kind="function" id="classEventConverter_1a08e15692856a9084917be374922d6a2c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void EventConverter::CreatePorts</definition>
+        <argsstring>() override</argsstring>
+        <name>CreatePorts</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/eventconverter/eventconverter.hpp" line="31" column="8" bodyfile="processors/eventconverter/eventconverter.cpp" bodystart="29" bodyend="36"/>
+      </memberdef>
+      <memberdef kind="function" id="classEventConverter_1ad202f7c1682846cddd5d972223191872" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void EventConverter::Process</definition>
+        <argsstring>(ProcessingContext &amp;context) override</argsstring>
+        <name>Process</name>
+        <param>
+          <type>ProcessingContext &amp;</type>
+          <declname>context</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/eventconverter/eventconverter.hpp" line="32" column="8" bodyfile="processors/eventconverter/eventconverter.cpp" bodystart="38" bodyend="59"/>
+      </memberdef>
+      <memberdef kind="function" id="classEventConverter_1aabdcd9c4a178c592816868baccc2f0dd" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void EventConverter::Postprocess</definition>
+        <argsstring>(ProcessingContext &amp;context) override</argsstring>
+        <name>Postprocess</name>
+        <param>
+          <type>ProcessingContext &amp;</type>
+          <declname>context</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/eventconverter/eventconverter.hpp" line="33" column="8" bodyfile="processors/eventconverter/eventconverter.cpp" bodystart="61" bodyend="64"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="2">
+        <label>IProcessor</label>
+      </node>
+      <node id="1">
+        <label>EventConverter</label>
+        <link refid="classEventConverter"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="2">
+        <label>IProcessor</label>
+      </node>
+      <node id="1">
+        <label>EventConverter</label>
+        <link refid="classEventConverter"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="processors/eventconverter/eventconverter.hpp" line="27" column="39" bodyfile="processors/eventconverter/eventconverter.hpp" bodystart="27" bodyend="44"/>
+    <listofallmembers>
+      <member refid="classEventConverter_1a08e15692856a9084917be374922d6a2c" prot="public" virt="non-virtual"><scope>EventConverter</scope><name>CreatePorts</name></member>
+      <member refid="classEventConverter_1ac2c95a0a8bf3b4aff6a419ce23f0f087" prot="protected" virt="non-virtual"><scope>EventConverter</scope><name>data_in_port_</name></member>
+      <member refid="classEventConverter_1a15d0e70e43e9f4138c5b8fa752502615" prot="protected" virt="non-virtual"><scope>EventConverter</scope><name>data_out_port_</name></member>
+      <member refid="classEventConverter_1a9e2a1f461df116206736737943a1d99f" prot="protected" virt="non-virtual"><scope>EventConverter</scope><name>event_name_</name></member>
+      <member refid="classEventConverter_1a4855ee3a5f8d3f1dbf58b307d18dd6e5" prot="public" virt="non-virtual"><scope>EventConverter</scope><name>EventConverter</name></member>
+      <member refid="classEventConverter_1aabdcd9c4a178c592816868baccc2f0dd" prot="public" virt="non-virtual"><scope>EventConverter</scope><name>Postprocess</name></member>
+      <member refid="classEventConverter_1ad202f7c1682846cddd5d972223191872" prot="public" virt="non-virtual"><scope>EventConverter</scope><name>Process</name></member>
+      <member refid="classEventConverter_1a31b206a1799344a6d9b324de986105a9" prot="protected" virt="non-virtual"><scope>EventConverter</scope><name>replace_</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

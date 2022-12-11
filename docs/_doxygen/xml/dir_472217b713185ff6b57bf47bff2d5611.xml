@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="dir_472217b713185ff6b57bf47bff2d5611" kind="dir">
+    <compoundname>processors/eventconverter</compoundname>
+    <innerfile refid="eventconverter_8cpp">eventconverter.cpp</innerfile>
+    <innerfile refid="eventconverter_8hpp">eventconverter.hpp</innerfile>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="processors/eventconverter/"/>
+  </compounddef>
+</doxygen>

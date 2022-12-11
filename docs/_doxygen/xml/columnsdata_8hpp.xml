@@ -1,0 +1,552 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="columnsdata_8hpp" kind="file" language="C++">
+    <compoundname>columnsdata.hpp</compoundname>
+    <includes local="yes">idata.hpp</includes>
+    <includes local="yes">utilities/general.hpp</includes>
+    <includes local="yes">utilities/iterators.hpp</includes>
+    <includes local="yes">utilities/string.hpp</includes>
+    <includedby refid="timeseriesdata_8hpp" local="yes">datatypes/timeseriesdata/timeseriesdata.hpp</includedby>
+    <incdepgraph>
+      <node id="4">
+        <label>utilities/iterators.hpp</label>
+      </node>
+      <node id="5">
+        <label>utilities/string.hpp</label>
+      </node>
+      <node id="3">
+        <label>utilities/general.hpp</label>
+      </node>
+      <node id="1">
+        <label>datatypes/columnsdata/columnsdata.hpp</label>
+        <link refid="columnsdata_8hpp"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>idata.hpp</label>
+      </node>
+    </incdepgraph>
+    <invincdepgraph>
+      <node id="2">
+        <label>datatypes/timeseriesdata/timeseriesdata.hpp</label>
+        <link refid="timeseriesdata_8hpp_source"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
+        </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
+      </node>
+      <node id="6">
+        <label>processors/multichannelfilter/multichannelfilter.hpp</label>
+        <link refid="multichannelfilter_8hpp_source"/>
+      </node>
+      <node id="7">
+        <label>processors/nlxparser/nlxparser.hpp</label>
+        <link refid="nlxparser_8hpp_source"/>
+      </node>
+      <node id="13">
+        <label>processors/spikedetector/spikedetector.hpp</label>
+        <link refid="spikedetector_8hpp_source"/>
+      </node>
+      <node id="12">
+        <label>processors/runningstats/runningstats.hpp</label>
+        <link refid="runningstats_8hpp_source"/>
+      </node>
+      <node id="8">
+        <label>processors/nlxreader/nlxreader.hpp</label>
+        <link refid="nlxreader_8hpp_source"/>
+      </node>
+      <node id="1">
+        <label>datatypes/columnsdata/columnsdata.hpp</label>
+        <link refid="columnsdata_8hpp"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>processors/burstdetector/burstdetector.hpp</label>
+        <link refid="burstdetector_8hpp_source"/>
+      </node>
+      <node id="4">
+        <label>processors/distributor/distributor.hpp</label>
+        <link refid="distributor_8hpp_source"/>
+      </node>
+      <node id="9">
+        <label>processors/openephysZMQ/openephysZMQ.hpp</label>
+        <link refid="openephysZMQ_8hpp_source"/>
+      </node>
+      <node id="10">
+        <label>processors/rebuffer/rebuffer.hpp</label>
+        <link refid="rebuffer_8hpp_source"/>
+      </node>
+      <node id="5">
+        <label>processors/levelcrossingdetector/levelcrossingdetector.hpp</label>
+        <link refid="levelcrossingdetector_8hpp_source"/>
+      </node>
+      <node id="11">
+        <label>processors/rippledetector/rippledetector.hpp</label>
+        <link refid="rippledetector_8hpp_source"/>
+      </node>
+    </invincdepgraph>
+    <innerclass refid="structnsColumn_1_1Parameters" prot="public">nsColumn::Parameters</innerclass>
+    <innerclass refid="classnsColumn_1_1Data" prot="public">nsColumn::Data</innerclass>
+    <innerclass refid="classnsColumn_1_1Capabilities" prot="public">nsColumn::Capabilities</innerclass>
+    <innernamespace refid="namespacensColumn">nsColumn</innernamespace>
+      <sectiondef kind="typedef">
+      <memberdef kind="typedef" id="columnsdata_8hpp_1add0f36d1e5cdfbb9999dbb890f16c0b8" prot="public" static="no">
+        <type>Range&lt; size_t &gt;</type>
+        <definition>typedef Range&lt;size_t&gt; SampleRange</definition>
+        <argsstring></argsstring>
+        <name>SampleRange</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="datatypes/columnsdata/columnsdata.hpp" line="26" column="15" bodyfile="datatypes/columnsdata/columnsdata.hpp" bodystart="26" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="columnsdata_8hpp_1a5e2423de3f5f37fb984861a56617605a" prot="public" static="no">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>DefineType&lt; <ref refid="classnsColumn_1_1Data" kindref="compound">nsColumn::Data</ref>&lt; T &gt;, AnyType, true, <ref refid="classnsColumn_1_1Capabilities" kindref="compound">nsColumn::Capabilities</ref>, <ref refid="structnsColumn_1_1Parameters" kindref="compound">nsColumn::Parameters</ref> &gt;</type>
+        <definition>using ColumnsType =  DefineType&lt; nsColumn::Data&lt;T&gt;, AnyType, true, nsColumn::Capabilities, nsColumn::Parameters &gt;</definition>
+        <argsstring></argsstring>
+        <name>ColumnsType</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="datatypes/columnsdata/columnsdata.hpp" line="521" column="1" bodyfile="datatypes/columnsdata/columnsdata.hpp" bodystart="524" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="func">
+      <memberdef kind="function" id="columnsdata_8hpp_1a0645da407918643857b652f445741bf1" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>std::vector&lt; std::string &gt;</type>
+        <definition>std::vector&lt;std::string&gt; generate_labels</definition>
+        <argsstring>(size_t nchannels)</argsstring>
+        <name>generate_labels</name>
+        <param>
+          <type>size_t</type>
+          <declname>nchannels</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="datatypes/columnsdata/columnsdata.hpp" line="28" column="20" bodyfile="datatypes/columnsdata/columnsdata.hpp" bodystart="28" bodyend="35"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="comment">//<sp/>---------------------------------------------------------------------</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight><highlight class="comment">//<sp/>This<sp/>file<sp/>is<sp/>part<sp/>of<sp/>falcon-core.</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="3"><highlight class="normal"></highlight><highlight class="comment">//</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="4"><highlight class="normal"></highlight><highlight class="comment">//<sp/>Copyright<sp/>(C)<sp/>2021-present<sp/>Neuro-Electronics<sp/>Research<sp/>Flanders</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="5"><highlight class="normal"></highlight><highlight class="comment">//</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="6"><highlight class="normal"></highlight><highlight class="comment">//<sp/>Falcon-server<sp/>is<sp/>free<sp/>software:<sp/>you<sp/>can<sp/>redistribute<sp/>it<sp/>and/or<sp/>modify</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="7"><highlight class="normal"></highlight><highlight class="comment">//<sp/>it<sp/>under<sp/>the<sp/>terms<sp/>of<sp/>the<sp/>GNU<sp/>General<sp/>Public<sp/>License<sp/>as<sp/>published<sp/>by</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="8"><highlight class="normal"></highlight><highlight class="comment">//<sp/>the<sp/>Free<sp/>Software<sp/>Foundation,<sp/>either<sp/>version<sp/>3<sp/>of<sp/>the<sp/>License,<sp/>or</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="9"><highlight class="normal"></highlight><highlight class="comment">//<sp/>(at<sp/>your<sp/>option)<sp/>any<sp/>later<sp/>version.</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="10"><highlight class="normal"></highlight><highlight class="comment">//</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="11"><highlight class="normal"></highlight><highlight class="comment">//<sp/>Falcon-server<sp/>is<sp/>distributed<sp/>in<sp/>the<sp/>hope<sp/>that<sp/>it<sp/>will<sp/>be<sp/>useful,</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="12"><highlight class="normal"></highlight><highlight class="comment">//<sp/>but<sp/>WITHOUT<sp/>ANY<sp/>WARRANTY;<sp/>without<sp/>even<sp/>the<sp/>implied<sp/>warranty<sp/>of</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="13"><highlight class="normal"></highlight><highlight class="comment">//<sp/>MERCHANTABILITY<sp/>or<sp/>FITNESS<sp/>FOR<sp/>A<sp/>PARTICULAR<sp/>PURPOSE.<sp/><sp/>See<sp/>the</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="14"><highlight class="normal"></highlight><highlight class="comment">//<sp/>GNU<sp/>General<sp/>Public<sp/>License<sp/>for<sp/>more<sp/>details.</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="15"><highlight class="normal"></highlight><highlight class="comment">//</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="16"><highlight class="normal"></highlight><highlight class="comment">//<sp/>You<sp/>should<sp/>have<sp/>received<sp/>a<sp/>copy<sp/>of<sp/>the<sp/>GNU<sp/>General<sp/>Public<sp/>License</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="17"><highlight class="normal"></highlight><highlight class="comment">//<sp/>along<sp/>with<sp/>falcon-core.<sp/>If<sp/>not,<sp/>see<sp/>&lt;http://www.gnu.org/licenses/&gt;.</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="18"><highlight class="normal"></highlight><highlight class="comment">//<sp/>---------------------------------------------------------------------</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="19"><highlight class="normal"></highlight><highlight class="preprocessor">#pragma<sp/>once</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="20"><highlight class="normal"></highlight></codeline>
+<codeline lineno="21"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;idata.hpp&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="22"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;utilities/general.hpp&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="23"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;utilities/iterators.hpp&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="24"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;utilities/string.hpp&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="25"><highlight class="normal"></highlight></codeline>
+<codeline lineno="26"><highlight class="normal"></highlight><highlight class="keyword">typedef</highlight><highlight class="normal"><sp/>Range&lt;size_t&gt;<sp/>SampleRange;</highlight></codeline>
+<codeline lineno="27"><highlight class="normal"></highlight></codeline>
+<codeline lineno="28"><highlight class="normal"></highlight><highlight class="keyword">inline</highlight><highlight class="normal"><sp/>std::vector&lt;std::string&gt;<sp/>generate_labels(</highlight><highlight class="keywordtype">size_t</highlight><highlight class="normal"><sp/>nchannels){</highlight></codeline>
+<codeline lineno="29"><highlight class="normal"><sp/><sp/><sp/><sp/>std::vector&lt;std::string&gt;<sp/>labels;</highlight></codeline>
+<codeline lineno="30"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">for</highlight><highlight class="normal">(</highlight><highlight class="keywordtype">size_t</highlight><highlight class="normal"><sp/>i=0;<sp/>i&lt;nchannels;<sp/>i++){</highlight></codeline>
+<codeline lineno="31"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>labels.push_back(std::to_string(i));</highlight></codeline>
+<codeline lineno="32"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="33"><highlight class="normal"></highlight></codeline>
+<codeline lineno="34"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>labels;</highlight></codeline>
+<codeline lineno="35"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="36"><highlight class="normal"></highlight></codeline>
+<codeline lineno="37"><highlight class="normal"></highlight><highlight class="keyword">namespace<sp/></highlight><highlight class="normal">nsColumn<sp/>{</highlight></codeline>
+<codeline lineno="38"><highlight class="normal"></highlight></codeline>
+<codeline lineno="39"><highlight class="normal"></highlight><highlight class="keyword">using</highlight><highlight class="normal"><sp/>ParentType<sp/>=<sp/>AnyType;</highlight></codeline>
+<codeline lineno="40"><highlight class="normal"></highlight></codeline>
+<codeline lineno="41" refid="structnsColumn_1_1Parameters" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structnsColumn_1_1Parameters" kindref="compound">Parameters</ref>{</highlight></codeline>
+<codeline lineno="42"><highlight class="normal"></highlight></codeline>
+<codeline lineno="43"><highlight class="normal"><sp/><sp/><ref refid="structnsColumn_1_1Parameters" kindref="compound">Parameters</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::vector&lt;std::string&gt;<sp/>&amp;labels,<sp/></highlight><highlight class="keywordtype">size_t</highlight><highlight class="normal"><sp/>nsamp<sp/>=<sp/>0)</highlight></codeline>
+<codeline lineno="44"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/>:<sp/>ncolumns(labels.size()),<sp/>nsamples(nsamp),<sp/>labels(labels)<sp/>{}</highlight></codeline>
+<codeline lineno="45"><highlight class="normal"></highlight></codeline>
+<codeline lineno="46"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordtype">size_t</highlight><highlight class="normal"><sp/>ncolumns;</highlight></codeline>
+<codeline lineno="47"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordtype">size_t</highlight><highlight class="normal"><sp/>nsamples;</highlight></codeline>
+<codeline lineno="48"><highlight class="normal"><sp/><sp/>std::vector&lt;std::string&gt;<sp/>labels;</highlight></codeline>
+<codeline lineno="49"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="50"><highlight class="normal"></highlight></codeline>
+<codeline lineno="51" refid="classnsColumn_1_1Data" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;</highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>T&gt;<sp/></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="classnsColumn_1_1Data" kindref="compound">Data</ref><sp/>:<sp/></highlight><highlight class="keyword">public</highlight><highlight class="normal"><sp/>IData&lt;Data&lt;T&gt;,ParentType&gt;<sp/>{</highlight></codeline>
+<codeline lineno="52"><highlight class="normal"></highlight><highlight class="keyword">public</highlight><highlight class="normal">:</highlight></codeline>
+<codeline lineno="53"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">using</highlight><highlight class="normal"><sp/>BaseClass<sp/>=<sp/>IData&lt;Data&lt;T&gt;,ParentType&gt;;</highlight></codeline>
+<codeline lineno="59" refid="classnsColumn_1_1Data_1a8f28820248add2895d71351edb1f5301" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classnsColumn_1_1Data_1a8f28820248add2895d71351edb1f5301" kindref="member">Data</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::vector&lt;std::string&gt;&amp;<sp/>labels,<sp/></highlight><highlight class="keywordtype">size_t</highlight><highlight class="normal"><sp/>nsamples){</highlight></codeline>
+<codeline lineno="60"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(labels.size()<sp/>==<sp/>0<sp/>||<sp/>nsamples<sp/>==<sp/>0)<sp/>{</highlight></codeline>
+<codeline lineno="61"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">throw</highlight><highlight class="normal"><sp/>std::runtime_error(</highlight><highlight class="stringliteral">&quot;Column<sp/>Data::Initialize<sp/>-<sp/>number<sp/>of<sp/>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="62"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="stringliteral">&quot;columns/samples<sp/>needs<sp/>to<sp/>be<sp/>larger<sp/>than<sp/>0.&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="63"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="64"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>labels_<sp/>=<sp/>labels;</highlight></codeline>
+<codeline lineno="65"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>ncolumns_<sp/>=<sp/>labels.size();</highlight></codeline>
+<codeline lineno="66"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>nsamples_<sp/>=<sp/>nsamples;</highlight></codeline>
+<codeline lineno="67"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>data_.resize(ncolumns_<sp/>*<sp/>nsamples_);</highlight></codeline>
+<codeline lineno="68"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="69"><highlight class="normal"></highlight></codeline>
+<codeline lineno="74" refid="classnsColumn_1_1Data_1ac8c872a9d377d72c595fbadc52bcac92" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classnsColumn_1_1Data_1ac8c872a9d377d72c595fbadc52bcac92" kindref="member">Data</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structnsColumn_1_1Parameters" kindref="compound">Parameters</ref><sp/>&amp;parameters)</highlight></codeline>
+<codeline lineno="75"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>:<sp/><ref refid="classnsColumn_1_1Data" kindref="compound">Data</ref>(parameters.labels,<sp/>parameters.nsamples){}</highlight></codeline>
+<codeline lineno="76"><highlight class="normal"></highlight></codeline>
+<codeline lineno="77"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::string<sp/>static_datatype()<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/></highlight><highlight class="stringliteral">&quot;columnar<sp/>[&quot;</highlight><highlight class="normal"><sp/>+<sp/>get_type_string&lt;T&gt;()<sp/>+<sp/></highlight><highlight class="stringliteral">&quot;]&quot;</highlight><highlight class="normal">;<sp/>}</highlight></codeline>
+<codeline lineno="78"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::string<sp/>static_dataname()<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/></highlight><highlight class="stringliteral">&quot;data&quot;</highlight><highlight class="normal">;<sp/>}</highlight></codeline>
+<codeline lineno="79"><highlight class="normal"></highlight></codeline>
+<codeline lineno="83" refid="classnsColumn_1_1Data_1a6f0406412804d914e968ade5b9479b53" refkind="member"><highlight class="normal"><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classnsColumn_1_1Data_1a6f0406412804d914e968ade5b9479b53" kindref="member">ClearData</ref>()</highlight><highlight class="keyword"><sp/>override<sp/></highlight><highlight class="normal">{</highlight></codeline>
+<codeline lineno="84"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/>std::fill(data_.begin(),<sp/>data_.end(),<sp/>0);</highlight></codeline>
+<codeline lineno="85"><highlight class="normal"><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="86"><highlight class="normal"></highlight></codeline>
+<codeline lineno="87"><highlight class="normal"><sp/><sp/><sp/><ref refid="structnsColumn_1_1Parameters" kindref="compound">Parameters</ref><sp/>parameters()</highlight><highlight class="keyword"><sp/>const<sp/></highlight><highlight class="normal">{</highlight></codeline>
+<codeline lineno="88"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="structnsColumn_1_1Parameters" kindref="compound">Parameters</ref>(labels_,<sp/>nsamples_);</highlight></codeline>
+<codeline lineno="89"><highlight class="normal"><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="90"><highlight class="normal"></highlight></codeline>
+<codeline lineno="91"><highlight class="normal"><sp/><sp/><sp/></highlight><highlight class="keywordtype">size_t</highlight><highlight class="normal"><sp/>ncolumns()</highlight><highlight class="keyword"><sp/>const<sp/></highlight><highlight class="normal">{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>ncolumns_;<sp/>}</highlight></codeline>
+<codeline lineno="92"><highlight class="normal"><sp/><sp/><sp/></highlight><highlight class="keywordtype">size_t</highlight><highlight class="normal"><sp/>nsamples()</highlight><highlight class="keyword"><sp/>const<sp/></highlight><highlight class="normal">{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>nsamples_;<sp/>}</highlight></codeline>
+<codeline lineno="93"><highlight class="normal"><sp/><sp/><sp/>std::vector&lt;std::string&gt;<sp/>labels()</highlight><highlight class="keyword"><sp/>const</highlight><highlight class="normal">{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>labels_;<sp/>}</highlight></codeline>
+<codeline lineno="94"><highlight class="normal"></highlight></codeline>
+<codeline lineno="100" refid="classnsColumn_1_1Data_1a1b77de8f3bc4fc7f96f60fbe6425c899" refkind="member"><highlight class="normal"><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classnsColumn_1_1Data_1a1b77de8f3bc4fc7f96f60fbe6425c899" kindref="member">set_data_column</ref>(std::string<sp/>column,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::vector&lt;T&gt;<sp/>&amp;<ref refid="classnsColumn_1_1Data_1af6f49e0782cfbbe05b508d0d63e6b03b" kindref="member">data</ref>){</highlight></codeline>
+<codeline lineno="101"><highlight class="normal"></highlight></codeline>
+<codeline lineno="102"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal">(<ref refid="classnsColumn_1_1Data_1af6f49e0782cfbbe05b508d0d63e6b03b" kindref="member">data</ref>.size()<sp/>!=<sp/><sp/>this-&gt;nsamples_){</highlight></codeline>
+<codeline lineno="103"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">throw</highlight><highlight class="normal"><sp/><sp/>std::length_error(</highlight><highlight class="stringliteral">&quot;.<sp/>the<sp/>data<sp/>vector<sp/>to<sp/>set<sp/>should<sp/>have<sp/>the<sp/>same<sp/>size<sp/>as<sp/>the<sp/>number<sp/>of<sp/>columns<sp/>(&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="104"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>+<sp/>std::to_string(ncolumns_)+</highlight><highlight class="stringliteral">&quot;<sp/>columns)&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="105"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="106"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/>std::copy(<ref refid="classnsColumn_1_1Data_1af6f49e0782cfbbe05b508d0d63e6b03b" kindref="member">data</ref>.begin(),<sp/><ref refid="classnsColumn_1_1Data_1af6f49e0782cfbbe05b508d0d63e6b03b" kindref="member">data</ref>.end(),<sp/><ref refid="classnsColumn_1_1Data_1a2e5be5bab4bd51e8eac2b746513f6248" kindref="member">begin_column</ref>(column));</highlight></codeline>
+<codeline lineno="107"><highlight class="normal"><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="108"><highlight class="normal"></highlight></codeline>
+<codeline lineno="114" refid="classnsColumn_1_1Data_1a89cdd9ed5dfa0c7ec9cb66a7a692ac20" refkind="member"><highlight class="normal"><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classnsColumn_1_1Data_1a89cdd9ed5dfa0c7ec9cb66a7a692ac20" kindref="member">set_data_column</ref>(</highlight><highlight class="keywordtype">size_t</highlight><highlight class="normal"><sp/>column,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::vector&lt;T&gt;<sp/>&amp;<ref refid="classnsColumn_1_1Data_1af6f49e0782cfbbe05b508d0d63e6b03b" kindref="member">data</ref>){</highlight></codeline>
+<codeline lineno="115"><highlight class="normal"></highlight></codeline>
+<codeline lineno="116"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal">(<ref refid="classnsColumn_1_1Data_1af6f49e0782cfbbe05b508d0d63e6b03b" kindref="member">data</ref>.size()<sp/>!=<sp/><sp/>this-&gt;nsamples_){</highlight></codeline>
+<codeline lineno="117"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">throw</highlight><highlight class="normal"><sp/><sp/>std::length_error(</highlight><highlight class="stringliteral">&quot;.<sp/>the<sp/>data<sp/>vector<sp/>to<sp/>set<sp/>should<sp/>have<sp/>the<sp/>same<sp/>size<sp/>as<sp/>the<sp/>number<sp/>of<sp/>samples<sp/>(&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="118"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>+<sp/>std::to_string(nsamples_)+</highlight><highlight class="stringliteral">&quot;<sp/>samples)&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="119"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="120"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/>std::copy(<ref refid="classnsColumn_1_1Data_1af6f49e0782cfbbe05b508d0d63e6b03b" kindref="member">data</ref>.begin(),<sp/><ref refid="classnsColumn_1_1Data_1af6f49e0782cfbbe05b508d0d63e6b03b" kindref="member">data</ref>.end(),<sp/><ref refid="classnsColumn_1_1Data_1a2e5be5bab4bd51e8eac2b746513f6248" kindref="member">begin_column</ref>(column));</highlight></codeline>
+<codeline lineno="121"><highlight class="normal"><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="122"><highlight class="normal"></highlight></codeline>
+<codeline lineno="128" refid="classnsColumn_1_1Data_1a7ab873d3ba37c5aed352cda2d6a385cb" refkind="member"><highlight class="normal"><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classnsColumn_1_1Data_1a7ab873d3ba37c5aed352cda2d6a385cb" kindref="member">set_data_sample</ref>(</highlight><highlight class="keywordtype">size_t</highlight><highlight class="normal"><sp/>sample,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::vector&lt;T&gt;<sp/>&amp;<ref refid="classnsColumn_1_1Data_1af6f49e0782cfbbe05b508d0d63e6b03b" kindref="member">data</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="129"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal">(<ref refid="classnsColumn_1_1Data_1af6f49e0782cfbbe05b508d0d63e6b03b" kindref="member">data</ref>.size()<sp/>!=<sp/><sp/>ncolumns_){</highlight></codeline>
+<codeline lineno="130"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">throw</highlight><highlight class="normal"><sp/><sp/>std::length_error(</highlight><highlight class="stringliteral">&quot;.<sp/>the<sp/>data<sp/>vector<sp/>to<sp/>set<sp/>should<sp/>have<sp/>the<sp/>same<sp/>size<sp/>as<sp/>the<sp/>number<sp/>of<sp/>column<sp/>in<sp/>the<sp/>dataset<sp/>(&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="131"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>+<sp/>std::to_string(ncolumns_)+</highlight><highlight class="stringliteral">&quot;<sp/>columns)&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="132"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="133"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/>std::copy(<ref refid="classnsColumn_1_1Data_1af6f49e0782cfbbe05b508d0d63e6b03b" kindref="member">data</ref>.begin(),<sp/><ref refid="classnsColumn_1_1Data_1af6f49e0782cfbbe05b508d0d63e6b03b" kindref="member">data</ref>.end(),<sp/><ref refid="classnsColumn_1_1Data_1a63cd2d96869daf3871dca4341a58bcfd" kindref="member">begin_sample</ref>(sample));</highlight></codeline>
+<codeline lineno="134"><highlight class="normal"><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="135"><highlight class="normal"></highlight></codeline>
+<codeline lineno="142" refid="classnsColumn_1_1Data_1a636a39fff1430dc846a606dd4ac477c1" refkind="member"><highlight class="normal"><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classnsColumn_1_1Data_1a636a39fff1430dc846a606dd4ac477c1" kindref="member">set_data_sample</ref>(</highlight><highlight class="keywordtype">size_t</highlight><highlight class="normal"><sp/>sample,<sp/></highlight><highlight class="keywordtype">size_t</highlight><highlight class="normal"><sp/>column,<sp/>T<sp/><ref refid="classnsColumn_1_1Data_1af6f49e0782cfbbe05b508d0d63e6b03b" kindref="member">data</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="143"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(sample<sp/>&gt;=<sp/>nsamples_)<sp/>{</highlight></codeline>
+<codeline lineno="144"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">throw</highlight><highlight class="normal"><sp/>std::out_of_range(</highlight><highlight class="stringliteral">&quot;.<sp/>Sample<sp/>index<sp/>&quot;</highlight><highlight class="normal"><sp/>+<sp/>std::to_string(sample)<sp/>+</highlight></codeline>
+<codeline lineno="145"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="stringliteral">&quot;<sp/>out<sp/>of<sp/>range.<sp/>Max<sp/>index<sp/>is<sp/>&quot;</highlight><highlight class="normal"><sp/>+</highlight></codeline>
+<codeline lineno="146"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::to_string(nsamples_<sp/>-<sp/>1));</highlight></codeline>
+<codeline lineno="147"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="148"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(column<sp/>&gt;=<sp/>ncolumns_)<sp/>{</highlight></codeline>
+<codeline lineno="149"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">throw</highlight><highlight class="normal"><sp/>std::out_of_range(</highlight><highlight class="stringliteral">&quot;.<sp/>Channel<sp/>index<sp/>&quot;</highlight><highlight class="normal"><sp/>+<sp/>std::to_string(sample)<sp/>+</highlight></codeline>
+<codeline lineno="150"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="stringliteral">&quot;<sp/>out<sp/>of<sp/>range.<sp/>Max<sp/>index<sp/>is<sp/>&quot;</highlight><highlight class="normal"><sp/>+</highlight></codeline>
+<codeline lineno="151"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::to_string(ncolumns_<sp/>-<sp/>1));</highlight></codeline>
+<codeline lineno="152"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="153"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/>data_[flat_index(sample,<sp/>column)]<sp/>=<sp/><ref refid="classnsColumn_1_1Data_1af6f49e0782cfbbe05b508d0d63e6b03b" kindref="member">data</ref>;</highlight></codeline>
+<codeline lineno="154"><highlight class="normal"><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="155"><highlight class="normal"></highlight></codeline>
+<codeline lineno="162" refid="classnsColumn_1_1Data_1a683d029ceb41b263a49fd16dc70d7dda" refkind="member"><highlight class="normal"><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classnsColumn_1_1Data_1a683d029ceb41b263a49fd16dc70d7dda" kindref="member">set_data_sample</ref>(</highlight><highlight class="keywordtype">size_t</highlight><highlight class="normal"><sp/>sample,<sp/>std::string<sp/>column,<sp/>T<sp/><ref refid="classnsColumn_1_1Data_1af6f49e0782cfbbe05b508d0d63e6b03b" kindref="member">data</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="163"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>index<sp/>=<sp/><sp/>extract_index_from_column(column);</highlight></codeline>
+<codeline lineno="164"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classnsColumn_1_1Data_1a7ab873d3ba37c5aed352cda2d6a385cb" kindref="member">set_data_sample</ref>(sample,<sp/>index,<sp/><ref refid="classnsColumn_1_1Data_1af6f49e0782cfbbe05b508d0d63e6b03b" kindref="member">data</ref>);</highlight></codeline>
+<codeline lineno="165"><highlight class="normal"><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="166"><highlight class="normal"></highlight></codeline>
+<codeline lineno="172" refid="classnsColumn_1_1Data_1af6f49e0782cfbbe05b508d0d63e6b03b" refkind="member"><highlight class="normal"><sp/><sp/><sp/>std::vector&lt;T&gt;<sp/>&amp;<ref refid="classnsColumn_1_1Data_1af6f49e0782cfbbe05b508d0d63e6b03b" kindref="member">data</ref>()<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>data_;<sp/>}</highlight></codeline>
+<codeline lineno="173"><highlight class="normal"><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::vector&lt;T&gt;<sp/>&amp;<ref refid="classnsColumn_1_1Data_1af6f49e0782cfbbe05b508d0d63e6b03b" kindref="member">data</ref>()</highlight><highlight class="keyword"><sp/>const<sp/></highlight><highlight class="normal">{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>data_;<sp/>}</highlight></codeline>
+<codeline lineno="174"><highlight class="normal"></highlight></codeline>
+<codeline lineno="181" refid="classnsColumn_1_1Data_1a9079001275ce11f9ea10b4fdec8a6df0" refkind="member"><highlight class="normal"><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>T<sp/>&amp;<ref refid="classnsColumn_1_1Data_1a9079001275ce11f9ea10b4fdec8a6df0" kindref="member">data_sample</ref>(</highlight><highlight class="keywordtype">size_t</highlight><highlight class="normal"><sp/>sample,<sp/></highlight><highlight class="keywordtype">size_t</highlight><highlight class="normal"><sp/>column<sp/>=<sp/>0)</highlight><highlight class="keyword"><sp/>const<sp/></highlight><highlight class="normal">{</highlight></codeline>
+<codeline lineno="182"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>data_[flat_index(sample,<sp/>column)];</highlight></codeline>
+<codeline lineno="183"><highlight class="normal"><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="184"><highlight class="normal"></highlight></codeline>
+<codeline lineno="191" refid="classnsColumn_1_1Data_1aa0bc89ab02ac0e031f80a45f7e914789" refkind="member"><highlight class="normal"><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>T<sp/>&amp;<ref refid="classnsColumn_1_1Data_1aa0bc89ab02ac0e031f80a45f7e914789" kindref="member">data_sample</ref>(</highlight><highlight class="keywordtype">size_t</highlight><highlight class="normal"><sp/>sample,<sp/>std::string<sp/>column)</highlight><highlight class="keyword"><sp/>const</highlight><highlight class="normal">{</highlight></codeline>
+<codeline lineno="192"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>data_[flat_index(sample,<sp/>extract_index_from_column(column))];</highlight></codeline>
+<codeline lineno="193"><highlight class="normal"><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="194"><highlight class="normal"></highlight></codeline>
+<codeline lineno="195"><highlight class="normal"><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Operator<sp/>based<sp/>on<sp/>sample<sp/>index<sp/>/<sp/>column<sp/>index</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="196"><highlight class="normal"></highlight></codeline>
+<codeline lineno="197"><highlight class="normal"><sp/><sp/><sp/>T<sp/>&amp;operator()(</highlight><highlight class="keywordtype">size_t</highlight><highlight class="normal"><sp/>sample,<sp/></highlight><highlight class="keywordtype">size_t</highlight><highlight class="normal"><sp/>column<sp/>=<sp/>0)<sp/>{</highlight></codeline>
+<codeline lineno="198"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>data_[flat_index(sample,<sp/>column)];</highlight></codeline>
+<codeline lineno="199"><highlight class="normal"><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="200"><highlight class="normal"><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>T<sp/>&amp;operator()(</highlight><highlight class="keywordtype">size_t</highlight><highlight class="normal"><sp/>sample,<sp/></highlight><highlight class="keywordtype">size_t</highlight><highlight class="normal"><sp/>column<sp/>=<sp/>0)</highlight><highlight class="keyword"><sp/>const<sp/></highlight><highlight class="normal">{</highlight></codeline>
+<codeline lineno="201"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>data_[flat_index(sample,<sp/>column)];</highlight></codeline>
+<codeline lineno="202"><highlight class="normal"><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="203"><highlight class="normal"></highlight></codeline>
+<codeline lineno="204"><highlight class="normal"></highlight></codeline>
+<codeline lineno="205"><highlight class="normal"><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Operator<sp/>based<sp/>on<sp/>sample<sp/>index<sp/>/<sp/>column<sp/>label</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="206"><highlight class="normal"></highlight></codeline>
+<codeline lineno="207"><highlight class="normal"><sp/><sp/><sp/>T<sp/>&amp;operator()(</highlight><highlight class="keywordtype">size_t</highlight><highlight class="normal"><sp/>sample,<sp/>std::string<sp/>column)<sp/>{</highlight></codeline>
+<codeline lineno="208"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>index<sp/>=<sp/><sp/>extract_index_from_column(column);</highlight></codeline>
+<codeline lineno="209"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>data_[flat_index(sample,<sp/>index)];</highlight></codeline>
+<codeline lineno="210"><highlight class="normal"><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="211"><highlight class="normal"><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>T<sp/>&amp;operator()(</highlight><highlight class="keywordtype">size_t</highlight><highlight class="normal"><sp/>sample,<sp/><sp/>std::string<sp/>column)</highlight><highlight class="keyword"><sp/>const<sp/></highlight><highlight class="normal">{</highlight></codeline>
+<codeline lineno="212"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>index<sp/>=<sp/><sp/>extract_index_from_column(column);</highlight></codeline>
+<codeline lineno="213"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>data_[flat_index(sample,<sp/>index)];</highlight></codeline>
+<codeline lineno="214"><highlight class="normal"><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="215"><highlight class="normal"></highlight></codeline>
+<codeline lineno="216"><highlight class="normal"><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>operator<sp/>based<sp/>on<sp/>index<sp/>from<sp/>the<sp/>full<sp/>dataset</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="217"><highlight class="normal"><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>[column_index<sp/>=<sp/>index/ncolumns,<sp/>sample_index<sp/>=<sp/>index%ncolumns]</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="218"><highlight class="normal"><sp/><sp/><sp/>T<sp/>&amp;operator()(</highlight><highlight class="keywordtype">size_t</highlight><highlight class="normal"><sp/>index)<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>data_[index];<sp/>}</highlight></codeline>
+<codeline lineno="219"><highlight class="normal"><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>T<sp/>&amp;operator()(</highlight><highlight class="keywordtype">size_t</highlight><highlight class="normal"><sp/>index)</highlight><highlight class="keyword"><sp/>const<sp/></highlight><highlight class="normal">{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>data_[index];<sp/>}</highlight></codeline>
+<codeline lineno="220"><highlight class="normal"></highlight></codeline>
+<codeline lineno="221"><highlight class="normal"></highlight></codeline>
+<codeline lineno="222"><highlight class="normal"><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>iterators</highlight></codeline>
+<codeline lineno="228" refid="classnsColumn_1_1Data_1a63cd2d96869daf3871dca4341a58bcfd" refkind="member"><highlight class="comment"></highlight><highlight class="normal"><sp/><sp/><sp/>T<sp/>*<ref refid="classnsColumn_1_1Data_1a63cd2d96869daf3871dca4341a58bcfd" kindref="member">begin_sample</ref>(</highlight><highlight class="keywordtype">size_t</highlight><highlight class="normal"><sp/>sample)<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>&amp;data_[flat_index(sample)];<sp/>}</highlight></codeline>
+<codeline lineno="234" refid="classnsColumn_1_1Data_1a1294f8e7df4875b3e47aee126642b3cc" refkind="member"><highlight class="normal"><sp/><sp/><sp/>T<sp/>*<ref refid="classnsColumn_1_1Data_1a1294f8e7df4875b3e47aee126642b3cc" kindref="member">end_sample</ref>(</highlight><highlight class="keywordtype">size_t</highlight><highlight class="normal"><sp/>sample)<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="classnsColumn_1_1Data_1a63cd2d96869daf3871dca4341a58bcfd" kindref="member">begin_sample</ref>(sample)<sp/>+<sp/>ncolumns_;<sp/>}</highlight></codeline>
+<codeline lineno="235"><highlight class="normal"></highlight></codeline>
+<codeline lineno="236"><highlight class="normal"><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>T<sp/>*<ref refid="classnsColumn_1_1Data_1a63cd2d96869daf3871dca4341a58bcfd" kindref="member">begin_sample</ref>(</highlight><highlight class="keywordtype">size_t</highlight><highlight class="normal"><sp/>sample)</highlight><highlight class="keyword"><sp/>const<sp/></highlight><highlight class="normal">{</highlight></codeline>
+<codeline lineno="237"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>&amp;data_[flat_index(sample)];</highlight></codeline>
+<codeline lineno="238"><highlight class="normal"><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="239"><highlight class="normal"><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>T<sp/>*<ref refid="classnsColumn_1_1Data_1a1294f8e7df4875b3e47aee126642b3cc" kindref="member">end_sample</ref>(</highlight><highlight class="keywordtype">size_t</highlight><highlight class="normal"><sp/>sample)</highlight><highlight class="keyword"><sp/>const<sp/></highlight><highlight class="normal">{</highlight></codeline>
+<codeline lineno="240"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="classnsColumn_1_1Data_1a63cd2d96869daf3871dca4341a58bcfd" kindref="member">begin_sample</ref>(sample)<sp/>+<sp/>ncolumns_;</highlight></codeline>
+<codeline lineno="241"><highlight class="normal"><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="242"><highlight class="normal"></highlight></codeline>
+<codeline lineno="248" refid="classnsColumn_1_1Data_1a2e5be5bab4bd51e8eac2b746513f6248" refkind="member"><highlight class="normal"><sp/><sp/><sp/>stride_iter&lt;T<sp/>*&gt;<sp/><ref refid="classnsColumn_1_1Data_1a2e5be5bab4bd51e8eac2b746513f6248" kindref="member">begin_column</ref>(</highlight><highlight class="keywordtype">size_t</highlight><highlight class="normal"><sp/>column)<sp/>{</highlight></codeline>
+<codeline lineno="249"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>stride_iter&lt;T<sp/>*&gt;(&amp;data_[column],<sp/>ncolumns_);</highlight></codeline>
+<codeline lineno="250"><highlight class="normal"><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="256" refid="classnsColumn_1_1Data_1a1ac60871c6104b9f6e990e4c397d6499" refkind="member"><highlight class="normal"><sp/><sp/><sp/>stride_iter&lt;T<sp/>*&gt;<sp/><ref refid="classnsColumn_1_1Data_1a1ac60871c6104b9f6e990e4c397d6499" kindref="member">end_column</ref>(</highlight><highlight class="keywordtype">size_t</highlight><highlight class="normal"><sp/>column)<sp/>{</highlight></codeline>
+<codeline lineno="257"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="classnsColumn_1_1Data_1a2e5be5bab4bd51e8eac2b746513f6248" kindref="member">begin_column</ref>(column)<sp/>+<sp/>nsamples_;</highlight></codeline>
+<codeline lineno="258"><highlight class="normal"><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="259"><highlight class="normal"></highlight></codeline>
+<codeline lineno="265" refid="classnsColumn_1_1Data_1a4df403f2b3ac9fe4222b9018a986d37f" refkind="member"><highlight class="normal"><sp/><sp/><sp/>stride_iter&lt;T<sp/>*&gt;<sp/><ref refid="classnsColumn_1_1Data_1a4df403f2b3ac9fe4222b9018a986d37f" kindref="member">begin_column</ref>(std::string<sp/>column)<sp/>{</highlight></codeline>
+<codeline lineno="266"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>index<sp/>=<sp/><sp/>extract_index_from_column(column);</highlight></codeline>
+<codeline lineno="267"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="classnsColumn_1_1Data_1a2e5be5bab4bd51e8eac2b746513f6248" kindref="member">begin_column</ref>(index);</highlight></codeline>
+<codeline lineno="268"><highlight class="normal"><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="274" refid="classnsColumn_1_1Data_1ac9732b72fb536976410aae2e5a2a6a1e" refkind="member"><highlight class="normal"><sp/><sp/><sp/>stride_iter&lt;T<sp/>*&gt;<sp/><ref refid="classnsColumn_1_1Data_1ac9732b72fb536976410aae2e5a2a6a1e" kindref="member">end_column</ref>(std::string<sp/>column)<sp/>{</highlight></codeline>
+<codeline lineno="275"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="classnsColumn_1_1Data_1a2e5be5bab4bd51e8eac2b746513f6248" kindref="member">begin_column</ref>(column)<sp/>+<sp/>nsamples_;</highlight></codeline>
+<codeline lineno="276"><highlight class="normal"><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="277"><highlight class="normal"></highlight></codeline>
+<codeline lineno="283" refid="classnsColumn_1_1Data_1a2fefa79dbc757fd710528b8a7a33a10c" refkind="member"><highlight class="normal"><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classnsColumn_1_1Data_1a2fefa79dbc757fd710528b8a7a33a10c" kindref="member">SerializeBinary</ref>(std::ostream<sp/>&amp;stream,</highlight></codeline>
+<codeline lineno="284"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>Serialization::Format<sp/>format<sp/>=</highlight></codeline>
+<codeline lineno="285"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>Serialization::Format::FULL)</highlight><highlight class="keyword"><sp/>const<sp/>override<sp/></highlight><highlight class="normal">{</highlight></codeline>
+<codeline lineno="286"><highlight class="normal"></highlight></codeline>
+<codeline lineno="287"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/>BaseClass::SerializeBinary(stream,<sp/>format);</highlight></codeline>
+<codeline lineno="288"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(format<sp/>==<sp/>Serialization::Format::FULL)<sp/>{</highlight></codeline>
+<codeline lineno="289"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>stream.write(</highlight><highlight class="keyword">reinterpret_cast&lt;</highlight><highlight class="keyword">const<sp/></highlight><highlight class="keywordtype">char</highlight><highlight class="normal"><sp/>*</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(data_.data()),</highlight></codeline>
+<codeline lineno="290"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>data_.size()<sp/>*<sp/></highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(T));</highlight></codeline>
+<codeline lineno="291"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="292"><highlight class="normal"></highlight></codeline>
+<codeline lineno="293"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(format<sp/>==<sp/>Serialization::Format::COMPACT)<sp/>{</highlight></codeline>
+<codeline lineno="294"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">for</highlight><highlight class="normal"><sp/>(</highlight><highlight class="keywordtype">size_t</highlight><highlight class="normal"><sp/>k<sp/>=<sp/>0;<sp/>k<sp/>&lt;<sp/>nsamples_;<sp/>++k)<sp/>{</highlight></codeline>
+<codeline lineno="295"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>stream.write(</highlight><highlight class="keyword">reinterpret_cast&lt;</highlight><highlight class="keyword">const<sp/></highlight><highlight class="keywordtype">char</highlight><highlight class="normal"><sp/>*</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(&amp;data_[flat_index(k)]),</highlight></codeline>
+<codeline lineno="296"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(T)<sp/>*<sp/>ncolumns_);</highlight></codeline>
+<codeline lineno="297"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="298"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="299"><highlight class="normal"><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="300"><highlight class="normal"></highlight></codeline>
+<codeline lineno="306" refid="classnsColumn_1_1Data_1aff4c0026e936b2c8c9513d457483d20e" refkind="member"><highlight class="normal"><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classnsColumn_1_1Data_1aff4c0026e936b2c8c9513d457483d20e" kindref="member">SerializeFlatBuffer</ref>(flexbuffers::Builder&amp;<sp/>flex_builder)</highlight><highlight class="keyword"><sp/>override</highlight><highlight class="normal">{</highlight></codeline>
+<codeline lineno="307"><highlight class="normal"></highlight></codeline>
+<codeline lineno="308"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/>BaseClass::SerializeFlatBuffer(flex_builder);</highlight></codeline>
+<codeline lineno="309"><highlight class="normal"></highlight></codeline>
+<codeline lineno="310"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/>flex_builder.TypedVector(</highlight><highlight class="stringliteral">&quot;labels&quot;</highlight><highlight class="normal">,<sp/>[&amp;]{</highlight></codeline>
+<codeline lineno="311"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">for</highlight><highlight class="normal">(</highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>label:<sp/>labels_)</highlight></codeline>
+<codeline lineno="312"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>flex_builder.Add(label);</highlight></codeline>
+<codeline lineno="313"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/>});</highlight></codeline>
+<codeline lineno="314"><highlight class="normal"></highlight></codeline>
+<codeline lineno="315"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/>flex_builder.TypedVector(</highlight><highlight class="stringliteral">&quot;data&quot;</highlight><highlight class="normal">,<sp/>[&amp;]{</highlight></codeline>
+<codeline lineno="316"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">for</highlight><highlight class="normal">(</highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>samples:<sp/>data_)</highlight></codeline>
+<codeline lineno="317"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>flex_builder.Add(samples);</highlight></codeline>
+<codeline lineno="318"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/>});</highlight></codeline>
+<codeline lineno="319"><highlight class="normal"></highlight></codeline>
+<codeline lineno="320"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/>flex_builder.UInt(</highlight><highlight class="stringliteral">&quot;ncolumns&quot;</highlight><highlight class="normal">,<sp/>ncolumns());</highlight></codeline>
+<codeline lineno="321"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/>flex_builder.UInt(</highlight><highlight class="stringliteral">&quot;nsamples&quot;</highlight><highlight class="normal">,<sp/>nsamples());</highlight></codeline>
+<codeline lineno="322"><highlight class="normal"><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="323"><highlight class="normal"></highlight></codeline>
+<codeline lineno="329" refid="classnsColumn_1_1Data_1a35f668b4d405cf5d2939b0042a04d4c7" refkind="member"><highlight class="normal"><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classnsColumn_1_1Data_1a35f668b4d405cf5d2939b0042a04d4c7" kindref="member">SerializeYAML</ref>(YAML::Node<sp/>&amp;node,</highlight></codeline>
+<codeline lineno="330"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>Serialization::Format<sp/>format<sp/>=</highlight></codeline>
+<codeline lineno="331"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>Serialization::Format::FULL)</highlight><highlight class="keyword"><sp/>const<sp/>override<sp/></highlight><highlight class="normal">{</highlight></codeline>
+<codeline lineno="332"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/>BaseClass::SerializeYAML(node,<sp/>format);</highlight></codeline>
+<codeline lineno="333"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(format<sp/>==<sp/>Serialization::Format::FULL<sp/>||</highlight></codeline>
+<codeline lineno="334"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>format<sp/>==<sp/>Serialization::Format::COMPACT)<sp/>{</highlight></codeline>
+<codeline lineno="335"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/>node[</highlight><highlight class="stringliteral">&quot;signal&quot;</highlight><highlight class="normal">]<sp/>=<sp/>data_;</highlight></codeline>
+<codeline lineno="336"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="337"><highlight class="normal"><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="338"><highlight class="normal"></highlight></codeline>
+<codeline lineno="345" refid="classnsColumn_1_1Data_1a06dc154dbeea287f20da5f1ca6fecf66" refkind="member"><highlight class="normal"><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classnsColumn_1_1Data_1a06dc154dbeea287f20da5f1ca6fecf66" kindref="member">YAMLDescription</ref>(YAML::Node<sp/>&amp;node,</highlight></codeline>
+<codeline lineno="346"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>Serialization::Format<sp/>format<sp/>=</highlight></codeline>
+<codeline lineno="347"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>Serialization::Format::FULL)</highlight><highlight class="keyword"><sp/>const<sp/>override<sp/></highlight><highlight class="normal">{</highlight></codeline>
+<codeline lineno="348"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>BaseClass::YAMLDescription(node,<sp/>format);</highlight></codeline>
+<codeline lineno="349"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(format<sp/>==<sp/>Serialization::Format::FULL)<sp/>{</highlight></codeline>
+<codeline lineno="350"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>node.push_back(</highlight><highlight class="stringliteral">&quot;signal<sp/>&quot;</highlight><highlight class="normal"><sp/>+<sp/>get_type_string&lt;T&gt;()<sp/>+<sp/></highlight><highlight class="stringliteral">&quot;<sp/>(&quot;</highlight><highlight class="normal"><sp/>+</highlight></codeline>
+<codeline lineno="351"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::to_string(<ref refid="classnsColumn_1_1Data" kindref="compound">nsColumn::Data&lt;T&gt;::nsamples</ref>())<sp/>+<sp/></highlight><highlight class="stringliteral">&quot;,&quot;</highlight><highlight class="normal"><sp/>+</highlight></codeline>
+<codeline lineno="352"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::to_string(<ref refid="classnsColumn_1_1Data" kindref="compound">nsColumn::Data&lt;T&gt;::ncolumns</ref>())<sp/>+<sp/></highlight><highlight class="stringliteral">&quot;)&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="353"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="354"><highlight class="normal"></highlight></codeline>
+<codeline lineno="355"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(format<sp/>==<sp/>Serialization::Format::COMPACT)<sp/>{</highlight></codeline>
+<codeline lineno="356"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>node.push_back(</highlight><highlight class="stringliteral">&quot;signal<sp/>&quot;</highlight><highlight class="normal"><sp/>+<sp/>get_type_string&lt;T&gt;()<sp/>+<sp/></highlight><highlight class="stringliteral">&quot;<sp/>(&quot;</highlight><highlight class="normal"><sp/>+</highlight></codeline>
+<codeline lineno="357"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::to_string(<ref refid="classnsColumn_1_1Data" kindref="compound">nsColumn::Data&lt;T&gt;::ncolumns</ref>())<sp/>+<sp/></highlight><highlight class="stringliteral">&quot;)&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="358"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="359"><highlight class="normal"><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="360"><highlight class="normal"></highlight></codeline>
+<codeline lineno="368" refid="classnsColumn_1_1Data_1ac151a6ecf6b1db9dcf65b8f0a8454060" refkind="member"><highlight class="normal"><sp/><sp/><sp/>T<sp/><ref refid="classnsColumn_1_1Data_1ac151a6ecf6b1db9dcf65b8f0a8454060" kindref="member">sum_column</ref>(std::string<sp/>column,<sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>absolute=</highlight><highlight class="keyword">false</highlight><highlight class="normal">)</highlight><highlight class="keyword"><sp/>const<sp/></highlight><highlight class="normal">{</highlight></codeline>
+<codeline lineno="369"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>index<sp/>=<sp/><sp/>extract_index_from_column(column);</highlight></codeline>
+<codeline lineno="370"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="classnsColumn_1_1Data_1ac151a6ecf6b1db9dcf65b8f0a8454060" kindref="member">sum_column</ref>(index);</highlight></codeline>
+<codeline lineno="371"><highlight class="normal"></highlight></codeline>
+<codeline lineno="372"><highlight class="normal"><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="373"><highlight class="normal"></highlight></codeline>
+<codeline lineno="381" refid="classnsColumn_1_1Data_1ae4b4c77d099befe7cb260fa738a42847" refkind="member"><highlight class="normal"><sp/><sp/><sp/>T<sp/><ref refid="classnsColumn_1_1Data_1ae4b4c77d099befe7cb260fa738a42847" kindref="member">sum_column</ref>(</highlight><highlight class="keywordtype">size_t</highlight><highlight class="normal"><sp/>column,<sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>absolute=</highlight><highlight class="keyword">false</highlight><highlight class="normal">)</highlight><highlight class="keyword"><sp/>const<sp/></highlight><highlight class="normal">{</highlight></codeline>
+<codeline lineno="382"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal">(absolute){</highlight></codeline>
+<codeline lineno="383"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>std::accumulate(<ref refid="classnsColumn_1_1Data_1a2e5be5bab4bd51e8eac2b746513f6248" kindref="member">begin_column</ref>(column),<sp/><ref refid="classnsColumn_1_1Data_1a1ac60871c6104b9f6e990e4c397d6499" kindref="member">end_column</ref>(column),<sp/>0,</highlight></codeline>
+<codeline lineno="384"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>[](T<sp/>a,<sp/>T<sp/>b)<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>a<sp/>+<sp/>std::abs(b);<sp/>});</highlight></codeline>
+<codeline lineno="385"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="386"><highlight class="normal"></highlight></codeline>
+<codeline lineno="387"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>std::accumulate(<ref refid="classnsColumn_1_1Data_1a2e5be5bab4bd51e8eac2b746513f6248" kindref="member">begin_column</ref>(column),<sp/><ref refid="classnsColumn_1_1Data_1a1ac60871c6104b9f6e990e4c397d6499" kindref="member">end_column</ref>(column),<sp/>0.0);</highlight></codeline>
+<codeline lineno="388"><highlight class="normal"></highlight></codeline>
+<codeline lineno="389"><highlight class="normal"><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="390"><highlight class="normal"></highlight></codeline>
+<codeline lineno="399" refid="classnsColumn_1_1Data_1ac9b99e0c4cc80134e21fe3d90dc6dabf" refkind="member"><highlight class="normal"><sp/><sp/><sp/>T<sp/><ref refid="classnsColumn_1_1Data_1ac9b99e0c4cc80134e21fe3d90dc6dabf" kindref="member">mean_column</ref>(std::string<sp/>column,<sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>absolute=</highlight><highlight class="keyword">false</highlight><highlight class="normal">)</highlight><highlight class="keyword"><sp/>const<sp/></highlight><highlight class="normal">{</highlight></codeline>
+<codeline lineno="400"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="classnsColumn_1_1Data_1ac151a6ecf6b1db9dcf65b8f0a8454060" kindref="member">sum_column</ref>(column,<sp/>absolute)<sp/>/<sp/>ncolumns_;</highlight></codeline>
+<codeline lineno="401"><highlight class="normal"><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="402"><highlight class="normal"></highlight></codeline>
+<codeline lineno="411" refid="classnsColumn_1_1Data_1a743d9dacee60f75cc2af9d88a6e88b04" refkind="member"><highlight class="normal"><sp/><sp/><sp/>T<sp/><ref refid="classnsColumn_1_1Data_1a743d9dacee60f75cc2af9d88a6e88b04" kindref="member">mean_column</ref>(</highlight><highlight class="keywordtype">size_t</highlight><highlight class="normal"><sp/>column,<sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>absolute=</highlight><highlight class="keyword">false</highlight><highlight class="normal">)</highlight><highlight class="keyword"><sp/>const<sp/></highlight><highlight class="normal">{</highlight></codeline>
+<codeline lineno="412"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="classnsColumn_1_1Data_1ac151a6ecf6b1db9dcf65b8f0a8454060" kindref="member">sum_column</ref>(column,<sp/>absolute)<sp/>/<sp/>ncolumns_;</highlight></codeline>
+<codeline lineno="413"><highlight class="normal"><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="414"><highlight class="normal"></highlight></codeline>
+<codeline lineno="422" refid="classnsColumn_1_1Data_1a1ed65fe60f0a25bf0d1d650e18e82771" refkind="member"><highlight class="normal"><sp/><sp/><sp/>T<sp/><ref refid="classnsColumn_1_1Data_1a1ed65fe60f0a25bf0d1d650e18e82771" kindref="member">sum_sample</ref>(</highlight><highlight class="keywordtype">size_t</highlight><highlight class="normal"><sp/>sample,<sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>absolute=</highlight><highlight class="keyword">false</highlight><highlight class="normal">)</highlight><highlight class="keyword"><sp/>const<sp/></highlight><highlight class="normal">{</highlight></codeline>
+<codeline lineno="423"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal">(absolute){</highlight></codeline>
+<codeline lineno="424"><highlight class="normal"></highlight></codeline>
+<codeline lineno="425"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>std::accumulate(<ref refid="classnsColumn_1_1Data_1a63cd2d96869daf3871dca4341a58bcfd" kindref="member">begin_sample</ref>(sample),<sp/><ref refid="classnsColumn_1_1Data_1a1294f8e7df4875b3e47aee126642b3cc" kindref="member">end_sample</ref>(sample),<sp/>0,</highlight></codeline>
+<codeline lineno="426"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>[](T<sp/>a,<sp/>T<sp/>b)<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>a<sp/>+<sp/>std::abs(b);<sp/>});</highlight></codeline>
+<codeline lineno="427"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="428"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>std::accumulate(<ref refid="classnsColumn_1_1Data_1a63cd2d96869daf3871dca4341a58bcfd" kindref="member">begin_sample</ref>(sample),<sp/><ref refid="classnsColumn_1_1Data_1a1294f8e7df4875b3e47aee126642b3cc" kindref="member">end_sample</ref>(sample),<sp/>0.0);</highlight></codeline>
+<codeline lineno="429"><highlight class="normal"><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="430"><highlight class="normal"></highlight></codeline>
+<codeline lineno="438" refid="classnsColumn_1_1Data_1a3a04ac9c8ab7f3471cbefab7ed532d7f" refkind="member"><highlight class="normal"><sp/><sp/><sp/>T<sp/><ref refid="classnsColumn_1_1Data_1a3a04ac9c8ab7f3471cbefab7ed532d7f" kindref="member">mean_sample</ref>(</highlight><highlight class="keywordtype">size_t</highlight><highlight class="normal"><sp/>sample,<sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>absolute=</highlight><highlight class="keyword">false</highlight><highlight class="normal">)</highlight><highlight class="keyword"><sp/>const<sp/></highlight><highlight class="normal">{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="classnsColumn_1_1Data_1a1ed65fe60f0a25bf0d1d650e18e82771" kindref="member">sum_sample</ref>(sample,<sp/>absolute)<sp/>/<sp/>ncolumns_;<sp/>}</highlight></codeline>
+<codeline lineno="439"><highlight class="normal"></highlight></codeline>
+<codeline lineno="440"><highlight class="normal"><sp/></highlight><highlight class="keyword">private</highlight><highlight class="normal">:</highlight></codeline>
+<codeline lineno="441"><highlight class="normal"><sp/><sp/><sp/></highlight><highlight class="keywordtype">size_t</highlight><highlight class="normal"><sp/>extract_index_from_column(std::string<sp/>column)</highlight><highlight class="keyword"><sp/>const</highlight><highlight class="normal">{</highlight></codeline>
+<codeline lineno="442"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>it<sp/>=<sp/>std::find(labels_.begin(),<sp/>labels_.end(),<sp/>column);</highlight></codeline>
+<codeline lineno="443"><highlight class="normal"></highlight></codeline>
+<codeline lineno="444"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>If<sp/>element<sp/>was<sp/>found</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="445"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(it<sp/>==<sp/>labels_.end())</highlight></codeline>
+<codeline lineno="446"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="447"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">throw</highlight><highlight class="normal"><sp/>std::runtime_error(</highlight><highlight class="stringliteral">&quot;.<sp/>The<sp/>column<sp/>&quot;</highlight><highlight class="normal"><sp/>+<sp/>column<sp/>+</highlight></codeline>
+<codeline lineno="448"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="stringliteral">&quot;<sp/>does<sp/>not<sp/>exist<sp/>in<sp/>this<sp/>dataset.&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="449"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="450"><highlight class="normal"></highlight></codeline>
+<codeline lineno="451"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>it<sp/>-<sp/>labels_.begin();</highlight></codeline>
+<codeline lineno="452"><highlight class="normal"><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="453"><highlight class="normal"></highlight></codeline>
+<codeline lineno="454"><highlight class="normal"><sp/></highlight><highlight class="keyword">protected</highlight><highlight class="normal">:</highlight></codeline>
+<codeline lineno="455"><highlight class="normal"><sp/><sp/><sp/></highlight><highlight class="keyword">inline</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">size_t</highlight><highlight class="normal"><sp/>flat_index(</highlight><highlight class="keywordtype">size_t</highlight><highlight class="normal"><sp/>sample,<sp/></highlight><highlight class="keywordtype">size_t</highlight><highlight class="normal"><sp/>channel)</highlight><highlight class="keyword"><sp/>const<sp/></highlight><highlight class="normal">{</highlight></codeline>
+<codeline lineno="456"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>channel<sp/>+<sp/>sample<sp/>*<sp/>ncolumns_;</highlight></codeline>
+<codeline lineno="457"><highlight class="normal"><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="458"><highlight class="normal"><sp/><sp/><sp/></highlight><highlight class="keyword">inline</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">size_t</highlight><highlight class="normal"><sp/>flat_index(</highlight><highlight class="keywordtype">size_t</highlight><highlight class="normal"><sp/>sample)</highlight><highlight class="keyword"><sp/>const<sp/></highlight><highlight class="normal">{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>sample<sp/>*<sp/>ncolumns_;<sp/>}</highlight></codeline>
+<codeline lineno="459"><highlight class="normal"></highlight></codeline>
+<codeline lineno="460"><highlight class="normal"><sp/></highlight><highlight class="keyword">protected</highlight><highlight class="normal">:</highlight></codeline>
+<codeline lineno="461"><highlight class="normal"><sp/><sp/><sp/></highlight><highlight class="keywordtype">size_t</highlight><highlight class="normal"><sp/>ncolumns_;</highlight></codeline>
+<codeline lineno="462"><highlight class="normal"><sp/><sp/><sp/></highlight><highlight class="keywordtype">size_t</highlight><highlight class="normal"><sp/>nsamples_;</highlight></codeline>
+<codeline lineno="463"><highlight class="normal"></highlight></codeline>
+<codeline lineno="464"><highlight class="normal"><sp/><sp/><sp/>std::vector&lt;std::string&gt;<sp/>labels_;</highlight></codeline>
+<codeline lineno="465"><highlight class="normal"><sp/><sp/><sp/>std::vector&lt;T&gt;<sp/>data_;</highlight></codeline>
+<codeline lineno="466"><highlight class="normal"></highlight></codeline>
+<codeline lineno="467"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="468"><highlight class="normal"></highlight></codeline>
+<codeline lineno="469" refid="classnsColumn_1_1Capabilities" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="classnsColumn_1_1Capabilities" kindref="compound">Capabilities</ref>{</highlight></codeline>
+<codeline lineno="470"><highlight class="normal"><sp/></highlight><highlight class="keyword">public</highlight><highlight class="normal">:</highlight></codeline>
+<codeline lineno="471"><highlight class="normal"><sp/><sp/><ref refid="classnsColumn_1_1Capabilities" kindref="compound">Capabilities</ref>(ChannelRange<sp/>column_range,</highlight></codeline>
+<codeline lineno="472"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>SampleRange<sp/>sample_range<sp/>=</highlight></codeline>
+<codeline lineno="473"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>SampleRange(1,<sp/>std::numeric_limits&lt;uint32_t&gt;::max()))</highlight></codeline>
+<codeline lineno="474"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>:<sp/>column_range_(column_range),</highlight></codeline>
+<codeline lineno="475"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>sample_range_(sample_range),</highlight></codeline>
+<codeline lineno="476"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>labels_({})<sp/>{}</highlight></codeline>
+<codeline lineno="477"><highlight class="normal"></highlight></codeline>
+<codeline lineno="478"><highlight class="normal"><sp/><sp/><ref refid="classnsColumn_1_1Capabilities" kindref="compound">Capabilities</ref>(std::vector&lt;std::string&gt;<sp/>labels,</highlight></codeline>
+<codeline lineno="479"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>SampleRange<sp/>sample_range<sp/>=</highlight></codeline>
+<codeline lineno="480"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>SampleRange(1,<sp/>std::numeric_limits&lt;uint32_t&gt;::max()))</highlight></codeline>
+<codeline lineno="481"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>:<sp/>column_range_(ChannelRange(labels.size())),</highlight></codeline>
+<codeline lineno="482"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>sample_range_(sample_range),<sp/>labels_(labels)<sp/>{}</highlight></codeline>
+<codeline lineno="483"><highlight class="normal"></highlight></codeline>
+<codeline lineno="484"><highlight class="normal"><sp/><sp/>ChannelRange<sp/>column_range()</highlight><highlight class="keyword"><sp/>const<sp/></highlight><highlight class="normal">{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>column_range_;<sp/>}</highlight></codeline>
+<codeline lineno="485"><highlight class="normal"><sp/><sp/>SampleRange<sp/>sample_range()</highlight><highlight class="keyword"><sp/>const<sp/></highlight><highlight class="normal">{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>sample_range_;<sp/>}</highlight></codeline>
+<codeline lineno="486"><highlight class="normal"></highlight></codeline>
+<codeline lineno="487"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;</highlight><highlight class="keyword">class</highlight><highlight class="normal"><sp/>T&gt;</highlight></codeline>
+<codeline lineno="488"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>Validate(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classnsColumn_1_1Data" kindref="compound">Data&lt;T&gt;</ref><sp/>&amp;<sp/>prototype)<sp/>{</highlight></codeline>
+<codeline lineno="489"><highlight class="normal"></highlight></codeline>
+<codeline lineno="490"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(!sample_range_.inrange(prototype.nsamples()))<sp/>{</highlight></codeline>
+<codeline lineno="491"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">throw</highlight><highlight class="normal"><sp/>std::runtime_error(</highlight></codeline>
+<codeline lineno="492"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="stringliteral">&quot;Number<sp/>of<sp/>samples<sp/>cannot<sp/>be<sp/>zero<sp/>and<sp/>needs<sp/>to<sp/>be<sp/>in<sp/>range<sp/>&quot;</highlight><highlight class="normal"><sp/>+</highlight></codeline>
+<codeline lineno="493"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>sample_range_.to_string());</highlight></codeline>
+<codeline lineno="494"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="495"><highlight class="normal"></highlight></codeline>
+<codeline lineno="496"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(!column_range_.inrange(prototype.ncolumns()))<sp/>{</highlight></codeline>
+<codeline lineno="497"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">throw</highlight><highlight class="normal"><sp/>std::runtime_error(</highlight></codeline>
+<codeline lineno="498"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="stringliteral">&quot;Number<sp/>of<sp/>columns<sp/>cannot<sp/>be<sp/>zero<sp/>and<sp/>needs<sp/>to<sp/>be<sp/>in<sp/>range<sp/>&quot;</highlight><highlight class="normal"><sp/>+</highlight></codeline>
+<codeline lineno="499"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>column_range_.to_string());</highlight></codeline>
+<codeline lineno="500"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="501"><highlight class="normal"></highlight></codeline>
+<codeline lineno="502"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>cl<sp/>=<sp/>prototype.labels();</highlight></codeline>
+<codeline lineno="503"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">for</highlight><highlight class="normal">(</highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>label:<sp/>labels_){</highlight></codeline>
+<codeline lineno="504"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(std::find(cl.begin(),<sp/>cl.end(),<sp/>label)==<sp/>cl.end())</highlight></codeline>
+<codeline lineno="505"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="506"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">throw</highlight><highlight class="normal"><sp/>std::runtime_error(</highlight><highlight class="stringliteral">&quot;Expected<sp/>column:<sp/>&quot;</highlight><highlight class="normal">+<sp/>label</highlight></codeline>
+<codeline lineno="507"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>+<sp/></highlight><highlight class="stringliteral">&quot;<sp/>is<sp/>not<sp/>part<sp/>of<sp/>the<sp/>column<sp/>dataset<sp/>given<sp/>in<sp/>input.&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="508"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="509"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="510"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
+<codeline lineno="511"><highlight class="normal"></highlight></codeline>
+<codeline lineno="512"><highlight class="normal"><sp/></highlight><highlight class="keyword">protected</highlight><highlight class="normal">:</highlight></codeline>
+<codeline lineno="513"><highlight class="normal"><sp/><sp/>ChannelRange<sp/>column_range_;</highlight></codeline>
+<codeline lineno="514"><highlight class="normal"><sp/><sp/>SampleRange<sp/>sample_range_;</highlight></codeline>
+<codeline lineno="515"><highlight class="normal"><sp/><sp/>std::vector&lt;std::string&gt;<sp/>labels_;</highlight></codeline>
+<codeline lineno="516"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="517"><highlight class="normal"></highlight></codeline>
+<codeline lineno="518"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>nsColumn</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="519"><highlight class="normal"></highlight></codeline>
+<codeline lineno="520"><highlight class="normal"></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;</highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>T&gt;</highlight></codeline>
+<codeline lineno="521"><highlight class="normal"></highlight><highlight class="keyword">using</highlight><highlight class="normal"><sp/>ColumnsType<sp/>=<sp/>DefineType&lt;</highlight></codeline>
+<codeline lineno="522"><highlight class="normal"><sp/><sp/><ref refid="classnsColumn_1_1Data" kindref="compound">nsColumn::Data&lt;T&gt;</ref>,<sp/>AnyType,<sp/></highlight><highlight class="keyword">true</highlight><highlight class="normal">,</highlight></codeline>
+<codeline lineno="523"><highlight class="normal"><sp/><sp/><ref refid="classnsColumn_1_1Capabilities" kindref="compound">nsColumn::Capabilities</ref>,<sp/><ref refid="structnsColumn_1_1Parameters" kindref="compound">nsColumn::Parameters</ref></highlight></codeline>
+<codeline lineno="524"><highlight class="normal"><sp/><sp/>&gt;;</highlight></codeline>
+<codeline lineno="525"><highlight class="normal"></highlight></codeline>
+    </programlisting>
+    <location file="datatypes/columnsdata/columnsdata.hpp"/>
+  </compounddef>
+</doxygen>

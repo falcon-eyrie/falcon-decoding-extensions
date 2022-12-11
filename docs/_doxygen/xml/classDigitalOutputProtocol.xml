@@ -1,0 +1,219 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="classDigitalOutputProtocol" kind="class" language="C++" prot="public">
+    <compoundname>DigitalOutputProtocol</compoundname>
+      <sectiondef kind="protected-attrib">
+      <memberdef kind="variable" id="classDigitalOutputProtocol_1a6b527ee00b4229b7fa766368fbe52030" prot="protected" static="no" mutable="no">
+        <type>uint32_t</type>
+        <definition>uint32_t DigitalOutputProtocol::nchannels_</definition>
+        <argsstring></argsstring>
+        <name>nchannels_</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/dio/dio.hpp" line="104" column="12" bodyfile="lib/dio/dio.hpp" bodystart="104" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classDigitalOutputProtocol_1ab49dc8e6f44ad574cd2bd5f22f8a23a2" prot="protected" static="no" mutable="no">
+        <type>unsigned int</type>
+        <definition>unsigned int DigitalOutputProtocol::pulse_width_</definition>
+        <argsstring></argsstring>
+        <name>pulse_width_</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/dio/dio.hpp" line="105" column="16" bodyfile="lib/dio/dio.hpp" bodystart="105" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classDigitalOutputProtocol_1a1a536eaca4a791a601591a71f9f482f5" prot="protected" static="no" mutable="no">
+        <type>std::vector&lt; DigitalOutputMode &gt;</type>
+        <definition>std::vector&lt;DigitalOutputMode&gt; DigitalOutputProtocol::mode_</definition>
+        <argsstring></argsstring>
+        <name>mode_</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/dio/dio.hpp" line="106" column="15" bodyfile="lib/dio/dio.hpp" bodystart="106" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="public-func">
+      <memberdef kind="function" id="classDigitalOutputProtocol_1aa1780a24f492326bec3b31a73a2fde4f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>DigitalOutputProtocol::DigitalOutputProtocol</definition>
+        <argsstring>(uint32_t nchannels, unsigned int pulse_width, DigitalOutputMode default_mode=DigitalOutputMode::NONE)</argsstring>
+        <name>DigitalOutputProtocol</name>
+        <param>
+          <type>uint32_t</type>
+          <declname>nchannels</declname>
+        </param>
+        <param>
+          <type>unsigned int</type>
+          <declname>pulse_width</declname>
+        </param>
+        <param>
+          <type>DigitalOutputMode</type>
+          <declname>default_mode</declname>
+          <defval>DigitalOutputMode::NONE</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/dio/dio.hpp" line="85" column="3" bodyfile="lib/dio/dio.cpp" bodystart="121" bodyend="126"/>
+      </memberdef>
+      <memberdef kind="function" id="classDigitalOutputProtocol_1aab51c0516f9d846067dc341f1b4459e3" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>DigitalOutputMode</type>
+        <definition>DigitalOutputMode DigitalOutputProtocol::mode</definition>
+        <argsstring>(uint32_t channel) const</argsstring>
+        <name>mode</name>
+        <param>
+          <type>uint32_t</type>
+          <declname>channel</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/dio/dio.hpp" line="88" column="21" bodyfile="lib/dio/dio.hpp" bodystart="88" bodyend="88"/>
+      </memberdef>
+      <memberdef kind="function" id="classDigitalOutputProtocol_1a7b4d30135f305fd4abbe98cc5dc37ae4" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void DigitalOutputProtocol::set_mode</definition>
+        <argsstring>(uint32_t channel, DigitalOutputMode mode=DigitalOutputMode::NONE)</argsstring>
+        <name>set_mode</name>
+        <param>
+          <type>uint32_t</type>
+          <declname>channel</declname>
+        </param>
+        <param>
+          <type>DigitalOutputMode</type>
+          <declname>mode</declname>
+          <defval>DigitalOutputMode::NONE</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/dio/dio.hpp" line="90" column="8" bodyfile="lib/dio/dio.cpp" bodystart="128" bodyend="132"/>
+      </memberdef>
+      <memberdef kind="function" id="classDigitalOutputProtocol_1af9b43fad1c9cb33ef0b1abfeeca99379" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void DigitalOutputProtocol::set_mode</definition>
+        <argsstring>(std::vector&lt; uint32_t &gt; channels, DigitalOutputMode mode=DigitalOutputMode::NONE)</argsstring>
+        <name>set_mode</name>
+        <param>
+          <type>std::vector&lt; uint32_t &gt;</type>
+          <declname>channels</declname>
+        </param>
+        <param>
+          <type>DigitalOutputMode</type>
+          <declname>mode</declname>
+          <defval>DigitalOutputMode::NONE</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/dio/dio.hpp" line="92" column="8" bodyfile="lib/dio/dio.cpp" bodystart="140" bodyend="147"/>
+      </memberdef>
+      <memberdef kind="function" id="classDigitalOutputProtocol_1a37d28bde565756336f7dbf155fdbf045" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>unsigned int</type>
+        <definition>unsigned int DigitalOutputProtocol::pulse_width</definition>
+        <argsstring>() const</argsstring>
+        <name>pulse_width</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/dio/dio.hpp" line="95" column="16" bodyfile="lib/dio/dio.cpp" bodystart="134" bodyend="134"/>
+      </memberdef>
+      <memberdef kind="function" id="classDigitalOutputProtocol_1a2959cdc7f65f3508f20ae8408cec4d5b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void DigitalOutputProtocol::set_pulse_width</definition>
+        <argsstring>(unsigned int value)</argsstring>
+        <name>set_pulse_width</name>
+        <param>
+          <type>unsigned int</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/dio/dio.hpp" line="96" column="8" bodyfile="lib/dio/dio.cpp" bodystart="136" bodyend="138"/>
+      </memberdef>
+      <memberdef kind="function" id="classDigitalOutputProtocol_1a4aa2e9031931414caf0f624c6dccde6f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>std::vector&lt; uint32_t &gt;</type>
+        <definition>std::vector&lt; uint32_t &gt; DigitalOutputProtocol::find_channels</definition>
+        <argsstring>(DigitalOutputMode mode=DigitalOutputMode::NONE)</argsstring>
+        <name>find_channels</name>
+        <param>
+          <type>DigitalOutputMode</type>
+          <declname>mode</declname>
+          <defval>DigitalOutputMode::NONE</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/dio/dio.hpp" line="99" column="3" bodyfile="lib/dio/dio.cpp" bodystart="150" bodyend="158"/>
+      </memberdef>
+      <memberdef kind="function" id="classDigitalOutputProtocol_1a53ad7089ce23159063cd075611f1d799" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void DigitalOutputProtocol::execute</definition>
+        <argsstring>(DigitalDevice &amp;device)</argsstring>
+        <name>execute</name>
+        <param>
+          <type><ref refid="classDigitalDevice" kindref="compound">DigitalDevice</ref> &amp;</type>
+          <declname>device</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/dio/dio.hpp" line="101" column="8" bodyfile="lib/dio/dio.cpp" bodystart="160" bodyend="179"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="lib/dio/dio.hpp" line="83" column="28" bodyfile="lib/dio/dio.hpp" bodystart="83" bodyend="107"/>
+    <listofallmembers>
+      <member refid="classDigitalOutputProtocol_1aa1780a24f492326bec3b31a73a2fde4f" prot="public" virt="non-virtual"><scope>DigitalOutputProtocol</scope><name>DigitalOutputProtocol</name></member>
+      <member refid="classDigitalOutputProtocol_1a53ad7089ce23159063cd075611f1d799" prot="public" virt="non-virtual"><scope>DigitalOutputProtocol</scope><name>execute</name></member>
+      <member refid="classDigitalOutputProtocol_1a4aa2e9031931414caf0f624c6dccde6f" prot="public" virt="non-virtual"><scope>DigitalOutputProtocol</scope><name>find_channels</name></member>
+      <member refid="classDigitalOutputProtocol_1aab51c0516f9d846067dc341f1b4459e3" prot="public" virt="non-virtual"><scope>DigitalOutputProtocol</scope><name>mode</name></member>
+      <member refid="classDigitalOutputProtocol_1a1a536eaca4a791a601591a71f9f482f5" prot="protected" virt="non-virtual"><scope>DigitalOutputProtocol</scope><name>mode_</name></member>
+      <member refid="classDigitalOutputProtocol_1a6b527ee00b4229b7fa766368fbe52030" prot="protected" virt="non-virtual"><scope>DigitalOutputProtocol</scope><name>nchannels_</name></member>
+      <member refid="classDigitalOutputProtocol_1a37d28bde565756336f7dbf155fdbf045" prot="public" virt="non-virtual"><scope>DigitalOutputProtocol</scope><name>pulse_width</name></member>
+      <member refid="classDigitalOutputProtocol_1ab49dc8e6f44ad574cd2bd5f22f8a23a2" prot="protected" virt="non-virtual"><scope>DigitalOutputProtocol</scope><name>pulse_width_</name></member>
+      <member refid="classDigitalOutputProtocol_1a7b4d30135f305fd4abbe98cc5dc37ae4" prot="public" virt="non-virtual"><scope>DigitalOutputProtocol</scope><name>set_mode</name></member>
+      <member refid="classDigitalOutputProtocol_1af9b43fad1c9cb33ef0b1abfeeca99379" prot="public" virt="non-virtual"><scope>DigitalOutputProtocol</scope><name>set_mode</name></member>
+      <member refid="classDigitalOutputProtocol_1a2959cdc7f65f3508f20ae8408cec4d5b" prot="public" virt="non-virtual"><scope>DigitalOutputProtocol</scope><name>set_pulse_width</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,240 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="classZMQSerializer" kind="class" language="C++" prot="public">
+    <compoundname>ZMQSerializer</compoundname>
+    <basecompoundref prot="public" virt="non-virtual">IProcessor</basecompoundref>
+      <sectiondef kind="protected-attrib">
+      <memberdef kind="variable" id="classZMQSerializer_1aca98e5c030e7aaf4108884a284105de1" prot="protected" static="no" mutable="no">
+        <type>PortIn&lt; AnyType &gt; *</type>
+        <definition>PortIn&lt;AnyType&gt;* ZMQSerializer::data_port_</definition>
+        <argsstring></argsstring>
+        <name>data_port_</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/zmqserializer/zmqserializer.hpp" line="42" column="10" bodyfile="processors/zmqserializer/zmqserializer.hpp" bodystart="42" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classZMQSerializer_1a901ec95d0619ecfb878904da9d99ff09" prot="protected" static="no" mutable="no">
+        <type>options::Value&lt; unsigned int, false &gt;</type>
+        <definition>options::Value&lt;unsigned int, false&gt; ZMQSerializer::port_</definition>
+        <argsstring></argsstring>
+        <name>port_</name>
+        <initializer>{7777}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/zmqserializer/zmqserializer.hpp" line="46" column="18" bodyfile="processors/zmqserializer/zmqserializer.hpp" bodystart="46" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classZMQSerializer_1aaabcd5f6ec29d6f4d5e5c4a232d879a0" prot="protected" static="no" mutable="no">
+        <type>options::Value&lt; Serialization::Encoding, false &gt;</type>
+        <definition>options::Value&lt;Serialization::Encoding, false&gt; ZMQSerializer::encoding_</definition>
+        <argsstring></argsstring>
+        <name>encoding_</name>
+        <initializer>{
+      Serialization::Encoding::BINARY}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/zmqserializer/zmqserializer.hpp" line="47" column="18" bodyfile="processors/zmqserializer/zmqserializer.hpp" bodystart="47" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classZMQSerializer_1a644f4dc29e4584b33ad67e15855696db" prot="protected" static="no" mutable="no">
+        <type>options::Value&lt; Serialization::Format, false &gt;</type>
+        <definition>options::Value&lt;Serialization::Format, false&gt; ZMQSerializer::format_</definition>
+        <argsstring></argsstring>
+        <name>format_</name>
+        <initializer>{
+      Serialization::Format::FULL}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/zmqserializer/zmqserializer.hpp" line="49" column="18" bodyfile="processors/zmqserializer/zmqserializer.hpp" bodystart="49" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classZMQSerializer_1ac8f3c2c4cdd0a3526c82c33f4b9d381b" prot="protected" static="no" mutable="no">
+        <type>options::Bool</type>
+        <definition>options::Bool ZMQSerializer::interleave_</definition>
+        <argsstring></argsstring>
+        <name>interleave_</name>
+        <initializer>{false}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/zmqserializer/zmqserializer.hpp" line="51" column="17" bodyfile="processors/zmqserializer/zmqserializer.hpp" bodystart="51" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classZMQSerializer_1a4a1ac6ed1684af8fef5250d2a7be73fa" prot="protected" static="no" mutable="no">
+        <type>std::vector&lt; std::unique_ptr&lt; zmq::socket_t &gt; &gt;</type>
+        <definition>std::vector&lt;std::unique_ptr&lt;zmq::socket_t&gt; &gt; ZMQSerializer::sockets_</definition>
+        <argsstring></argsstring>
+        <name>sockets_</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/zmqserializer/zmqserializer.hpp" line="55" column="15" bodyfile="processors/zmqserializer/zmqserializer.hpp" bodystart="55" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classZMQSerializer_1a46216ad3614c0c2724892fcbd9416537" prot="protected" static="no" mutable="no">
+        <type>std::vector&lt; uint64_t &gt;</type>
+        <definition>std::vector&lt;uint64_t&gt; ZMQSerializer::packetid_</definition>
+        <argsstring></argsstring>
+        <name>packetid_</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/zmqserializer/zmqserializer.hpp" line="56" column="15" bodyfile="processors/zmqserializer/zmqserializer.hpp" bodystart="56" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classZMQSerializer_1a598d87c9647b1e983274a0eb31dffc08" prot="protected" static="no" mutable="no">
+        <type>std::unique_ptr&lt; Serialization::Serializer &gt;</type>
+        <definition>std::unique_ptr&lt;Serialization::Serializer&gt; ZMQSerializer::serializer_</definition>
+        <argsstring></argsstring>
+        <name>serializer_</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/zmqserializer/zmqserializer.hpp" line="57" column="19" bodyfile="processors/zmqserializer/zmqserializer.hpp" bodystart="57" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="public-func">
+      <memberdef kind="function" id="classZMQSerializer_1a14380035c670e6a9ca223b738b7e6950" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>ZMQSerializer::ZMQSerializer</definition>
+        <argsstring>()</argsstring>
+        <name>ZMQSerializer</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/zmqserializer/zmqserializer.hpp" line="34" column="3" bodyfile="processors/zmqserializer/zmqserializer.cpp" bodystart="28" bodyend="41"/>
+      </memberdef>
+      <memberdef kind="function" id="classZMQSerializer_1ab38eeaa7b1c4123e6a741577bf9b2d1f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void ZMQSerializer::CreatePorts</definition>
+        <argsstring>() override</argsstring>
+        <name>CreatePorts</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/zmqserializer/zmqserializer.hpp" line="35" column="8" bodyfile="processors/zmqserializer/zmqserializer.cpp" bodystart="43" bodyend="47"/>
+      </memberdef>
+      <memberdef kind="function" id="classZMQSerializer_1a7f69f2008c92f51e3168d88049ee6ced" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void ZMQSerializer::Preprocess</definition>
+        <argsstring>(ProcessingContext &amp;context) override</argsstring>
+        <name>Preprocess</name>
+        <param>
+          <type>ProcessingContext &amp;</type>
+          <declname>context</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/zmqserializer/zmqserializer.hpp" line="36" column="8" bodyfile="processors/zmqserializer/zmqserializer.cpp" bodystart="49" bodyend="67"/>
+      </memberdef>
+      <memberdef kind="function" id="classZMQSerializer_1a9e7fdf2348a42c40310a3b8e23a9c902" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void ZMQSerializer::Process</definition>
+        <argsstring>(ProcessingContext &amp;context) override</argsstring>
+        <name>Process</name>
+        <param>
+          <type>ProcessingContext &amp;</type>
+          <declname>context</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/zmqserializer/zmqserializer.hpp" line="37" column="8" bodyfile="processors/zmqserializer/zmqserializer.cpp" bodystart="69" bodyend="102"/>
+      </memberdef>
+      <memberdef kind="function" id="classZMQSerializer_1abcb42e7c4816e9481684a27953c04192" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void ZMQSerializer::Postprocess</definition>
+        <argsstring>(ProcessingContext &amp;context) override</argsstring>
+        <name>Postprocess</name>
+        <param>
+          <type>ProcessingContext &amp;</type>
+          <declname>context</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/zmqserializer/zmqserializer.hpp" line="38" column="8" bodyfile="processors/zmqserializer/zmqserializer.cpp" bodystart="104" bodyend="113"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="2">
+        <label>IProcessor</label>
+      </node>
+      <node id="1">
+        <label>ZMQSerializer</label>
+        <link refid="classZMQSerializer"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="2">
+        <label>IProcessor</label>
+      </node>
+      <node id="1">
+        <label>ZMQSerializer</label>
+        <link refid="classZMQSerializer"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="processors/zmqserializer/zmqserializer.hpp" line="31" column="38" bodyfile="processors/zmqserializer/zmqserializer.hpp" bodystart="31" bodyend="58"/>
+    <listofallmembers>
+      <member refid="classZMQSerializer_1ab38eeaa7b1c4123e6a741577bf9b2d1f" prot="public" virt="non-virtual"><scope>ZMQSerializer</scope><name>CreatePorts</name></member>
+      <member refid="classZMQSerializer_1aca98e5c030e7aaf4108884a284105de1" prot="protected" virt="non-virtual"><scope>ZMQSerializer</scope><name>data_port_</name></member>
+      <member refid="classZMQSerializer_1aaabcd5f6ec29d6f4d5e5c4a232d879a0" prot="protected" virt="non-virtual"><scope>ZMQSerializer</scope><name>encoding_</name></member>
+      <member refid="classZMQSerializer_1a644f4dc29e4584b33ad67e15855696db" prot="protected" virt="non-virtual"><scope>ZMQSerializer</scope><name>format_</name></member>
+      <member refid="classZMQSerializer_1ac8f3c2c4cdd0a3526c82c33f4b9d381b" prot="protected" virt="non-virtual"><scope>ZMQSerializer</scope><name>interleave_</name></member>
+      <member refid="classZMQSerializer_1a46216ad3614c0c2724892fcbd9416537" prot="protected" virt="non-virtual"><scope>ZMQSerializer</scope><name>packetid_</name></member>
+      <member refid="classZMQSerializer_1a901ec95d0619ecfb878904da9d99ff09" prot="protected" virt="non-virtual"><scope>ZMQSerializer</scope><name>port_</name></member>
+      <member refid="classZMQSerializer_1abcb42e7c4816e9481684a27953c04192" prot="public" virt="non-virtual"><scope>ZMQSerializer</scope><name>Postprocess</name></member>
+      <member refid="classZMQSerializer_1a7f69f2008c92f51e3168d88049ee6ced" prot="public" virt="non-virtual"><scope>ZMQSerializer</scope><name>Preprocess</name></member>
+      <member refid="classZMQSerializer_1a9e7fdf2348a42c40310a3b8e23a9c902" prot="public" virt="non-virtual"><scope>ZMQSerializer</scope><name>Process</name></member>
+      <member refid="classZMQSerializer_1a598d87c9647b1e983274a0eb31dffc08" prot="protected" virt="non-virtual"><scope>ZMQSerializer</scope><name>serializer_</name></member>
+      <member refid="classZMQSerializer_1a4a1ac6ed1684af8fef5250d2a7be73fa" prot="protected" virt="non-virtual"><scope>ZMQSerializer</scope><name>sockets_</name></member>
+      <member refid="classZMQSerializer_1a14380035c670e6a9ca223b738b7e6950" prot="public" virt="non-virtual"><scope>ZMQSerializer</scope><name>ZMQSerializer</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

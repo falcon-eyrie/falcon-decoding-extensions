@@ -1,0 +1,573 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="classdsp_1_1filter_1_1BiquadFilter" kind="class" language="C++" prot="public">
+    <compoundname>dsp::filter::BiquadFilter</compoundname>
+    <basecompoundref refid="classdsp_1_1filter_1_1IFilter" prot="public" virt="non-virtual">dsp::filter::IFilter</basecompoundref>
+      <sectiondef kind="protected-attrib">
+      <memberdef kind="variable" id="classdsp_1_1filter_1_1BiquadFilter_1a507fdd57a0bc0572fa3f3523147100f1" prot="protected" static="no" mutable="no">
+        <type>double</type>
+        <definition>double dsp::filter::BiquadFilter::gain_</definition>
+        <argsstring></argsstring>
+        <name>gain_</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/dsp/filter.hpp" line="246" column="12" bodyfile="lib/dsp/filter.hpp" bodystart="246" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classdsp_1_1filter_1_1BiquadFilter_1a0aa9907e9d7998fb95407275e0a069ce" prot="protected" static="no" mutable="no">
+        <type>std::vector&lt; std::array&lt; double, 6 &gt; &gt;</type>
+        <definition>std::vector&lt;std::array&lt;double, 6&gt; &gt; dsp::filter::BiquadFilter::coefficients_</definition>
+        <argsstring></argsstring>
+        <name>coefficients_</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/dsp/filter.hpp" line="247" column="17" bodyfile="lib/dsp/filter.hpp" bodystart="247" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classdsp_1_1filter_1_1BiquadFilter_1ae932510554c20ed9709341f24293287e" prot="protected" static="no" mutable="no">
+        <type>unsigned int</type>
+        <definition>unsigned int dsp::filter::BiquadFilter::nstages_</definition>
+        <argsstring></argsstring>
+        <name>nstages_</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/dsp/filter.hpp" line="249" column="18" bodyfile="lib/dsp/filter.hpp" bodystart="249" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classdsp_1_1filter_1_1BiquadFilter_1a33470786583c0fa48c755449082f9890" prot="protected" static="no" mutable="no">
+        <type>std::vector&lt; std::vector&lt; std::array&lt; double, 2 &gt; &gt; &gt;</type>
+        <definition>std::vector&lt;std::vector&lt;std::array&lt;double, 2&gt; &gt; &gt; dsp::filter::BiquadFilter::registers_</definition>
+        <argsstring></argsstring>
+        <name>registers_</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/dsp/filter.hpp" line="251" column="17" bodyfile="lib/dsp/filter.hpp" bodystart="251" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="public-func">
+      <memberdef kind="function" id="classdsp_1_1filter_1_1BiquadFilter_1ade88b7782c6d2f73a6947f27433544af" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>BiquadFilter::BiquadFilter</definition>
+        <argsstring>(double gain, std::vector&lt; std::array&lt; double, 6 &gt;&gt; &amp;coefficients, std::string description=&quot;&quot;)</argsstring>
+        <name>BiquadFilter</name>
+        <param>
+          <type>double</type>
+          <declname>gain</declname>
+        </param>
+        <param>
+          <type>std::vector&lt; std::array&lt; double, 6 &gt;&gt; &amp;</type>
+          <declname>coefficients</declname>
+        </param>
+        <param>
+          <type>std::string</type>
+          <declname>description</declname>
+          <defval>&quot;&quot;</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/dsp/filter.hpp" line="195" column="5" bodyfile="lib/dsp/filter.cpp" bodystart="430" bodyend="439"/>
+      </memberdef>
+      <memberdef kind="function" id="classdsp_1_1filter_1_1BiquadFilter_1a0e68b64befc32af9fab19f7cf5b84526" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type><ref refid="classdsp_1_1filter_1_1IFilter" kindref="compound">IFilter</ref> *</type>
+        <definition>IFilter * BiquadFilter::clone</definition>
+        <argsstring>()</argsstring>
+        <name>clone</name>
+        <reimplements refid="classdsp_1_1filter_1_1IFilter_1a22ef391e7546df79ebab3fcca150fdb8">clone</reimplements>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/dsp/filter.hpp" line="197" column="21" bodyfile="lib/dsp/filter.cpp" bodystart="441" bodyend="443"/>
+      </memberdef>
+      <memberdef kind="function" id="classdsp_1_1filter_1_1BiquadFilter_1a7284d7f19edc9d64d9769e068554316b" prot="public" static="no" const="yes" explicit="no" inline="no" final="yes" virt="virtual">
+        <type>unsigned int</type>
+        <definition>unsigned int BiquadFilter::order</definition>
+        <argsstring>() const final</argsstring>
+        <name>order</name>
+        <reimplements refid="classdsp_1_1filter_1_1IFilter_1a539423a05277327f7403255a1619e266">order</reimplements>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/dsp/filter.hpp" line="202" column="18" bodyfile="lib/dsp/filter.cpp" bodystart="485" bodyend="485"/>
+      </memberdef>
+      <memberdef kind="function" id="classdsp_1_1filter_1_1BiquadFilter_1a9fde07b9c68aa8281afa1ce77a06a9f7" prot="public" static="no" const="no" explicit="no" inline="no" final="yes" virt="virtual">
+        <type>double</type>
+        <definition>double BiquadFilter::process_channel</definition>
+        <argsstring>(double x, unsigned int c=0) final</argsstring>
+        <name>process_channel</name>
+        <reimplements refid="classdsp_1_1filter_1_1IFilter_1a73a5d58c10ddd8e72cbea8e641071fed">process_channel</reimplements>
+        <param>
+          <type>double</type>
+          <declname>x</declname>
+        </param>
+        <param>
+          <type>unsigned int</type>
+          <declname>c</declname>
+          <defval>0</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/dsp/filter.hpp" line="205" column="12" bodyfile="lib/dsp/filter.cpp" bodystart="487" bodyend="502"/>
+      </memberdef>
+      <memberdef kind="function" id="classdsp_1_1filter_1_1BiquadFilter_1a3bb94fe4ec7d512c8cdad328c217aba9" prot="public" static="no" const="no" explicit="no" inline="yes" final="yes" virt="virtual">
+        <type>void</type>
+        <definition>void dsp::filter::BiquadFilter::process_sample</definition>
+        <argsstring>(std::vector&lt; double &gt; &amp;input, std::vector&lt; double &gt; &amp;output) final</argsstring>
+        <name>process_sample</name>
+        <reimplements refid="classdsp_1_1filter_1_1IFilter_1a058ead008ebd30a36477f6f4cbfa8164">process_sample</reimplements>
+        <param>
+          <type>std::vector&lt; double &gt; &amp;</type>
+          <declname>input</declname>
+        </param>
+        <param>
+          <type>std::vector&lt; double &gt; &amp;</type>
+          <declname>output</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/dsp/filter.hpp" line="208" column="10" bodyfile="lib/dsp/filter.hpp" bodystart="208" bodyend="209"/>
+      </memberdef>
+      <memberdef kind="function" id="classdsp_1_1filter_1_1BiquadFilter_1ab5485184edf59c1189ba8665ec7da068" prot="public" static="no" const="no" explicit="no" inline="no" final="yes" virt="virtual">
+        <type>void</type>
+        <definition>void BiquadFilter::process_sample</definition>
+        <argsstring>(std::vector&lt; double &gt;::iterator input, std::vector&lt; double &gt;::iterator output) final</argsstring>
+        <name>process_sample</name>
+        <reimplements refid="classdsp_1_1filter_1_1IFilter_1ace92a5954b7ea9b243edfa67d2e7da04">process_sample</reimplements>
+        <param>
+          <type>std::vector&lt; double &gt;::iterator</type>
+          <declname>input</declname>
+        </param>
+        <param>
+          <type>std::vector&lt; double &gt;::iterator</type>
+          <declname>output</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/dsp/filter.hpp" line="210" column="10" bodyfile="lib/dsp/filter.cpp" bodystart="504" bodyend="514"/>
+      </memberdef>
+      <memberdef kind="function" id="classdsp_1_1filter_1_1BiquadFilter_1acf48bf9bb489abc11eb0dfb1831691b6" prot="public" static="no" const="no" explicit="no" inline="no" final="yes" virt="virtual">
+        <type>void</type>
+        <definition>void BiquadFilter::process_sample</definition>
+        <argsstring>(double *input, double *output) final</argsstring>
+        <name>process_sample</name>
+        <reimplements refid="classdsp_1_1filter_1_1IFilter_1ab8d735ed4ad5afe4b2fbe9f7772e8a6a">process_sample</reimplements>
+        <param>
+          <type>double *</type>
+          <declname>input</declname>
+        </param>
+        <param>
+          <type>double *</type>
+          <declname>output</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/dsp/filter.hpp" line="212" column="10" bodyfile="lib/dsp/filter.cpp" bodystart="516" bodyend="525"/>
+      </memberdef>
+      <memberdef kind="function" id="classdsp_1_1filter_1_1BiquadFilter_1a17fc7ba5c866aa321570ecbeeb94284e" prot="public" static="no" const="no" explicit="no" inline="no" final="yes" virt="virtual">
+        <type>void</type>
+        <definition>void BiquadFilter::process_channel</definition>
+        <argsstring>(std::vector&lt; double &gt; &amp;input, std::vector&lt; double &gt; &amp;output, unsigned int channel=0) final</argsstring>
+        <name>process_channel</name>
+        <reimplements refid="classdsp_1_1filter_1_1IFilter_1a6f78878d83d4ed4014965c08388584fb">process_channel</reimplements>
+        <param>
+          <type>std::vector&lt; double &gt; &amp;</type>
+          <declname>input</declname>
+        </param>
+        <param>
+          <type>std::vector&lt; double &gt; &amp;</type>
+          <declname>output</declname>
+        </param>
+        <param>
+          <type>unsigned int</type>
+          <declname>channel</declname>
+          <defval>0</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/dsp/filter.hpp" line="215" column="10" bodyfile="lib/dsp/filter.cpp" bodystart="527" bodyend="535"/>
+      </memberdef>
+      <memberdef kind="function" id="classdsp_1_1filter_1_1BiquadFilter_1a837dfdfdf04fbd8938ba0c770b1eac71" prot="public" static="no" const="no" explicit="no" inline="no" final="yes" virt="virtual">
+        <type>void</type>
+        <definition>void BiquadFilter::process_channel</definition>
+        <argsstring>(uint64_t nsamples, std::vector&lt; double &gt;::iterator input, std::vector&lt; double &gt;::iterator output, unsigned int channel=0) final</argsstring>
+        <name>process_channel</name>
+        <reimplements refid="classdsp_1_1filter_1_1IFilter_1a0fe0799135afc0dca1d80706ed508b03">process_channel</reimplements>
+        <param>
+          <type>uint64_t</type>
+          <declname>nsamples</declname>
+        </param>
+        <param>
+          <type>std::vector&lt; double &gt;::iterator</type>
+          <declname>input</declname>
+        </param>
+        <param>
+          <type>std::vector&lt; double &gt;::iterator</type>
+          <declname>output</declname>
+        </param>
+        <param>
+          <type>unsigned int</type>
+          <declname>channel</declname>
+          <defval>0</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/dsp/filter.hpp" line="217" column="10" bodyfile="lib/dsp/filter.cpp" bodystart="537" bodyend="545"/>
+      </memberdef>
+      <memberdef kind="function" id="classdsp_1_1filter_1_1BiquadFilter_1afd850e90b59a04660a40c4638ea075be" prot="public" static="no" const="no" explicit="no" inline="no" final="yes" virt="virtual">
+        <type>void</type>
+        <definition>void BiquadFilter::process_channel</definition>
+        <argsstring>(uint64_t nsamples, double *input, double *output, unsigned int channel=0) final</argsstring>
+        <name>process_channel</name>
+        <reimplements refid="classdsp_1_1filter_1_1IFilter_1a1759cf9b4c1f7d868a69b60004775550">process_channel</reimplements>
+        <param>
+          <type>uint64_t</type>
+          <declname>nsamples</declname>
+        </param>
+        <param>
+          <type>double *</type>
+          <declname>input</declname>
+        </param>
+        <param>
+          <type>double *</type>
+          <declname>output</declname>
+        </param>
+        <param>
+          <type>unsigned int</type>
+          <declname>channel</declname>
+          <defval>0</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/dsp/filter.hpp" line="220" column="10" bodyfile="lib/dsp/filter.cpp" bodystart="547" bodyend="552"/>
+      </memberdef>
+      <memberdef kind="function" id="classdsp_1_1filter_1_1BiquadFilter_1a84788d3cc7ecb0a273eca3b78267e354" prot="public" static="no" const="no" explicit="no" inline="no" final="yes" virt="virtual">
+        <type>void</type>
+        <definition>void BiquadFilter::process_by_channel</definition>
+        <argsstring>(std::vector&lt; std::vector&lt; double &gt;&gt; &amp;input, std::vector&lt; std::vector&lt; double &gt;&gt; &amp;output) final</argsstring>
+        <name>process_by_channel</name>
+        <reimplements refid="classdsp_1_1filter_1_1IFilter_1ae1b1622ecd9a821e6745f52b45cfbc9a">process_by_channel</reimplements>
+        <param>
+          <type>std::vector&lt; std::vector&lt; double &gt;&gt; &amp;</type>
+          <declname>input</declname>
+        </param>
+        <param>
+          <type>std::vector&lt; std::vector&lt; double &gt;&gt; &amp;</type>
+          <declname>output</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/dsp/filter.hpp" line="225" column="5" bodyfile="lib/dsp/filter.cpp" bodystart="554" bodyend="562"/>
+      </memberdef>
+      <memberdef kind="function" id="classdsp_1_1filter_1_1BiquadFilter_1a0904a8cff7614a518beff1867afd2966" prot="public" static="no" const="no" explicit="no" inline="no" final="yes" virt="virtual">
+        <type>void</type>
+        <definition>void BiquadFilter::process_by_sample</definition>
+        <argsstring>(std::vector&lt; std::vector&lt; double &gt;&gt; &amp;input, std::vector&lt; std::vector&lt; double &gt;&gt; &amp;output) final</argsstring>
+        <name>process_by_sample</name>
+        <reimplements refid="classdsp_1_1filter_1_1IFilter_1a83cdd7527f67acb4be5208956a7ce59e">process_by_sample</reimplements>
+        <param>
+          <type>std::vector&lt; std::vector&lt; double &gt;&gt; &amp;</type>
+          <declname>input</declname>
+        </param>
+        <param>
+          <type>std::vector&lt; std::vector&lt; double &gt;&gt; &amp;</type>
+          <declname>output</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/dsp/filter.hpp" line="228" column="5" bodyfile="lib/dsp/filter.cpp" bodystart="564" bodyend="569"/>
+      </memberdef>
+      <memberdef kind="function" id="classdsp_1_1filter_1_1BiquadFilter_1a674a2f91456fef63205949ae11e7d0fc" prot="public" static="no" const="no" explicit="no" inline="no" final="yes" virt="virtual">
+        <type>void</type>
+        <definition>void BiquadFilter::process_by_channel</definition>
+        <argsstring>(uint64_t nsamples, double **input, double **output) final</argsstring>
+        <name>process_by_channel</name>
+        <reimplements refid="classdsp_1_1filter_1_1IFilter_1abec1abc548603d9bdc2c58a57ccbfd33">process_by_channel</reimplements>
+        <param>
+          <type>uint64_t</type>
+          <declname>nsamples</declname>
+        </param>
+        <param>
+          <type>double **</type>
+          <declname>input</declname>
+        </param>
+        <param>
+          <type>double **</type>
+          <declname>output</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/dsp/filter.hpp" line="230" column="10" bodyfile="lib/dsp/filter.cpp" bodystart="571" bodyend="576"/>
+      </memberdef>
+      <memberdef kind="function" id="classdsp_1_1filter_1_1BiquadFilter_1a3e1efd0f1822c6119268382a6cd6bb02" prot="public" static="no" const="no" explicit="no" inline="no" final="yes" virt="virtual">
+        <type>void</type>
+        <definition>void BiquadFilter::process_by_sample</definition>
+        <argsstring>(uint64_t nsamples, double **input, double **output) final</argsstring>
+        <name>process_by_sample</name>
+        <reimplements refid="classdsp_1_1filter_1_1IFilter_1a359aadd390f787b21f30eece1b818886">process_by_sample</reimplements>
+        <param>
+          <type>uint64_t</type>
+          <declname>nsamples</declname>
+        </param>
+        <param>
+          <type>double **</type>
+          <declname>input</declname>
+        </param>
+        <param>
+          <type>double **</type>
+          <declname>output</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/dsp/filter.hpp" line="232" column="10" bodyfile="lib/dsp/filter.cpp" bodystart="578" bodyend="583"/>
+      </memberdef>
+      <memberdef kind="function" id="classdsp_1_1filter_1_1BiquadFilter_1aa97be79fa96311d0e45e9f9fc16d6ef6" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type>void</type>
+        <definition>void BiquadFilter::process_by_channel</definition>
+        <argsstring>(uint64_t nsamples, std::vector&lt; double &gt; &amp;input, std::vector&lt; double &gt; &amp;output)</argsstring>
+        <name>process_by_channel</name>
+        <reimplements refid="classdsp_1_1filter_1_1IFilter_1a7afcb556f5043175afe8f42a93dd1273">process_by_channel</reimplements>
+        <param>
+          <type>uint64_t</type>
+          <declname>nsamples</declname>
+        </param>
+        <param>
+          <type>std::vector&lt; double &gt; &amp;</type>
+          <declname>input</declname>
+        </param>
+        <param>
+          <type>std::vector&lt; double &gt; &amp;</type>
+          <declname>output</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/dsp/filter.hpp" line="235" column="18" bodyfile="lib/dsp/filter.cpp" bodystart="585" bodyend="597"/>
+      </memberdef>
+      <memberdef kind="function" id="classdsp_1_1filter_1_1BiquadFilter_1a4151603df8e3cbd0e3a465bea2e0d953" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type>void</type>
+        <definition>void BiquadFilter::process_by_sample</definition>
+        <argsstring>(uint64_t nsamples, std::vector&lt; double &gt; &amp;input, std::vector&lt; double &gt; &amp;output)</argsstring>
+        <name>process_by_sample</name>
+        <reimplements refid="classdsp_1_1filter_1_1IFilter_1a702464683adbef54ddb30e7c8e883e77">process_by_sample</reimplements>
+        <param>
+          <type>uint64_t</type>
+          <declname>nsamples</declname>
+        </param>
+        <param>
+          <type>std::vector&lt; double &gt; &amp;</type>
+          <declname>input</declname>
+        </param>
+        <param>
+          <type>std::vector&lt; double &gt; &amp;</type>
+          <declname>output</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/dsp/filter.hpp" line="237" column="18" bodyfile="lib/dsp/filter.cpp" bodystart="599" bodyend="611"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="classdsp_1_1filter_1_1BiquadFilter_1ab6e9f29f1813250ac542225f15a0be60" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classdsp_1_1filter_1_1BiquadFilter" kindref="compound">BiquadFilter</ref> *</type>
+        <definition>BiquadFilter * BiquadFilter::FromStream</definition>
+        <argsstring>(std::istream &amp;stream, std::string description, bool binary)</argsstring>
+        <name>FromStream</name>
+        <param>
+          <type>std::istream &amp;</type>
+          <declname>stream</declname>
+        </param>
+        <param>
+          <type>std::string</type>
+          <declname>description</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>binary</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/dsp/filter.hpp" line="199" column="25" bodyfile="lib/dsp/filter.cpp" bodystart="445" bodyend="483"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="protected-func">
+      <memberdef kind="function" id="classdsp_1_1filter_1_1BiquadFilter_1a911d524be80c8c81b22c53a5bc3bb097" prot="protected" static="no" const="no" explicit="no" inline="no" final="yes" virt="virtual">
+        <type>bool</type>
+        <definition>bool BiquadFilter::realize_filter</definition>
+        <argsstring>(unsigned int nchannels, double init=0.0) final</argsstring>
+        <name>realize_filter</name>
+        <reimplements refid="classdsp_1_1filter_1_1IFilter_1a20b0fc9d4a8d1450740739ad4fba9bf0">realize_filter</reimplements>
+        <param>
+          <type>unsigned int</type>
+          <declname>nchannels</declname>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>init</declname>
+          <defval>0.0</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/dsp/filter.hpp" line="241" column="10" bodyfile="lib/dsp/filter.cpp" bodystart="613" bodyend="622"/>
+      </memberdef>
+      <memberdef kind="function" id="classdsp_1_1filter_1_1BiquadFilter_1ac8e61c077be6770b783ec97dd32dc9f9" prot="protected" static="no" const="no" explicit="no" inline="no" final="yes" virt="virtual">
+        <type>void</type>
+        <definition>void BiquadFilter::unrealize_filter</definition>
+        <argsstring>() final</argsstring>
+        <name>unrealize_filter</name>
+        <reimplements refid="classdsp_1_1filter_1_1IFilter_1aa02c8ef46ce1ec990454d44de6f80034">unrealize_filter</reimplements>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/dsp/filter.hpp" line="243" column="10" bodyfile="lib/dsp/filter.cpp" bodystart="624" bodyend="624"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="1">
+        <label>dsp::filter::BiquadFilter</label>
+        <link refid="classdsp_1_1filter_1_1BiquadFilter"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>dsp::filter::IFilter</label>
+        <link refid="classdsp_1_1filter_1_1IFilter"/>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="1">
+        <label>dsp::filter::BiquadFilter</label>
+        <link refid="classdsp_1_1filter_1_1BiquadFilter"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>dsp::filter::IFilter</label>
+        <link refid="classdsp_1_1filter_1_1IFilter"/>
+      </node>
+    </collaborationgraph>
+    <location file="lib/dsp/filter.hpp" line="193" column="34" bodyfile="lib/dsp/filter.hpp" bodystart="193" bodyend="252"/>
+    <listofallmembers>
+      <member refid="classdsp_1_1filter_1_1BiquadFilter_1ade88b7782c6d2f73a6947f27433544af" prot="public" virt="non-virtual"><scope>dsp::filter::BiquadFilter</scope><name>BiquadFilter</name></member>
+      <member refid="classdsp_1_1filter_1_1BiquadFilter_1a0e68b64befc32af9fab19f7cf5b84526" prot="public" virt="virtual"><scope>dsp::filter::BiquadFilter</scope><name>clone</name></member>
+      <member refid="classdsp_1_1filter_1_1BiquadFilter_1a0aa9907e9d7998fb95407275e0a069ce" prot="protected" virt="non-virtual"><scope>dsp::filter::BiquadFilter</scope><name>coefficients_</name></member>
+      <member refid="classdsp_1_1filter_1_1IFilter_1a65174408b26901256cb8b6a0e5c163a6" prot="public" virt="non-virtual"><scope>dsp::filter::BiquadFilter</scope><name>description</name></member>
+      <member refid="classdsp_1_1filter_1_1IFilter_1a57df08075631416db3a3d44451c078ef" prot="protected" virt="non-virtual"><scope>dsp::filter::BiquadFilter</scope><name>description_</name></member>
+      <member refid="classdsp_1_1filter_1_1BiquadFilter_1ab6e9f29f1813250ac542225f15a0be60" prot="public" virt="non-virtual"><scope>dsp::filter::BiquadFilter</scope><name>FromStream</name></member>
+      <member refid="classdsp_1_1filter_1_1BiquadFilter_1a507fdd57a0bc0572fa3f3523147100f1" prot="protected" virt="non-virtual"><scope>dsp::filter::BiquadFilter</scope><name>gain_</name></member>
+      <member refid="classdsp_1_1filter_1_1IFilter_1a6d7de08e9a088f02e2d952610540ce17" prot="public" virt="non-virtual"><scope>dsp::filter::BiquadFilter</scope><name>IFilter</name></member>
+      <member refid="classdsp_1_1filter_1_1IFilter_1a91ef6ac9ccbf244a5da0437f3d3ec597" prot="public" virt="non-virtual"><scope>dsp::filter::BiquadFilter</scope><name>nchannels</name></member>
+      <member refid="classdsp_1_1filter_1_1IFilter_1a6172ae04f80e1dabe91758ccce270d14" prot="protected" virt="non-virtual"><scope>dsp::filter::BiquadFilter</scope><name>nchannels_</name></member>
+      <member refid="classdsp_1_1filter_1_1BiquadFilter_1ae932510554c20ed9709341f24293287e" prot="protected" virt="non-virtual"><scope>dsp::filter::BiquadFilter</scope><name>nstages_</name></member>
+      <member refid="classdsp_1_1filter_1_1BiquadFilter_1a7284d7f19edc9d64d9769e068554316b" prot="public" virt="virtual"><scope>dsp::filter::BiquadFilter</scope><name>order</name></member>
+      <member refid="classdsp_1_1filter_1_1BiquadFilter_1a84788d3cc7ecb0a273eca3b78267e354" prot="public" virt="virtual"><scope>dsp::filter::BiquadFilter</scope><name>process_by_channel</name></member>
+      <member refid="classdsp_1_1filter_1_1BiquadFilter_1a674a2f91456fef63205949ae11e7d0fc" prot="public" virt="virtual"><scope>dsp::filter::BiquadFilter</scope><name>process_by_channel</name></member>
+      <member refid="classdsp_1_1filter_1_1BiquadFilter_1aa97be79fa96311d0e45e9f9fc16d6ef6" prot="public" virt="virtual"><scope>dsp::filter::BiquadFilter</scope><name>process_by_channel</name></member>
+      <member refid="classdsp_1_1filter_1_1BiquadFilter_1a0904a8cff7614a518beff1867afd2966" prot="public" virt="virtual"><scope>dsp::filter::BiquadFilter</scope><name>process_by_sample</name></member>
+      <member refid="classdsp_1_1filter_1_1BiquadFilter_1a3e1efd0f1822c6119268382a6cd6bb02" prot="public" virt="virtual"><scope>dsp::filter::BiquadFilter</scope><name>process_by_sample</name></member>
+      <member refid="classdsp_1_1filter_1_1BiquadFilter_1a4151603df8e3cbd0e3a465bea2e0d953" prot="public" virt="virtual"><scope>dsp::filter::BiquadFilter</scope><name>process_by_sample</name></member>
+      <member refid="classdsp_1_1filter_1_1BiquadFilter_1a9fde07b9c68aa8281afa1ce77a06a9f7" prot="public" virt="virtual"><scope>dsp::filter::BiquadFilter</scope><name>process_channel</name></member>
+      <member refid="classdsp_1_1filter_1_1BiquadFilter_1a17fc7ba5c866aa321570ecbeeb94284e" prot="public" virt="virtual"><scope>dsp::filter::BiquadFilter</scope><name>process_channel</name></member>
+      <member refid="classdsp_1_1filter_1_1BiquadFilter_1a837dfdfdf04fbd8938ba0c770b1eac71" prot="public" virt="virtual"><scope>dsp::filter::BiquadFilter</scope><name>process_channel</name></member>
+      <member refid="classdsp_1_1filter_1_1BiquadFilter_1afd850e90b59a04660a40c4638ea075be" prot="public" virt="virtual"><scope>dsp::filter::BiquadFilter</scope><name>process_channel</name></member>
+      <member refid="classdsp_1_1filter_1_1BiquadFilter_1a3bb94fe4ec7d512c8cdad328c217aba9" prot="public" virt="virtual"><scope>dsp::filter::BiquadFilter</scope><name>process_sample</name></member>
+      <member refid="classdsp_1_1filter_1_1BiquadFilter_1ab5485184edf59c1189ba8665ec7da068" prot="public" virt="virtual"><scope>dsp::filter::BiquadFilter</scope><name>process_sample</name></member>
+      <member refid="classdsp_1_1filter_1_1BiquadFilter_1acf48bf9bb489abc11eb0dfb1831691b6" prot="public" virt="virtual"><scope>dsp::filter::BiquadFilter</scope><name>process_sample</name></member>
+      <member refid="classdsp_1_1filter_1_1IFilter_1a1605d3e70d9929eced982167aa98f1f5" prot="public" virt="non-virtual"><scope>dsp::filter::BiquadFilter</scope><name>realize</name></member>
+      <member refid="classdsp_1_1filter_1_1BiquadFilter_1a911d524be80c8c81b22c53a5bc3bb097" prot="protected" virt="virtual"><scope>dsp::filter::BiquadFilter</scope><name>realize_filter</name></member>
+      <member refid="classdsp_1_1filter_1_1IFilter_1a8a7be895cc7891263f766b7f5056dff8" prot="public" virt="non-virtual"><scope>dsp::filter::BiquadFilter</scope><name>realized</name></member>
+      <member refid="classdsp_1_1filter_1_1IFilter_1a120c19feb9d95432e5ed5b7a5b936fbc" prot="protected" virt="non-virtual"><scope>dsp::filter::BiquadFilter</scope><name>realized_</name></member>
+      <member refid="classdsp_1_1filter_1_1BiquadFilter_1a33470786583c0fa48c755449082f9890" prot="protected" virt="non-virtual"><scope>dsp::filter::BiquadFilter</scope><name>registers_</name></member>
+      <member refid="classdsp_1_1filter_1_1IFilter_1a548210b33de5b4bb67d71aa5037e7e7b" prot="public" virt="non-virtual"><scope>dsp::filter::BiquadFilter</scope><name>unrealize</name></member>
+      <member refid="classdsp_1_1filter_1_1BiquadFilter_1ac8e61c077be6770b783ec97dd32dc9f9" prot="protected" virt="virtual"><scope>dsp::filter::BiquadFilter</scope><name>unrealize_filter</name></member>
+      <member refid="classdsp_1_1filter_1_1IFilter_1a818141073e41991d81f8939bf34baef2" prot="public" virt="virtual"><scope>dsp::filter::BiquadFilter</scope><name>~IFilter</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

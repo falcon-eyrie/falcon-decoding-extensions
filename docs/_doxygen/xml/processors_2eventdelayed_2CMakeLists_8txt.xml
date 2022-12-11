@@ -1,0 +1,38 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="processors_2eventdelayed_2CMakeLists_8txt" kind="file" language="C++">
+    <compoundname>CMakeLists.txt</compoundname>
+      <sectiondef kind="func">
+      <memberdef kind="function" id="processors_2eventdelayed_2CMakeLists_8txt_1a8c803ba47738dadc728a92e00cfc8871" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>ADD_LIBRARY</definition>
+        <argsstring>(eventdelayed &quot;eventdelayed.cpp&quot;) TARGET_LINK_LIBRARIES(eventdelayed utilities) if($</argsstring>
+        <name>ADD_LIBRARY</name>
+        <param>
+          <type>eventdelayed &quot;eventdelayed.cpp&quot;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/eventdelayed/CMakeLists.txt" line="1" column="1" bodyfile="processors/eventdelayed/CMakeLists.txt" bodystart="1" bodyend="5"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="normal">ADD_LIBRARY(eventdelayed<sp/></highlight><highlight class="stringliteral">&quot;eventdelayed.cpp&quot;</highlight><highlight class="normal">)</highlight></codeline>
+<codeline lineno="2"><highlight class="normal">TARGET_LINK_LIBRARIES(eventdelayed<sp/>utilities)</highlight></codeline>
+<codeline lineno="3"><highlight class="normal"></highlight></codeline>
+<codeline lineno="4"><highlight class="normal"></highlight></codeline>
+<codeline lineno="5"><highlight class="normal"></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(${TESTING})</highlight></codeline>
+<codeline lineno="6"><highlight class="normal"><sp/><sp/><sp/><sp/>add_executable(eventdelayed_test<sp/>eventdelayed_test.cpp)</highlight></codeline>
+<codeline lineno="7"><highlight class="normal">endif()</highlight></codeline>
+    </programlisting>
+    <location file="processors/eventdelayed/CMakeLists.txt"/>
+  </compounddef>
+</doxygen>

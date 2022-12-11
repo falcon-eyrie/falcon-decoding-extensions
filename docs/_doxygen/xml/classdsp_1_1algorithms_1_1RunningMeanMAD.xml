@@ -1,0 +1,164 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="classdsp_1_1algorithms_1_1RunningMeanMAD" kind="class" language="C++" prot="public">
+    <compoundname>dsp::algorithms::RunningMeanMAD</compoundname>
+    <basecompoundref refid="classdsp_1_1algorithms_1_1RunningStatistics" prot="public" virt="non-virtual">dsp::algorithms::RunningStatistics</basecompoundref>
+      <sectiondef kind="public-func">
+      <memberdef kind="function" id="classdsp_1_1algorithms_1_1RunningMeanMAD_1a80c71f10833c58a994166f2a05c04514" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>dsp::algorithms::RunningMeanMAD::RunningMeanMAD</definition>
+        <argsstring>(double alpha=1.0, unsigned int burn_in=0, bool outlier_protection=false, double outlier_zscore=3, double outlier_half_life=1, double mean=0.0, double mad=0.0)</argsstring>
+        <name>RunningMeanMAD</name>
+        <param>
+          <type>double</type>
+          <declname>alpha</declname>
+          <defval>1.0</defval>
+        </param>
+        <param>
+          <type>unsigned int</type>
+          <declname>burn_in</declname>
+          <defval>0</defval>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>outlier_protection</declname>
+          <defval>false</defval>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>outlier_zscore</declname>
+          <defval>3</defval>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>outlier_half_life</declname>
+          <defval>1</defval>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>mean</declname>
+          <defval>0.0</defval>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>mad</declname>
+          <defval>0.0</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/dsp/algorithms.hpp" line="113" column="3" bodyfile="lib/dsp/algorithms.hpp" bodystart="113" bodyend="118"/>
+      </memberdef>
+      <memberdef kind="function" id="classdsp_1_1algorithms_1_1RunningMeanMAD_1ae7ba6b25dc5f0b25523c990e4ee676d2" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>double</type>
+        <definition>double RunningMeanMAD::mean</definition>
+        <argsstring>() const</argsstring>
+        <name>mean</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/dsp/algorithms.hpp" line="120" column="10" bodyfile="lib/dsp/algorithms.cpp" bodystart="159" bodyend="159"/>
+      </memberdef>
+      <memberdef kind="function" id="classdsp_1_1algorithms_1_1RunningMeanMAD_1abceaa4891858dd921a9d159ded815766" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>double</type>
+        <definition>double RunningMeanMAD::mad</definition>
+        <argsstring>() const</argsstring>
+        <name>mad</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/dsp/algorithms.hpp" line="121" column="10" bodyfile="lib/dsp/algorithms.cpp" bodystart="161" bodyend="161"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="protected-func">
+      <memberdef kind="function" id="classdsp_1_1algorithms_1_1RunningMeanMAD_1a3f8d900a74f1289be1545ce607f93e12" prot="protected" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type>void</type>
+        <definition>void RunningMeanMAD::update_statistics</definition>
+        <argsstring>(double sample, double alpha)</argsstring>
+        <name>update_statistics</name>
+        <reimplements refid="classdsp_1_1algorithms_1_1RunningStatistics_1af55c55d79fe2a88e1c63c7d89c630579">update_statistics</reimplements>
+        <param>
+          <type>double</type>
+          <declname>sample</declname>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>alpha</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/dsp/algorithms.hpp" line="124" column="16" bodyfile="lib/dsp/algorithms.cpp" bodystart="163" bodyend="166"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="1">
+        <label>dsp::algorithms::RunningMeanMAD</label>
+        <link refid="classdsp_1_1algorithms_1_1RunningMeanMAD"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>dsp::algorithms::RunningStatistics</label>
+        <link refid="classdsp_1_1algorithms_1_1RunningStatistics"/>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="1">
+        <label>dsp::algorithms::RunningMeanMAD</label>
+        <link refid="classdsp_1_1algorithms_1_1RunningMeanMAD"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>dsp::algorithms::RunningStatistics</label>
+        <link refid="classdsp_1_1algorithms_1_1RunningStatistics"/>
+      </node>
+    </collaborationgraph>
+    <location file="lib/dsp/algorithms.hpp" line="111" column="46" bodyfile="lib/dsp/algorithms.hpp" bodystart="111" bodyend="125"/>
+    <listofallmembers>
+      <member refid="classdsp_1_1algorithms_1_1RunningStatistics_1ac7f2f7deacad3767898ccfc7cd85ee0a" prot="public" virt="non-virtual"><scope>dsp::algorithms::RunningMeanMAD</scope><name>add_sample</name></member>
+      <member refid="classdsp_1_1algorithms_1_1RunningStatistics_1aefd5fb89d793bf9a212ccb71d722a5a5" prot="public" virt="non-virtual"><scope>dsp::algorithms::RunningMeanMAD</scope><name>add_samples</name></member>
+      <member refid="classdsp_1_1algorithms_1_1RunningStatistics_1a614537d62c34789ada9d31e7ee04db7e" prot="public" virt="non-virtual"><scope>dsp::algorithms::RunningMeanMAD</scope><name>add_samples</name></member>
+      <member refid="classdsp_1_1algorithms_1_1RunningStatistics_1a50446a3ecaadac3d044ce04f2b9c5017" prot="public" virt="non-virtual"><scope>dsp::algorithms::RunningMeanMAD</scope><name>alpha</name></member>
+      <member refid="classdsp_1_1algorithms_1_1RunningStatistics_1a0e3ad1450c8c8c00fbde203df04dd6a4" prot="public" virt="non-virtual"><scope>dsp::algorithms::RunningMeanMAD</scope><name>burn_in</name></member>
+      <member refid="classdsp_1_1algorithms_1_1RunningStatistics_1ac4346f6c596acd90cd57f72ca84f8612" prot="public" virt="non-virtual"><scope>dsp::algorithms::RunningMeanMAD</scope><name>center</name></member>
+      <member refid="classdsp_1_1algorithms_1_1RunningStatistics_1a41ab2c474fe4c6d3cda990af08c96e0e" prot="protected" virt="non-virtual"><scope>dsp::algorithms::RunningMeanMAD</scope><name>center_</name></member>
+      <member refid="classdsp_1_1algorithms_1_1RunningStatistics_1a76c748b28c2d9bda181ecf2b211c8398" prot="public" virt="non-virtual"><scope>dsp::algorithms::RunningMeanMAD</scope><name>dispersion</name></member>
+      <member refid="classdsp_1_1algorithms_1_1RunningStatistics_1a8dcdcf7b7563b7e49e630a67909d10c7" prot="protected" virt="non-virtual"><scope>dsp::algorithms::RunningMeanMAD</scope><name>dispersion_</name></member>
+      <member refid="classdsp_1_1algorithms_1_1RunningStatistics_1afe522a9f70ed7a0d95bf30a2703ff5dd" prot="public" virt="non-virtual"><scope>dsp::algorithms::RunningMeanMAD</scope><name>is_burning_in</name></member>
+      <member refid="classdsp_1_1algorithms_1_1RunningMeanMAD_1abceaa4891858dd921a9d159ded815766" prot="public" virt="non-virtual"><scope>dsp::algorithms::RunningMeanMAD</scope><name>mad</name></member>
+      <member refid="classdsp_1_1algorithms_1_1RunningMeanMAD_1ae7ba6b25dc5f0b25523c990e4ee676d2" prot="public" virt="non-virtual"><scope>dsp::algorithms::RunningMeanMAD</scope><name>mean</name></member>
+      <member refid="classdsp_1_1algorithms_1_1RunningStatistics_1ab87f2d5df056dd0f3b72385a51e35351" prot="public" virt="non-virtual"><scope>dsp::algorithms::RunningMeanMAD</scope><name>outlier_half_life</name></member>
+      <member refid="classdsp_1_1algorithms_1_1RunningStatistics_1a2e69da46088a48d7f141884cfe28e325" prot="public" virt="non-virtual"><scope>dsp::algorithms::RunningMeanMAD</scope><name>outlier_protection</name></member>
+      <member refid="classdsp_1_1algorithms_1_1RunningStatistics_1a272f04794bd75ea34cbdef9c26eb8096" prot="public" virt="non-virtual"><scope>dsp::algorithms::RunningMeanMAD</scope><name>outlier_zscore</name></member>
+      <member refid="classdsp_1_1algorithms_1_1RunningMeanMAD_1a80c71f10833c58a994166f2a05c04514" prot="public" virt="non-virtual"><scope>dsp::algorithms::RunningMeanMAD</scope><name>RunningMeanMAD</name></member>
+      <member refid="classdsp_1_1algorithms_1_1RunningStatistics_1ae9d3f9bc978f71ed3065dd0e6ed69c1c" prot="public" virt="non-virtual"><scope>dsp::algorithms::RunningMeanMAD</scope><name>RunningStatistics</name></member>
+      <member refid="classdsp_1_1algorithms_1_1RunningStatistics_1a393d2bfe8edde8591cc7a3685a3aa3c0" prot="public" virt="non-virtual"><scope>dsp::algorithms::RunningMeanMAD</scope><name>set_alpha</name></member>
+      <member refid="classdsp_1_1algorithms_1_1RunningStatistics_1aadc939508d581d7e8cb0acd1bcc5fa8b" prot="public" virt="non-virtual"><scope>dsp::algorithms::RunningMeanMAD</scope><name>set_burn_in</name></member>
+      <member refid="classdsp_1_1algorithms_1_1RunningStatistics_1a549fa6ea1d2eb56ee76cb920f3d3bf56" prot="public" virt="non-virtual"><scope>dsp::algorithms::RunningMeanMAD</scope><name>set_center</name></member>
+      <member refid="classdsp_1_1algorithms_1_1RunningStatistics_1afec297e3a2ea74093b9c6cac0b658a3b" prot="public" virt="non-virtual"><scope>dsp::algorithms::RunningMeanMAD</scope><name>set_dispersion</name></member>
+      <member refid="classdsp_1_1algorithms_1_1RunningStatistics_1a73ca5aec3e7f93bc66b792719a9d6ec7" prot="public" virt="non-virtual"><scope>dsp::algorithms::RunningMeanMAD</scope><name>set_outlier_half_life</name></member>
+      <member refid="classdsp_1_1algorithms_1_1RunningStatistics_1abb612358787565b0fd935ee557f08f17" prot="public" virt="non-virtual"><scope>dsp::algorithms::RunningMeanMAD</scope><name>set_outlier_protection</name></member>
+      <member refid="classdsp_1_1algorithms_1_1RunningStatistics_1aeb89287652b02a9c5f4edebf856eeaa0" prot="public" virt="non-virtual"><scope>dsp::algorithms::RunningMeanMAD</scope><name>set_outlier_zscore</name></member>
+      <member refid="classdsp_1_1algorithms_1_1RunningMeanMAD_1a3f8d900a74f1289be1545ce607f93e12" prot="protected" virt="virtual"><scope>dsp::algorithms::RunningMeanMAD</scope><name>update_statistics</name></member>
+      <member refid="classdsp_1_1algorithms_1_1RunningStatistics_1a2cb8fe90dd213f6fe19fa7c875d8845d" prot="public" virt="non-virtual"><scope>dsp::algorithms::RunningMeanMAD</scope><name>zscore</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

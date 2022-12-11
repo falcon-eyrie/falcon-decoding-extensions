@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="processors_2rippledetector_2CMakeLists_8txt" kind="file" language="C++">
+    <compoundname>CMakeLists.txt</compoundname>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="normal"></highlight></codeline>
+<codeline lineno="2"><highlight class="normal">ADD_LIBRARY(rippledetector<sp/></highlight><highlight class="stringliteral">&quot;rippledetector.cpp&quot;</highlight><highlight class="normal">)</highlight></codeline>
+<codeline lineno="3"><highlight class="normal">TARGET_LINK_LIBRARIES(rippledetector<sp/>dsp)</highlight></codeline>
+    </programlisting>
+    <location file="processors/rippledetector/CMakeLists.txt"/>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="dir_756e527ed511ad5bc316d7f5de481139" kind="dir">
+    <compoundname>processors/rippledetector</compoundname>
+    <innerfile refid="rippledetector_8cpp">rippledetector.cpp</innerfile>
+    <innerfile refid="rippledetector_8hpp">rippledetector.hpp</innerfile>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="processors/rippledetector/"/>
+  </compounddef>
+</doxygen>

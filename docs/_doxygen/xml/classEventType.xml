@@ -1,0 +1,101 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="classEventType" kind="class" language="C++" prot="public">
+    <compoundname>EventType</compoundname>
+      <sectiondef kind="public-type">
+      <memberdef kind="typedef" id="classEventType_1a618f8af8f5225819fc4941713627fc00" prot="public" static="no">
+        <type>nsEventType::Base</type>
+        <definition>using EventType::Base =  nsEventType::Base</definition>
+        <argsstring></argsstring>
+        <name>Base</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="datatypes/eventdata/eventdata.hpp" line="99" column="3" bodyfile="datatypes/eventdata/eventdata.hpp" bodystart="99" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classEventType_1ad79057352d0f3e66efbf7eb633143eaa" prot="public" static="no">
+        <type><ref refid="structnsEventType_1_1Parameters" kindref="compound">nsEventType::Parameters</ref></type>
+        <definition>using EventType::Parameters =  nsEventType::Parameters</definition>
+        <argsstring></argsstring>
+        <name>Parameters</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="datatypes/eventdata/eventdata.hpp" line="100" column="3" bodyfile="datatypes/eventdata/eventdata.hpp" bodystart="100" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classEventType_1af910e0fe532f6ec1eb3290a16a9e3409" prot="public" static="no">
+        <type><ref refid="classnsEventType_1_1Capabilities" kindref="compound">nsEventType::Capabilities</ref></type>
+        <definition>using EventType::Capabilities =  nsEventType::Capabilities</definition>
+        <argsstring></argsstring>
+        <name>Capabilities</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="datatypes/eventdata/eventdata.hpp" line="101" column="3" bodyfile="datatypes/eventdata/eventdata.hpp" bodystart="101" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classEventType_1ac5583a6f016295fedf1f157e3a8d52e4" prot="public" static="no">
+        <type><ref refid="classnsEventType_1_1Data" kindref="compound">nsEventType::Data</ref></type>
+        <definition>using EventType::Data =  nsEventType::Data</definition>
+        <argsstring></argsstring>
+        <name>Data</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="datatypes/eventdata/eventdata.hpp" line="102" column="3" bodyfile="datatypes/eventdata/eventdata.hpp" bodystart="102" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="classEventType_1a4b7262fceaea6c2480232d49a0746808" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>const std::string</type>
+        <definition>static const std::string EventType::datatype</definition>
+        <argsstring>()</argsstring>
+        <name>datatype</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="datatypes/eventdata/eventdata.hpp" line="96" column="28" bodyfile="datatypes/eventdata/eventdata.hpp" bodystart="96" bodyend="96"/>
+      </memberdef>
+      <memberdef kind="function" id="classEventType_1a3e0df189dac4bd75396a4d33040c3d40" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>const std::string</type>
+        <definition>static const std::string EventType::dataname</definition>
+        <argsstring>()</argsstring>
+        <name>dataname</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="datatypes/eventdata/eventdata.hpp" line="97" column="28" bodyfile="datatypes/eventdata/eventdata.hpp" bodystart="97" bodyend="97"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="datatypes/eventdata/eventdata.hpp" line="94" column="16" bodyfile="datatypes/eventdata/eventdata.hpp" bodystart="94" bodyend="103"/>
+    <listofallmembers>
+      <member refid="classEventType_1a618f8af8f5225819fc4941713627fc00" prot="public" virt="non-virtual"><scope>EventType</scope><name>Base</name></member>
+      <member refid="classEventType_1af910e0fe532f6ec1eb3290a16a9e3409" prot="public" virt="non-virtual"><scope>EventType</scope><name>Capabilities</name></member>
+      <member refid="classEventType_1ac5583a6f016295fedf1f157e3a8d52e4" prot="public" virt="non-virtual"><scope>EventType</scope><name>Data</name></member>
+      <member refid="classEventType_1a3e0df189dac4bd75396a4d33040c3d40" prot="public" virt="non-virtual"><scope>EventType</scope><name>dataname</name></member>
+      <member refid="classEventType_1a4b7262fceaea6c2480232d49a0746808" prot="public" virt="non-virtual"><scope>EventType</scope><name>datatype</name></member>
+      <member refid="classEventType_1ad79057352d0f3e66efbf7eb633143eaa" prot="public" virt="non-virtual"><scope>EventType</scope><name>Parameters</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

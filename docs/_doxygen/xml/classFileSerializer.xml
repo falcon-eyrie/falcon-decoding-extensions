@@ -1,0 +1,384 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="classFileSerializer" kind="class" language="C++" prot="public">
+    <compoundname>FileSerializer</compoundname>
+    <basecompoundref prot="public" virt="non-virtual">IProcessor</basecompoundref>
+      <sectiondef kind="protected-attrib">
+      <memberdef kind="variable" id="classFileSerializer_1aadb4d0c87a138f6d78965eae526b8ce0" prot="protected" static="no" mutable="no">
+        <type>PortIn&lt; AnyType &gt; *</type>
+        <definition>PortIn&lt;AnyType&gt;* FileSerializer::data_port_</definition>
+        <argsstring></argsstring>
+        <name>data_port_</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/fileserializer/fileserializer.hpp" line="50" column="10" bodyfile="processors/fileserializer/fileserializer.hpp" bodystart="50" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classFileSerializer_1aeafd2cbcb9376cfbc7448563d88a7626" prot="protected" static="no" mutable="no">
+        <type>std::unique_ptr&lt; Serialization::Serializer &gt;</type>
+        <definition>std::unique_ptr&lt;Serialization::Serializer&gt; FileSerializer::serializer_</definition>
+        <argsstring></argsstring>
+        <name>serializer_</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/fileserializer/fileserializer.hpp" line="54" column="19" bodyfile="processors/fileserializer/fileserializer.hpp" bodystart="54" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classFileSerializer_1a8574f0b20655dd2d7bdcb9467a6a03d4" prot="protected" static="no" mutable="no">
+        <type>std::vector&lt; std::unique_ptr&lt; std::ostream &gt; &gt;</type>
+        <definition>std::vector&lt;std::unique_ptr&lt;std::ostream&gt; &gt; FileSerializer::streams_</definition>
+        <argsstring></argsstring>
+        <name>streams_</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/fileserializer/fileserializer.hpp" line="55" column="15" bodyfile="processors/fileserializer/fileserializer.hpp" bodystart="55" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classFileSerializer_1ad9f15721f68e0d6996b56cb83066feb1" prot="protected" static="no" mutable="no">
+        <type>std::vector&lt; uint64_t &gt;</type>
+        <definition>std::vector&lt;uint64_t&gt; FileSerializer::packetid_</definition>
+        <argsstring></argsstring>
+        <name>packetid_</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/fileserializer/fileserializer.hpp" line="56" column="15" bodyfile="processors/fileserializer/fileserializer.hpp" bodystart="56" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classFileSerializer_1a0990d9775eb64c737c404292ec2b99be" prot="protected" static="no" mutable="no">
+        <type>std::vector&lt; unsigned int &gt;</type>
+        <definition>std::vector&lt;unsigned int&gt; FileSerializer::upstream_buffer_size_</definition>
+        <argsstring></argsstring>
+        <name>upstream_buffer_size_</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/fileserializer/fileserializer.hpp" line="57" column="15" bodyfile="processors/fileserializer/fileserializer.hpp" bodystart="57" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classFileSerializer_1a8d967a7b475bc4c919358d3d064016e8" prot="protected" static="no" mutable="no">
+        <type>double</type>
+        <definition>double FileSerializer::throttle_level_</definition>
+        <argsstring></argsstring>
+        <name>throttle_level_</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/fileserializer/fileserializer.hpp" line="58" column="10" bodyfile="processors/fileserializer/fileserializer.hpp" bodystart="58" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classFileSerializer_1ab1ecd698f2d592f9a1bde0ddd1dd65c7" prot="protected" static="no" mutable="no">
+        <type>std::vector&lt; uint64_t &gt;</type>
+        <definition>std::vector&lt;uint64_t&gt; FileSerializer::nskipped_</definition>
+        <argsstring></argsstring>
+        <name>nskipped_</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/fileserializer/fileserializer.hpp" line="59" column="15" bodyfile="processors/fileserializer/fileserializer.hpp" bodystart="59" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classFileSerializer_1ada3c58b029c22266aba370f1b4de09da" prot="protected" static="no" mutable="no">
+        <type>options::String</type>
+        <definition>options::String FileSerializer::path_</definition>
+        <argsstring></argsstring>
+        <name>path_</name>
+        <initializer>{&quot;run://&quot;}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/fileserializer/fileserializer.hpp" line="63" column="19" bodyfile="processors/fileserializer/fileserializer.hpp" bodystart="63" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classFileSerializer_1a935fedcdc44e27e66c63cf2a50dbf2d8" prot="protected" static="no" mutable="no">
+        <type>options::Value&lt; Serialization::Encoding, false &gt;</type>
+        <definition>options::Value&lt;Serialization::Encoding, false&gt; FileSerializer::encoding_</definition>
+        <argsstring></argsstring>
+        <name>encoding_</name>
+        <initializer>{
+      Serialization::Encoding::BINARY}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/fileserializer/fileserializer.hpp" line="64" column="18" bodyfile="processors/fileserializer/fileserializer.hpp" bodystart="64" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classFileSerializer_1aaa012513bd5ed7e522468cb734d798a5" prot="protected" static="no" mutable="no">
+        <type>options::Value&lt; Serialization::Format, false &gt;</type>
+        <definition>options::Value&lt;Serialization::Format, false&gt; FileSerializer::format_</definition>
+        <argsstring></argsstring>
+        <name>format_</name>
+        <initializer>{
+      Serialization::Format::FULL}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/fileserializer/fileserializer.hpp" line="66" column="18" bodyfile="processors/fileserializer/fileserializer.hpp" bodystart="66" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classFileSerializer_1ad6b7b7465763626bee00717fb3b768fe" prot="protected" static="no" mutable="no">
+        <type>options::Bool</type>
+        <definition>options::Bool FileSerializer::overwrite_</definition>
+        <argsstring></argsstring>
+        <name>overwrite_</name>
+        <initializer>{false}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/fileserializer/fileserializer.hpp" line="68" column="17" bodyfile="processors/fileserializer/fileserializer.hpp" bodystart="68" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classFileSerializer_1a267f2167256dc9b65ee9f8313589d6b2" prot="protected" static="no" mutable="no">
+        <type>options::Bool</type>
+        <definition>options::Bool FileSerializer::throttle_</definition>
+        <argsstring></argsstring>
+        <name>throttle_</name>
+        <initializer>{false}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/fileserializer/fileserializer.hpp" line="69" column="17" bodyfile="processors/fileserializer/fileserializer.hpp" bodystart="69" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classFileSerializer_1ab613fbf5dc68be14e5234c0724d338c7" prot="protected" static="no" mutable="no">
+        <type>options::Double</type>
+        <definition>options::Double FileSerializer::throttle_threshold_</definition>
+        <argsstring></argsstring>
+        <name>throttle_threshold_</name>
+        <initializer>{0.3, options::inrange&lt;double&gt;(0., 1.)}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/fileserializer/fileserializer.hpp" line="70" column="19" bodyfile="processors/fileserializer/fileserializer.hpp" bodystart="70" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classFileSerializer_1a697863c34542cf230ea976cc82b515ee" prot="protected" static="no" mutable="no">
+        <type>options::Double</type>
+        <definition>options::Double FileSerializer::throttle_smooth_</definition>
+        <argsstring></argsstring>
+        <name>throttle_smooth_</name>
+        <initializer>{0.5, options::inrange&lt;double&gt;(0., 1.)}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/fileserializer/fileserializer.hpp" line="71" column="19" bodyfile="processors/fileserializer/fileserializer.hpp" bodystart="71" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classFileSerializer_1add07269f8912a10e0e1143ac66139a47" prot="protected" static="no" mutable="no">
+        <type>options::Bool</type>
+        <definition>options::Bool FileSerializer::preamble_</definition>
+        <argsstring></argsstring>
+        <name>preamble_</name>
+        <initializer>{true}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/fileserializer/fileserializer.hpp" line="72" column="17" bodyfile="processors/fileserializer/fileserializer.hpp" bodystart="72" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="public-func">
+      <memberdef kind="function" id="classFileSerializer_1a554d013ec36fa58c8f16ae63768cae7a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>FileSerializer::FileSerializer</definition>
+        <argsstring>()</argsstring>
+        <name>FileSerializer</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/fileserializer/fileserializer.hpp" line="31" column="3" bodyfile="processors/fileserializer/fileserializer.cpp" bodystart="29" bodyend="45"/>
+      </memberdef>
+      <memberdef kind="function" id="classFileSerializer_1a1f84fcf958c9a411e85d670f61eb1c50" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void FileSerializer::CreatePorts</definition>
+        <argsstring>() override</argsstring>
+        <name>CreatePorts</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/fileserializer/fileserializer.hpp" line="32" column="8" bodyfile="processors/fileserializer/fileserializer.cpp" bodystart="47" bodyend="51"/>
+      </memberdef>
+      <memberdef kind="function" id="classFileSerializer_1a390e3f88f17b2452d96506e28d3b1ee1" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void FileSerializer::Configure</definition>
+        <argsstring>(const GlobalContext &amp;context) override</argsstring>
+        <name>Configure</name>
+        <param>
+          <type>const GlobalContext &amp;</type>
+          <declname>context</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/fileserializer/fileserializer.hpp" line="33" column="8" bodyfile="processors/fileserializer/fileserializer.cpp" bodystart="53" bodyend="59"/>
+      </memberdef>
+      <memberdef kind="function" id="classFileSerializer_1a135c7e7e35f4bd9a51327d5ac39ab803" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void FileSerializer::Preprocess</definition>
+        <argsstring>(ProcessingContext &amp;context) override</argsstring>
+        <name>Preprocess</name>
+        <param>
+          <type>ProcessingContext &amp;</type>
+          <declname>context</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/fileserializer/fileserializer.hpp" line="34" column="8" bodyfile="processors/fileserializer/fileserializer.cpp" bodystart="61" bodyend="108"/>
+      </memberdef>
+      <memberdef kind="function" id="classFileSerializer_1a1b241250a7f49ff279acdc6a48e9162c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void FileSerializer::Process</definition>
+        <argsstring>(ProcessingContext &amp;context) override</argsstring>
+        <name>Process</name>
+        <param>
+          <type>ProcessingContext &amp;</type>
+          <declname>context</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/fileserializer/fileserializer.hpp" line="35" column="8" bodyfile="processors/fileserializer/fileserializer.cpp" bodystart="128" bodyend="212"/>
+      </memberdef>
+      <memberdef kind="function" id="classFileSerializer_1a3aa9724a235dc1824b16b029a679e29a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void FileSerializer::Postprocess</definition>
+        <argsstring>(ProcessingContext &amp;context) override</argsstring>
+        <name>Postprocess</name>
+        <param>
+          <type>ProcessingContext &amp;</type>
+          <declname>context</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/fileserializer/fileserializer.hpp" line="36" column="8" bodyfile="processors/fileserializer/fileserializer.cpp" bodystart="214" bodyend="228"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="protected-func">
+      <memberdef kind="function" id="classFileSerializer_1afe943857c7f49f37c790732ded509def" prot="protected" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void FileSerializer::create_preamble</definition>
+        <argsstring>(std::ostream &amp;out, int slot)</argsstring>
+        <name>create_preamble</name>
+        <param>
+          <type>std::ostream &amp;</type>
+          <declname>out</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>slot</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/fileserializer/fileserializer.hpp" line="46" column="8" bodyfile="processors/fileserializer/fileserializer.cpp" bodystart="110" bodyend="126"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="1">
+        <label>FileSerializer</label>
+        <link refid="classFileSerializer"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>IProcessor</label>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="1">
+        <label>FileSerializer</label>
+        <link refid="classFileSerializer"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>IProcessor</label>
+      </node>
+    </collaborationgraph>
+    <location file="processors/fileserializer/fileserializer.hpp" line="28" column="39" bodyfile="processors/fileserializer/fileserializer.hpp" bodystart="28" bodyend="73"/>
+    <listofallmembers>
+      <member refid="classFileSerializer_1a390e3f88f17b2452d96506e28d3b1ee1" prot="public" virt="non-virtual"><scope>FileSerializer</scope><name>Configure</name></member>
+      <member refid="classFileSerializer_1afe943857c7f49f37c790732ded509def" prot="protected" virt="non-virtual"><scope>FileSerializer</scope><name>create_preamble</name></member>
+      <member refid="classFileSerializer_1a1f84fcf958c9a411e85d670f61eb1c50" prot="public" virt="non-virtual"><scope>FileSerializer</scope><name>CreatePorts</name></member>
+      <member refid="classFileSerializer_1aadb4d0c87a138f6d78965eae526b8ce0" prot="protected" virt="non-virtual"><scope>FileSerializer</scope><name>data_port_</name></member>
+      <member refid="classFileSerializer_1a935fedcdc44e27e66c63cf2a50dbf2d8" prot="protected" virt="non-virtual"><scope>FileSerializer</scope><name>encoding_</name></member>
+      <member refid="classFileSerializer_1a554d013ec36fa58c8f16ae63768cae7a" prot="public" virt="non-virtual"><scope>FileSerializer</scope><name>FileSerializer</name></member>
+      <member refid="classFileSerializer_1aaa012513bd5ed7e522468cb734d798a5" prot="protected" virt="non-virtual"><scope>FileSerializer</scope><name>format_</name></member>
+      <member refid="classFileSerializer_1ab1ecd698f2d592f9a1bde0ddd1dd65c7" prot="protected" virt="non-virtual"><scope>FileSerializer</scope><name>nskipped_</name></member>
+      <member refid="classFileSerializer_1ad6b7b7465763626bee00717fb3b768fe" prot="protected" virt="non-virtual"><scope>FileSerializer</scope><name>overwrite_</name></member>
+      <member refid="classFileSerializer_1ad9f15721f68e0d6996b56cb83066feb1" prot="protected" virt="non-virtual"><scope>FileSerializer</scope><name>packetid_</name></member>
+      <member refid="classFileSerializer_1ada3c58b029c22266aba370f1b4de09da" prot="protected" virt="non-virtual"><scope>FileSerializer</scope><name>path_</name></member>
+      <member refid="classFileSerializer_1a3aa9724a235dc1824b16b029a679e29a" prot="public" virt="non-virtual"><scope>FileSerializer</scope><name>Postprocess</name></member>
+      <member refid="classFileSerializer_1add07269f8912a10e0e1143ac66139a47" prot="protected" virt="non-virtual"><scope>FileSerializer</scope><name>preamble_</name></member>
+      <member refid="classFileSerializer_1a135c7e7e35f4bd9a51327d5ac39ab803" prot="public" virt="non-virtual"><scope>FileSerializer</scope><name>Preprocess</name></member>
+      <member refid="classFileSerializer_1a1b241250a7f49ff279acdc6a48e9162c" prot="public" virt="non-virtual"><scope>FileSerializer</scope><name>Process</name></member>
+      <member refid="classFileSerializer_1aeafd2cbcb9376cfbc7448563d88a7626" prot="protected" virt="non-virtual"><scope>FileSerializer</scope><name>serializer_</name></member>
+      <member refid="classFileSerializer_1a8574f0b20655dd2d7bdcb9467a6a03d4" prot="protected" virt="non-virtual"><scope>FileSerializer</scope><name>streams_</name></member>
+      <member refid="classFileSerializer_1a267f2167256dc9b65ee9f8313589d6b2" prot="protected" virt="non-virtual"><scope>FileSerializer</scope><name>throttle_</name></member>
+      <member refid="classFileSerializer_1a8d967a7b475bc4c919358d3d064016e8" prot="protected" virt="non-virtual"><scope>FileSerializer</scope><name>throttle_level_</name></member>
+      <member refid="classFileSerializer_1a697863c34542cf230ea976cc82b515ee" prot="protected" virt="non-virtual"><scope>FileSerializer</scope><name>throttle_smooth_</name></member>
+      <member refid="classFileSerializer_1ab613fbf5dc68be14e5234c0724d338c7" prot="protected" virt="non-virtual"><scope>FileSerializer</scope><name>throttle_threshold_</name></member>
+      <member refid="classFileSerializer_1a0990d9775eb64c737c404292ec2b99be" prot="protected" virt="non-virtual"><scope>FileSerializer</scope><name>upstream_buffer_size_</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

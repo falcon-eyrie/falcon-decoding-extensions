@@ -1,0 +1,118 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="classDummySink" kind="class" language="C++" prot="public">
+    <compoundname>DummySink</compoundname>
+    <basecompoundref prot="public" virt="non-virtual">IProcessor</basecompoundref>
+      <sectiondef kind="protected-attrib">
+      <memberdef kind="variable" id="classDummySink_1afa76180bd2a55d4ab8ac124844e360ef" prot="protected" static="no" mutable="no">
+        <type>PortIn&lt; AnyType &gt; *</type>
+        <definition>PortIn&lt;AnyType&gt;* DummySink::data_port_</definition>
+        <argsstring></argsstring>
+        <name>data_port_</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/dummysink/dummysink.hpp" line="32" column="10" bodyfile="processors/dummysink/dummysink.hpp" bodystart="32" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classDummySink_1a9f88481d3b7a4a49a1bab666b41bfa7f" prot="protected" static="no" mutable="no">
+        <type>ReadableState&lt; bool &gt; *</type>
+        <definition>ReadableState&lt;bool&gt;* DummySink::tickle_state_</definition>
+        <argsstring></argsstring>
+        <name>tickle_state_</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/dummysink/dummysink.hpp" line="33" column="17" bodyfile="processors/dummysink/dummysink.hpp" bodystart="33" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="public-func">
+      <memberdef kind="function" id="classDummySink_1ae36693e0541febec041581fc21429d6c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void DummySink::CreatePorts</definition>
+        <argsstring>() override</argsstring>
+        <name>CreatePorts</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/dummysink/dummysink.hpp" line="26" column="8" bodyfile="processors/dummysink/dummysink.cpp" bodystart="29" bodyend="35"/>
+      </memberdef>
+      <memberdef kind="function" id="classDummySink_1a81a5dc0eb3c96edcae60ea8b6fddee01" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void DummySink::Process</definition>
+        <argsstring>(ProcessingContext &amp;context) override</argsstring>
+        <name>Process</name>
+        <param>
+          <type>ProcessingContext &amp;</type>
+          <declname>context</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/dummysink/dummysink.hpp" line="27" column="8" bodyfile="processors/dummysink/dummysink.cpp" bodystart="42" bodyend="86"/>
+      </memberdef>
+      <memberdef kind="function" id="classDummySink_1adc79b85bb527029eb9651c73a87a81cc" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>YAML::Node</type>
+        <definition>YAML::Node DummySink::Kick</definition>
+        <argsstring>(const YAML::Node &amp;node)</argsstring>
+        <name>Kick</name>
+        <param>
+          <type>const YAML::Node &amp;</type>
+          <declname>node</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/dummysink/dummysink.hpp" line="29" column="14" bodyfile="processors/dummysink/dummysink.cpp" bodystart="37" bodyend="40"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="1">
+        <label>DummySink</label>
+        <link refid="classDummySink"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>IProcessor</label>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="1">
+        <label>DummySink</label>
+        <link refid="classDummySink"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>IProcessor</label>
+      </node>
+    </collaborationgraph>
+    <location file="processors/dummysink/dummysink.hpp" line="24" column="34" bodyfile="processors/dummysink/dummysink.hpp" bodystart="24" bodyend="34"/>
+    <listofallmembers>
+      <member refid="classDummySink_1ae36693e0541febec041581fc21429d6c" prot="public" virt="non-virtual"><scope>DummySink</scope><name>CreatePorts</name></member>
+      <member refid="classDummySink_1afa76180bd2a55d4ab8ac124844e360ef" prot="protected" virt="non-virtual"><scope>DummySink</scope><name>data_port_</name></member>
+      <member refid="classDummySink_1adc79b85bb527029eb9651c73a87a81cc" prot="public" virt="non-virtual"><scope>DummySink</scope><name>Kick</name></member>
+      <member refid="classDummySink_1a81a5dc0eb3c96edcae60ea8b6fddee01" prot="public" virt="non-virtual"><scope>DummySink</scope><name>Process</name></member>
+      <member refid="classDummySink_1a9f88481d3b7a4a49a1bab666b41bfa7f" prot="protected" virt="non-virtual"><scope>DummySink</scope><name>tickle_state_</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

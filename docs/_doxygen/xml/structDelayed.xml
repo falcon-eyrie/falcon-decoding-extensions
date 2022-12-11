@@ -1,0 +1,85 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="structDelayed" kind="struct" language="C++" prot="public">
+    <compoundname>Delayed</compoundname>
+      <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structDelayed_1a4b3d83e0a2bfa65c787e339693dffc80" prot="public" static="no" mutable="no">
+        <type>TimePoint</type>
+        <definition>TimePoint Delayed::ts</definition>
+        <argsstring></argsstring>
+        <name>ts</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/eventdelayed/eventdelayed.hpp" line="32" column="13" bodyfile="processors/eventdelayed/eventdelayed.hpp" bodystart="32" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structDelayed_1accbf85fb0d221ca74b0611b420611e7d" prot="public" static="no" mutable="no">
+        <type>EventType::Data *</type>
+        <definition>EventType::Data* Delayed::data_in</definition>
+        <argsstring></argsstring>
+        <name>data_in</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/eventdelayed/eventdelayed.hpp" line="33" column="19" bodyfile="processors/eventdelayed/eventdelayed.hpp" bodystart="33" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="public-func">
+      <memberdef kind="function" id="structDelayed_1a68b32386685ed47b03a1efe11917ed46" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>Delayed::Delayed</definition>
+        <argsstring>(TimePoint ts, EventType::Data *data_in)</argsstring>
+        <name>Delayed</name>
+        <param>
+          <type>TimePoint</type>
+          <declname>ts</declname>
+        </param>
+        <param>
+          <type>EventType::Data *</type>
+          <declname>data_in</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/eventdelayed/eventdelayed.hpp" line="35" column="3" bodyfile="processors/eventdelayed/eventdelayed.hpp" bodystart="35" bodyend="35"/>
+      </memberdef>
+      <memberdef kind="function" id="structDelayed_1a241f530ba4daa729842e033ce93fe61e" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool Delayed::operator&gt;</definition>
+        <argsstring>(const Delayed &amp;test) const</argsstring>
+        <name>operator&gt;</name>
+        <param>
+          <type>const <ref refid="structDelayed" kindref="compound">Delayed</ref> &amp;</type>
+          <declname>test</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/eventdelayed/eventdelayed.hpp" line="36" column="8" bodyfile="processors/eventdelayed/eventdelayed.hpp" bodystart="36" bodyend="36"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="processors/eventdelayed/eventdelayed.hpp" line="31" column="14" bodyfile="processors/eventdelayed/eventdelayed.hpp" bodystart="31" bodyend="37"/>
+    <listofallmembers>
+      <member refid="structDelayed_1accbf85fb0d221ca74b0611b420611e7d" prot="public" virt="non-virtual"><scope>Delayed</scope><name>data_in</name></member>
+      <member refid="structDelayed_1a68b32386685ed47b03a1efe11917ed46" prot="public" virt="non-virtual"><scope>Delayed</scope><name>Delayed</name></member>
+      <member refid="structDelayed_1a241f530ba4daa729842e033ce93fe61e" prot="public" virt="non-virtual"><scope>Delayed</scope><name>operator&gt;</name></member>
+      <member refid="structDelayed_1a4b3d83e0a2bfa65c787e339693dffc80" prot="public" virt="non-virtual"><scope>Delayed</scope><name>ts</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

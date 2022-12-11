@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="dir_3916de72b8b95e910c6a3b58752f61a8" kind="dir">
+    <compoundname>datatypes</compoundname>
+    <innerdir refid="dir_b597eb4061e952019c047e0cd0d30ab0">datatypes/columnsdata</innerdir>
+    <innerdir refid="dir_e127d596abdc9631ffab8ccecc7bd91f">datatypes/eventdata</innerdir>
+    <innerdir refid="dir_e3b7ad0e4bbcffdb9fa0774973cf170a">datatypes/muadata</innerdir>
+    <innerdir refid="dir_2c384242b8f0668ab49de85ff9f07fbc">datatypes/scalardata</innerdir>
+    <innerdir refid="dir_9cd1f5e37930e456d0c29afe4d959fc2">datatypes/spikedata</innerdir>
+    <innerdir refid="dir_e58020d76351379194735ad93ec7c514">datatypes/timeseriesdata</innerdir>
+    <innerdir refid="dir_0e4961c090737b135f7f3606972fbbb9">datatypes/vectordata</innerdir>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="datatypes/"/>
+  </compounddef>
+</doxygen>

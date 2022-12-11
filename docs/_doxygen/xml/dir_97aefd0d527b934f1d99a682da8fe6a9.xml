@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="dir_97aefd0d527b934f1d99a682da8fe6a9" kind="dir">
+    <compoundname>lib</compoundname>
+    <innerdir refid="dir_fa7d8644e2c079b08a514eabd2f81a08">lib/dio</innerdir>
+    <innerdir refid="dir_9366640c654aeeb2c6cb429a9bf1b9b2">lib/dsp</innerdir>
+    <innerdir refid="dir_03b6d915f1f708048bab13b0ab97e5d9">lib/neuralynx</innerdir>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="lib/"/>
+  </compounddef>
+</doxygen>

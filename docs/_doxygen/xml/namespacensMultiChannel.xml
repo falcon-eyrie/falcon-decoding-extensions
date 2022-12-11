@@ -1,0 +1,29 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="namespacensMultiChannel" kind="namespace" language="C++">
+    <compoundname>nsMultiChannel</compoundname>
+    <innerclass refid="classnsMultiChannel_1_1Capabilities" prot="public">nsMultiChannel::Capabilities</innerclass>
+    <innerclass refid="classnsMultiChannel_1_1Data" prot="public">nsMultiChannel::Data</innerclass>
+    <innerclass refid="structnsMultiChannel_1_1Parameters" prot="public">nsMultiChannel::Parameters</innerclass>
+      <sectiondef kind="typedef">
+      <memberdef kind="typedef" id="multichanneldata_8hpp_1a927539503ae4a75fd515f1ffb78075c8" prot="public" static="no">
+        <type>AnyType</type>
+        <definition>using nsMultiChannel::Base = typedef AnyType</definition>
+        <argsstring></argsstring>
+        <name>Base</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="datatypes/multichanneldata/multichanneldata.hpp" line="37" column="1" bodyfile="datatypes/multichanneldata/multichanneldata.hpp" bodystart="37" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="datatypes/multichanneldata/multichanneldata.hpp" line="35" column="24"/>
+  </compounddef>
+</doxygen>

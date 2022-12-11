@@ -1,0 +1,14 @@
+.. _exhale_typedef_muadata_8hpp_1a1e66951bc56518538f32c344994f23f6:
+
+Typedef nsMUAType::Capabilities
+===============================
+
+- Defined in :ref:`file_datatypes_muadata_muadata.hpp`
+
+
+Typedef Documentation
+---------------------
+
+
+.. doxygentypedef:: nsMUAType::Capabilities
+   :project: falcon

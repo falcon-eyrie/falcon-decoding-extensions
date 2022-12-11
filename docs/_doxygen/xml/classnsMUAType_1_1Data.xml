@@ -1,0 +1,343 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="classnsMUAType_1_1Data" kind="class" language="C++" prot="public">
+    <compoundname>nsMUAType::Data</compoundname>
+    <basecompoundref prot="public" virt="non-virtual">IData&lt; Data, ParentType &gt;</basecompoundref>
+      <sectiondef kind="public-type">
+      <memberdef kind="typedef" id="classnsMUAType_1_1Data_1a4da4c8ebb5c10f2bedd4810ad850df50" prot="public" static="no">
+        <type>IData&lt; <ref refid="classnsMUAType_1_1Data" kindref="compound">Data</ref>, ParentType &gt;</type>
+        <definition>using nsMUAType::Data::BaseClass =  IData&lt;Data,ParentType&gt;</definition>
+        <argsstring></argsstring>
+        <name>BaseClass</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="datatypes/muadata/muadata.hpp" line="36" column="3" bodyfile="datatypes/muadata/muadata.hpp" bodystart="36" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="protected-attrib">
+      <memberdef kind="variable" id="classnsMUAType_1_1Data_1aeb7b413b2e928c4c7fbb64dc009931b2" prot="protected" static="no" mutable="no">
+        <type>double</type>
+        <definition>double nsMUAType::Data::bin_size_</definition>
+        <argsstring></argsstring>
+        <name>bin_size_</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="datatypes/muadata/muadata.hpp" line="69" column="10" bodyfile="datatypes/muadata/muadata.hpp" bodystart="69" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classnsMUAType_1_1Data_1afd0b4e77bb2a323e0c307a7d0e1c2358" prot="protected" static="no" mutable="no">
+        <type>unsigned int</type>
+        <definition>unsigned int nsMUAType::Data::n_spikes_</definition>
+        <argsstring></argsstring>
+        <name>n_spikes_</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="datatypes/muadata/muadata.hpp" line="70" column="16" bodyfile="datatypes/muadata/muadata.hpp" bodystart="70" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="public-func">
+      <memberdef kind="function" id="classnsMUAType_1_1Data_1a0bfbc25d373e64547cf2f24ab9e2466a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>Data::Data</definition>
+        <argsstring>(double bin_size)</argsstring>
+        <name>Data</name>
+        <param>
+          <type>double</type>
+          <declname>bin_size</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="datatypes/muadata/muadata.hpp" line="37" column="3" bodyfile="datatypes/muadata/muadata.cpp" bodystart="26" bodyend="28"/>
+      </memberdef>
+      <memberdef kind="function" id="classnsMUAType_1_1Data_1a061524fdcea44270b3357b6afafda564" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>Data::Data</definition>
+        <argsstring>(const Parameters &amp;parameters)</argsstring>
+        <name>Data</name>
+        <param>
+          <type>const <ref refid="structnsMUAType_1_1Parameters" kindref="compound">Parameters</ref> &amp;</type>
+          <declname>parameters</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="datatypes/muadata/muadata.hpp" line="38" column="3" bodyfile="datatypes/muadata/muadata.cpp" bodystart="30" bodyend="30"/>
+      </memberdef>
+      <memberdef kind="function" id="classnsMUAType_1_1Data_1aa87a0c28047f76e4c9575e1a2e038273" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="structnsMUAType_1_1Parameters" kindref="compound">Parameters</ref></type>
+        <definition>Parameters nsMUAType::Data::parameters</definition>
+        <argsstring>() const</argsstring>
+        <name>parameters</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="datatypes/muadata/muadata.hpp" line="43" column="14" bodyfile="datatypes/muadata/muadata.hpp" bodystart="43" bodyend="45"/>
+      </memberdef>
+      <memberdef kind="function" id="classnsMUAType_1_1Data_1aec282fa19d2c2595fb28e3ee90edf15b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void Data::ClearData</definition>
+        <argsstring>() override</argsstring>
+        <name>ClearData</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="datatypes/muadata/muadata.hpp" line="47" column="8" bodyfile="datatypes/muadata/muadata.cpp" bodystart="32" bodyend="34"/>
+      </memberdef>
+      <memberdef kind="function" id="classnsMUAType_1_1Data_1a14295722b63ed54435dafc7d0967b496" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void Data::set_n_spikes</definition>
+        <argsstring>(unsigned int n_spikes)</argsstring>
+        <name>set_n_spikes</name>
+        <param>
+          <type>unsigned int</type>
+          <declname>n_spikes</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="datatypes/muadata/muadata.hpp" line="48" column="8" bodyfile="datatypes/muadata/muadata.cpp" bodystart="36" bodyend="36"/>
+      </memberdef>
+      <memberdef kind="function" id="classnsMUAType_1_1Data_1a209e65547ea444402eb4b89eae2be930" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>double</type>
+        <definition>double Data::mua</definition>
+        <argsstring>() const</argsstring>
+        <name>mua</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="datatypes/muadata/muadata.hpp" line="49" column="10" bodyfile="datatypes/muadata/muadata.cpp" bodystart="38" bodyend="38"/>
+      </memberdef>
+      <memberdef kind="function" id="classnsMUAType_1_1Data_1a7bcb6611d8ba365fb4d4c7973d3445c0" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void Data::set_bin_size</definition>
+        <argsstring>(double bin_size)</argsstring>
+        <name>set_bin_size</name>
+        <param>
+          <type>double</type>
+          <declname>bin_size</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="datatypes/muadata/muadata.hpp" line="50" column="8" bodyfile="datatypes/muadata/muadata.cpp" bodystart="40" bodyend="45"/>
+      </memberdef>
+      <memberdef kind="function" id="classnsMUAType_1_1Data_1a52f11038514bae0a6f0988d202f554f5" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>double</type>
+        <definition>double Data::bin_size</definition>
+        <argsstring>() const</argsstring>
+        <name>bin_size</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="datatypes/muadata/muadata.hpp" line="51" column="10" bodyfile="datatypes/muadata/muadata.cpp" bodystart="47" bodyend="47"/>
+      </memberdef>
+      <memberdef kind="function" id="classnsMUAType_1_1Data_1a73d5aef7cbf2b5a5eb13765fddc3564c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>unsigned int</type>
+        <definition>unsigned int Data::n_spikes</definition>
+        <argsstring>()</argsstring>
+        <name>n_spikes</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="datatypes/muadata/muadata.hpp" line="52" column="16" bodyfile="datatypes/muadata/muadata.cpp" bodystart="49" bodyend="49"/>
+      </memberdef>
+      <memberdef kind="function" id="classnsMUAType_1_1Data_1a7d72a40f1a43348107743b0e6e3f7959" prot="public" static="no" const="yes" explicit="no" inline="no" final="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void Data::SerializeBinary</definition>
+        <argsstring>(std::ostream &amp;stream, Serialization::Format format=Serialization::Format::FULL) const final</argsstring>
+        <name>SerializeBinary</name>
+        <param>
+          <type>std::ostream &amp;</type>
+          <declname>stream</declname>
+        </param>
+        <param>
+          <type>Serialization::Format</type>
+          <declname>format</declname>
+          <defval>Serialization::Format::FULL</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="datatypes/muadata/muadata.hpp" line="54" column="8" bodyfile="datatypes/muadata/muadata.cpp" bodystart="51" bodyend="65"/>
+      </memberdef>
+      <memberdef kind="function" id="classnsMUAType_1_1Data_1a236099006f390c3495ea9953ef4d8318" prot="public" static="no" const="yes" explicit="no" inline="no" final="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void Data::SerializeYAML</definition>
+        <argsstring>(YAML::Node &amp;node, Serialization::Format format=Serialization::Format::FULL) const final</argsstring>
+        <name>SerializeYAML</name>
+        <param>
+          <type>YAML::Node &amp;</type>
+          <declname>node</declname>
+        </param>
+        <param>
+          <type>Serialization::Format</type>
+          <declname>format</declname>
+          <defval>Serialization::Format::FULL</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="datatypes/muadata/muadata.hpp" line="58" column="8" bodyfile="datatypes/muadata/muadata.cpp" bodystart="67" bodyend="77"/>
+      </memberdef>
+      <memberdef kind="function" id="classnsMUAType_1_1Data_1aacfde047be4e8d68a04015320cb777b6" prot="public" static="no" const="yes" explicit="no" inline="no" final="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void Data::YAMLDescription</definition>
+        <argsstring>(YAML::Node &amp;node, Serialization::Format format=Serialization::Format::FULL) const final</argsstring>
+        <name>YAMLDescription</name>
+        <param>
+          <type>YAML::Node &amp;</type>
+          <declname>node</declname>
+        </param>
+        <param>
+          <type>Serialization::Format</type>
+          <declname>format</declname>
+          <defval>Serialization::Format::FULL</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="datatypes/muadata/muadata.hpp" line="62" column="8" bodyfile="datatypes/muadata/muadata.cpp" bodystart="79" bodyend="91"/>
+      </memberdef>
+      <memberdef kind="function" id="classnsMUAType_1_1Data_1a8c8de2616e3c624cf12d36a975575cd0" prot="public" static="no" const="no" explicit="no" inline="no" final="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void Data::SerializeFlatBuffer</definition>
+        <argsstring>(flexbuffers::Builder &amp;flex_builder) final</argsstring>
+        <name>SerializeFlatBuffer</name>
+        <param>
+          <type>flexbuffers::Builder &amp;</type>
+          <declname>flex_builder</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="datatypes/muadata/muadata.hpp" line="66" column="8" bodyfile="datatypes/muadata/muadata.cpp" bodystart="93" bodyend="99"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="classnsMUAType_1_1Data_1ac156e575d85d6314c6aa493a166f70a8" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>const std::string</type>
+        <definition>static const std::string nsMUAType::Data::static_datatype</definition>
+        <argsstring>()</argsstring>
+        <name>static_datatype</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="datatypes/muadata/muadata.hpp" line="40" column="28" bodyfile="datatypes/muadata/muadata.hpp" bodystart="40" bodyend="40"/>
+      </memberdef>
+      <memberdef kind="function" id="classnsMUAType_1_1Data_1a2af97f657938d0076a5e5ee1c11a0ff0" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>const std::string</type>
+        <definition>static const std::string nsMUAType::Data::static_dataname</definition>
+        <argsstring>()</argsstring>
+        <name>static_dataname</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="datatypes/muadata/muadata.hpp" line="41" column="28" bodyfile="datatypes/muadata/muadata.hpp" bodystart="41" bodyend="41"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="1">
+        <label>nsMUAType::Data</label>
+        <link refid="classnsMUAType_1_1Data"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>IData&lt; Data, ParentType &gt;</label>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="1">
+        <label>nsMUAType::Data</label>
+        <link refid="classnsMUAType_1_1Data"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>IData&lt; Data, ParentType &gt;</label>
+      </node>
+    </collaborationgraph>
+    <location file="datatypes/muadata/muadata.hpp" line="34" column="25" bodyfile="datatypes/muadata/muadata.hpp" bodystart="34" bodyend="71"/>
+    <listofallmembers>
+      <member refid="classnsMUAType_1_1Data_1a4da4c8ebb5c10f2bedd4810ad850df50" prot="public" virt="non-virtual"><scope>nsMUAType::Data</scope><name>BaseClass</name></member>
+      <member refid="classnsMUAType_1_1Data_1a52f11038514bae0a6f0988d202f554f5" prot="public" virt="non-virtual"><scope>nsMUAType::Data</scope><name>bin_size</name></member>
+      <member refid="classnsMUAType_1_1Data_1aeb7b413b2e928c4c7fbb64dc009931b2" prot="protected" virt="non-virtual"><scope>nsMUAType::Data</scope><name>bin_size_</name></member>
+      <member refid="classnsMUAType_1_1Data_1aec282fa19d2c2595fb28e3ee90edf15b" prot="public" virt="non-virtual"><scope>nsMUAType::Data</scope><name>ClearData</name></member>
+      <member refid="classnsMUAType_1_1Data_1a0bfbc25d373e64547cf2f24ab9e2466a" prot="public" virt="non-virtual"><scope>nsMUAType::Data</scope><name>Data</name></member>
+      <member refid="classnsMUAType_1_1Data_1a061524fdcea44270b3357b6afafda564" prot="public" virt="non-virtual"><scope>nsMUAType::Data</scope><name>Data</name></member>
+      <member refid="classnsMUAType_1_1Data_1a209e65547ea444402eb4b89eae2be930" prot="public" virt="non-virtual"><scope>nsMUAType::Data</scope><name>mua</name></member>
+      <member refid="classnsMUAType_1_1Data_1a73d5aef7cbf2b5a5eb13765fddc3564c" prot="public" virt="non-virtual"><scope>nsMUAType::Data</scope><name>n_spikes</name></member>
+      <member refid="classnsMUAType_1_1Data_1afd0b4e77bb2a323e0c307a7d0e1c2358" prot="protected" virt="non-virtual"><scope>nsMUAType::Data</scope><name>n_spikes_</name></member>
+      <member refid="classnsMUAType_1_1Data_1aa87a0c28047f76e4c9575e1a2e038273" prot="public" virt="non-virtual"><scope>nsMUAType::Data</scope><name>parameters</name></member>
+      <member refid="classnsMUAType_1_1Data_1a7d72a40f1a43348107743b0e6e3f7959" prot="public" virt="non-virtual"><scope>nsMUAType::Data</scope><name>SerializeBinary</name></member>
+      <member refid="classnsMUAType_1_1Data_1a8c8de2616e3c624cf12d36a975575cd0" prot="public" virt="non-virtual"><scope>nsMUAType::Data</scope><name>SerializeFlatBuffer</name></member>
+      <member refid="classnsMUAType_1_1Data_1a236099006f390c3495ea9953ef4d8318" prot="public" virt="non-virtual"><scope>nsMUAType::Data</scope><name>SerializeYAML</name></member>
+      <member refid="classnsMUAType_1_1Data_1a7bcb6611d8ba365fb4d4c7973d3445c0" prot="public" virt="non-virtual"><scope>nsMUAType::Data</scope><name>set_bin_size</name></member>
+      <member refid="classnsMUAType_1_1Data_1a14295722b63ed54435dafc7d0967b496" prot="public" virt="non-virtual"><scope>nsMUAType::Data</scope><name>set_n_spikes</name></member>
+      <member refid="classnsMUAType_1_1Data_1a2af97f657938d0076a5e5ee1c11a0ff0" prot="public" virt="non-virtual"><scope>nsMUAType::Data</scope><name>static_dataname</name></member>
+      <member refid="classnsMUAType_1_1Data_1ac156e575d85d6314c6aa493a166f70a8" prot="public" virt="non-virtual"><scope>nsMUAType::Data</scope><name>static_datatype</name></member>
+      <member refid="classnsMUAType_1_1Data_1aacfde047be4e8d68a04015320cb777b6" prot="public" virt="non-virtual"><scope>nsMUAType::Data</scope><name>YAMLDescription</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

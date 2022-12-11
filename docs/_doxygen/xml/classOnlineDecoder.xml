@@ -1,0 +1,258 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="classOnlineDecoder" kind="class" language="C++" prot="public">
+    <compoundname>OnlineDecoder</compoundname>
+    <basecompoundref prot="public" virt="non-virtual">IProcessor</basecompoundref>
+      <sectiondef kind="protected-attrib">
+      <memberdef kind="variable" id="classOnlineDecoder_1afd843604602e13f91b843871edf1260c" prot="protected" static="no" mutable="no">
+        <type>FollowerState&lt; std::shared_ptr&lt; Decoder &gt; * &gt; *</type>
+        <definition>FollowerState&lt;std::shared_ptr&lt;Decoder&gt;*&gt;* OnlineDecoder::shared_decoder_</definition>
+        <argsstring></argsstring>
+        <name>shared_decoder_</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/onlinedecoder/onlinedecoder.hpp" line="38" column="19" bodyfile="processors/onlinedecoder/onlinedecoder.hpp" bodystart="38" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classOnlineDecoder_1aed0baf3e3690dd0ee436c81458a2e100" prot="protected" static="no" mutable="no">
+        <type>FollowerState&lt; bool &gt; *</type>
+        <definition>FollowerState&lt;bool&gt;* OnlineDecoder::to_decode_</definition>
+        <argsstring></argsstring>
+        <name>to_decode_</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/onlinedecoder/onlinedecoder.hpp" line="39" column="19" bodyfile="processors/onlinedecoder/onlinedecoder.hpp" bodystart="39" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classOnlineDecoder_1a645ada82b5fb301a7f23b0a8d5d46dc0" prot="protected" static="no" mutable="no">
+        <type>unsigned int</type>
+        <definition>unsigned int OnlineDecoder::slot_</definition>
+        <argsstring></argsstring>
+        <name>slot_</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/onlinedecoder/onlinedecoder.hpp" line="40" column="18" bodyfile="processors/onlinedecoder/onlinedecoder.hpp" bodystart="40" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classOnlineDecoder_1a33751807390f5911de9328eaf6b55d1a" prot="protected" static="no" mutable="no">
+        <type>SlotType</type>
+        <definition>SlotType OnlineDecoder::nslots_</definition>
+        <argsstring></argsstring>
+        <name>nslots_</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/onlinedecoder/onlinedecoder.hpp" line="41" column="14" bodyfile="processors/onlinedecoder/onlinedecoder.hpp" bodystart="41" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classOnlineDecoder_1a39e81626028b22f53ff71582585bdb35" prot="protected" static="no" mutable="no">
+        <type>const int</type>
+        <definition>const int OnlineDecoder::MAX_NCHANNELS</definition>
+        <argsstring></argsstring>
+        <name>MAX_NCHANNELS</name>
+        <initializer>= 385</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/onlinedecoder/onlinedecoder.hpp" line="42" column="15" bodyfile="processors/onlinedecoder/onlinedecoder.hpp" bodystart="42" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classOnlineDecoder_1a060b706e1ef4c9b1db7ba01e80ce6c3b" prot="protected" static="no" mutable="no">
+        <type>size_t</type>
+        <definition>size_t OnlineDecoder::buffer_packet_size_</definition>
+        <argsstring></argsstring>
+        <name>buffer_packet_size_</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/onlinedecoder/onlinedecoder.hpp" line="43" column="12" bodyfile="processors/onlinedecoder/onlinedecoder.hpp" bodystart="43" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classOnlineDecoder_1a4ed9ed169b0381b4b5b3a39c63562f7f" prot="protected" static="no" mutable="no">
+        <type>std::vector&lt; std::vector&lt; double &gt; &gt;</type>
+        <definition>std::vector&lt;std::vector&lt;double&gt; &gt; OnlineDecoder::events_</definition>
+        <argsstring></argsstring>
+        <name>events_</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/onlinedecoder/onlinedecoder.hpp" line="44" column="17" bodyfile="processors/onlinedecoder/onlinedecoder.hpp" bodystart="44" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classOnlineDecoder_1a575cae35759d0407499203d9bb97c7bd" prot="protected" static="no" mutable="no">
+        <type>PortIn&lt; ColumnsType&lt; double &gt; &gt; *</type>
+        <definition>PortIn&lt;ColumnsType&lt;double&gt; &gt;* OnlineDecoder::data_in_port_</definition>
+        <argsstring></argsstring>
+        <name>data_in_port_</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/onlinedecoder/onlinedecoder.hpp" line="47" column="12" bodyfile="processors/onlinedecoder/onlinedecoder.hpp" bodystart="47" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classOnlineDecoder_1ab23a62e96d270d52e403e9deb2f434c8" prot="protected" static="no" mutable="no">
+        <type>PortOut&lt; ColumnsType&lt; double &gt; &gt; *</type>
+        <definition>PortOut&lt;ColumnsType&lt;double&gt; &gt;* OnlineDecoder::data_out_port_</definition>
+        <argsstring></argsstring>
+        <name>data_out_port_</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/onlinedecoder/onlinedecoder.hpp" line="48" column="13" bodyfile="processors/onlinedecoder/onlinedecoder.hpp" bodystart="48" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classOnlineDecoder_1aee77c3634ee35503a7f31604265398c2" prot="protected" static="no" mutable="no">
+        <type>options::Bool</type>
+        <definition>options::Bool OnlineDecoder::normalize_</definition>
+        <argsstring></argsstring>
+        <name>normalize_</name>
+        <initializer>{true}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/onlinedecoder/onlinedecoder.hpp" line="51" column="19" bodyfile="processors/onlinedecoder/onlinedecoder.hpp" bodystart="51" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classOnlineDecoder_1a4df05f4518bf8817bdf1099aea22b579" prot="protected" static="no" mutable="no">
+        <type>options::Measurement&lt; double, false &gt;</type>
+        <definition>options::Measurement&lt;double, false&gt; OnlineDecoder::delta_t_</definition>
+        <argsstring></argsstring>
+        <name>delta_t_</name>
+        <initializer>{
+        0.02, &quot;second&quot;, options::positive&lt;double&gt;()}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/onlinedecoder/onlinedecoder.hpp" line="52" column="26" bodyfile="processors/onlinedecoder/onlinedecoder.hpp" bodystart="52" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="public-func">
+      <memberdef kind="function" id="classOnlineDecoder_1ab0c6f148b7ca5e1420efbd0b8d1f78a1" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>OnlineDecoder::OnlineDecoder</definition>
+        <argsstring>()</argsstring>
+        <name>OnlineDecoder</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/onlinedecoder/onlinedecoder.hpp" line="31" column="5" bodyfile="processors/onlinedecoder/onlinedecoder.cpp" bodystart="22" bodyend="25"/>
+      </memberdef>
+      <memberdef kind="function" id="classOnlineDecoder_1a5a08187387cfacd403bbe9e3e51f4c5a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void OnlineDecoder::CreatePorts</definition>
+        <argsstring>() override</argsstring>
+        <name>CreatePorts</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/onlinedecoder/onlinedecoder.hpp" line="32" column="10" bodyfile="processors/onlinedecoder/onlinedecoder.cpp" bodystart="27" bodyend="39"/>
+      </memberdef>
+      <memberdef kind="function" id="classOnlineDecoder_1ab0a8fac308d10cfe05f09857d67bd6af" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void OnlineDecoder::CompleteStreamInfo</definition>
+        <argsstring>() override</argsstring>
+        <name>CompleteStreamInfo</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/onlinedecoder/onlinedecoder.hpp" line="33" column="10" bodyfile="processors/onlinedecoder/onlinedecoder.cpp" bodystart="41" bodyend="49"/>
+      </memberdef>
+      <memberdef kind="function" id="classOnlineDecoder_1a37d1fc65833e313591100574f430b946" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void OnlineDecoder::Process</definition>
+        <argsstring>(ProcessingContext &amp;context) override</argsstring>
+        <name>Process</name>
+        <param>
+          <type>ProcessingContext &amp;</type>
+          <declname>context</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/onlinedecoder/onlinedecoder.hpp" line="34" column="10" bodyfile="processors/onlinedecoder/onlinedecoder.cpp" bodystart="51" bodyend="96"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="1">
+        <label>OnlineDecoder</label>
+        <link refid="classOnlineDecoder"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>IProcessor</label>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="1">
+        <label>OnlineDecoder</label>
+        <link refid="classOnlineDecoder"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>IProcessor</label>
+      </node>
+    </collaborationgraph>
+    <location file="processors/onlinedecoder/onlinedecoder.hpp" line="26" column="38" bodyfile="processors/onlinedecoder/onlinedecoder.hpp" bodystart="26" bodyend="54"/>
+    <listofallmembers>
+      <member refid="classOnlineDecoder_1a060b706e1ef4c9b1db7ba01e80ce6c3b" prot="protected" virt="non-virtual"><scope>OnlineDecoder</scope><name>buffer_packet_size_</name></member>
+      <member refid="classOnlineDecoder_1ab0a8fac308d10cfe05f09857d67bd6af" prot="public" virt="non-virtual"><scope>OnlineDecoder</scope><name>CompleteStreamInfo</name></member>
+      <member refid="classOnlineDecoder_1a5a08187387cfacd403bbe9e3e51f4c5a" prot="public" virt="non-virtual"><scope>OnlineDecoder</scope><name>CreatePorts</name></member>
+      <member refid="classOnlineDecoder_1a575cae35759d0407499203d9bb97c7bd" prot="protected" virt="non-virtual"><scope>OnlineDecoder</scope><name>data_in_port_</name></member>
+      <member refid="classOnlineDecoder_1ab23a62e96d270d52e403e9deb2f434c8" prot="protected" virt="non-virtual"><scope>OnlineDecoder</scope><name>data_out_port_</name></member>
+      <member refid="classOnlineDecoder_1a4df05f4518bf8817bdf1099aea22b579" prot="protected" virt="non-virtual"><scope>OnlineDecoder</scope><name>delta_t_</name></member>
+      <member refid="classOnlineDecoder_1a4ed9ed169b0381b4b5b3a39c63562f7f" prot="protected" virt="non-virtual"><scope>OnlineDecoder</scope><name>events_</name></member>
+      <member refid="classOnlineDecoder_1a39e81626028b22f53ff71582585bdb35" prot="protected" virt="non-virtual"><scope>OnlineDecoder</scope><name>MAX_NCHANNELS</name></member>
+      <member refid="classOnlineDecoder_1aee77c3634ee35503a7f31604265398c2" prot="protected" virt="non-virtual"><scope>OnlineDecoder</scope><name>normalize_</name></member>
+      <member refid="classOnlineDecoder_1a33751807390f5911de9328eaf6b55d1a" prot="protected" virt="non-virtual"><scope>OnlineDecoder</scope><name>nslots_</name></member>
+      <member refid="classOnlineDecoder_1ab0c6f148b7ca5e1420efbd0b8d1f78a1" prot="public" virt="non-virtual"><scope>OnlineDecoder</scope><name>OnlineDecoder</name></member>
+      <member refid="classOnlineDecoder_1a37d1fc65833e313591100574f430b946" prot="public" virt="non-virtual"><scope>OnlineDecoder</scope><name>Process</name></member>
+      <member refid="classOnlineDecoder_1afd843604602e13f91b843871edf1260c" prot="protected" virt="non-virtual"><scope>OnlineDecoder</scope><name>shared_decoder_</name></member>
+      <member refid="classOnlineDecoder_1a645ada82b5fb301a7f23b0a8d5d46dc0" prot="protected" virt="non-virtual"><scope>OnlineDecoder</scope><name>slot_</name></member>
+      <member refid="classOnlineDecoder_1aed0baf3e3690dd0ee436c81458a2e100" prot="protected" virt="non-virtual"><scope>OnlineDecoder</scope><name>to_decode_</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

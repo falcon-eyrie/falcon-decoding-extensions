@@ -1,0 +1,85 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="structnlx_1_1ErrorNLXVT" kind="struct" language="C++" prot="public">
+    <compoundname>nlx::ErrorNLXVT</compoundname>
+      <sectiondef kind="public-type">
+      <memberdef kind="enum" id="structnlx_1_1ErrorNLXVT_1a6d8237808244bd123037c3311543bcae" prot="public" static="no" strong="no">
+        <type></type>
+        <name>Code</name>
+        <enumvalue id="structnlx_1_1ErrorNLXVT_1a6d8237808244bd123037c3311543bcaea562d5df1a212eee24a2be8ebcfc4f37e" prot="public">
+          <name>UNKNOWN</name>
+          <initializer>= -1</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structnlx_1_1ErrorNLXVT_1a6d8237808244bd123037c3311543bcaea756c23f8cb68057c5530e337f6dc9cbb" prot="public">
+          <name>NO_ERROR</name>
+          <initializer>= 0</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structnlx_1_1ErrorNLXVT_1a6d8237808244bd123037c3311543bcaeaa0ab70953b5075c38d27ab8635db5935" prot="public">
+          <name>SWSTX</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structnlx_1_1ErrorNLXVT_1a6d8237808244bd123037c3311543bcaea4d34e5ce50ee3dfc22da453df10a8986" prot="public">
+          <name>SWID</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structnlx_1_1ErrorNLXVT_1a6d8237808244bd123037c3311543bcaeaeca0027a0043badfd6aac163aa8ef5de" prot="public">
+          <name>SWDATA_SIZE</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structnlx_1_1ErrorNLXVT_1a6d8237808244bd123037c3311543bcaea75d7578a70aac33334e226ec2ab2fc2f" prot="public">
+          <name>NEGATIVE_COORDINATE</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structnlx_1_1ErrorNLXVT_1a6d8237808244bd123037c3311543bcaea3b8f049aef288a1537aed2e05bc9fad5" prot="public">
+          <name>OUT_OF_RESOLUTION</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/neuralynx/nlx.hpp" line="123" column="12" bodyfile="lib/neuralynx/nlx.hpp" bodystart="123" bodyend="131"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="lib/neuralynx/nlx.hpp" line="122" column="17" bodyfile="lib/neuralynx/nlx.hpp" bodystart="122" bodyend="132"/>
+    <listofallmembers>
+      <member refid="structnlx_1_1ErrorNLXVT_1a6d8237808244bd123037c3311543bcae" prot="public" virt="non-virtual"><scope>nlx::ErrorNLXVT</scope><name>Code</name></member>
+      <member refid="structnlx_1_1ErrorNLXVT_1a6d8237808244bd123037c3311543bcaea75d7578a70aac33334e226ec2ab2fc2f" prot="public" virt="non-virtual"><scope>nlx::ErrorNLXVT</scope><name>NEGATIVE_COORDINATE</name></member>
+      <member refid="structnlx_1_1ErrorNLXVT_1a6d8237808244bd123037c3311543bcaea756c23f8cb68057c5530e337f6dc9cbb" prot="public" virt="non-virtual"><scope>nlx::ErrorNLXVT</scope><name>NO_ERROR</name></member>
+      <member refid="structnlx_1_1ErrorNLXVT_1a6d8237808244bd123037c3311543bcaea3b8f049aef288a1537aed2e05bc9fad5" prot="public" virt="non-virtual"><scope>nlx::ErrorNLXVT</scope><name>OUT_OF_RESOLUTION</name></member>
+      <member refid="structnlx_1_1ErrorNLXVT_1a6d8237808244bd123037c3311543bcaeaeca0027a0043badfd6aac163aa8ef5de" prot="public" virt="non-virtual"><scope>nlx::ErrorNLXVT</scope><name>SWDATA_SIZE</name></member>
+      <member refid="structnlx_1_1ErrorNLXVT_1a6d8237808244bd123037c3311543bcaea4d34e5ce50ee3dfc22da453df10a8986" prot="public" virt="non-virtual"><scope>nlx::ErrorNLXVT</scope><name>SWID</name></member>
+      <member refid="structnlx_1_1ErrorNLXVT_1a6d8237808244bd123037c3311543bcaeaa0ab70953b5075c38d27ab8635db5935" prot="public" virt="non-virtual"><scope>nlx::ErrorNLXVT</scope><name>SWSTX</name></member>
+      <member refid="structnlx_1_1ErrorNLXVT_1a6d8237808244bd123037c3311543bcaea562d5df1a212eee24a2be8ebcfc4f37e" prot="public" virt="non-virtual"><scope>nlx::ErrorNLXVT</scope><name>UNKNOWN</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

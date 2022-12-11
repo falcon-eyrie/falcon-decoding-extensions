@@ -1,0 +1,111 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="structnsMultiChannel_1_1Parameters" kind="struct" language="C++" prot="public">
+    <compoundname>nsMultiChannel::Parameters</compoundname>
+    <basecompoundref prot="public" virt="non-virtual">Parameters</basecompoundref>
+      <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structnsMultiChannel_1_1Parameters_1a9b67f5b19d7cbd28bef253e6a4ca84a2" prot="public" static="no" mutable="no">
+        <type>size_t</type>
+        <definition>size_t nsMultiChannel::Parameters::nchannels</definition>
+        <argsstring></argsstring>
+        <name>nchannels</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="datatypes/multichanneldata/multichanneldata.hpp" line="44" column="10" bodyfile="datatypes/multichanneldata/multichanneldata.hpp" bodystart="44" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structnsMultiChannel_1_1Parameters_1ace3c8550f69bc3ec2d87cce6e9f94219" prot="public" static="no" mutable="no">
+        <type>size_t</type>
+        <definition>size_t nsMultiChannel::Parameters::nsamples</definition>
+        <argsstring></argsstring>
+        <name>nsamples</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="datatypes/multichanneldata/multichanneldata.hpp" line="45" column="10" bodyfile="datatypes/multichanneldata/multichanneldata.hpp" bodystart="45" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structnsMultiChannel_1_1Parameters_1a1efefbd5651e0c83fa7de7d2223010d5" prot="public" static="no" mutable="no">
+        <type>double</type>
+        <definition>double nsMultiChannel::Parameters::sample_rate</definition>
+        <argsstring></argsstring>
+        <name>sample_rate</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="datatypes/multichanneldata/multichanneldata.hpp" line="46" column="10" bodyfile="datatypes/multichanneldata/multichanneldata.hpp" bodystart="46" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="public-func">
+      <memberdef kind="function" id="structnsMultiChannel_1_1Parameters_1a07279a18b2fcc81869ed9c5f87e86812" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>nsMultiChannel::Parameters::Parameters</definition>
+        <argsstring>(size_t nchan=0, size_t nsamp=0, double rate=1.0)</argsstring>
+        <name>Parameters</name>
+        <param>
+          <type>size_t</type>
+          <declname>nchan</declname>
+          <defval>0</defval>
+        </param>
+        <param>
+          <type>size_t</type>
+          <declname>nsamp</declname>
+          <defval>0</defval>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>rate</declname>
+          <defval>1.0</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="datatypes/multichanneldata/multichanneldata.hpp" line="40" column="3" bodyfile="datatypes/multichanneldata/multichanneldata.hpp" bodystart="40" bodyend="42"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="1">
+        <label>nsMultiChannel::Parameters</label>
+        <link refid="structnsMultiChannel_1_1Parameters"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>Parameters</label>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="1">
+        <label>nsMultiChannel::Parameters</label>
+        <link refid="structnsMultiChannel_1_1Parameters"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>Parameters</label>
+      </node>
+    </collaborationgraph>
+    <location file="datatypes/multichanneldata/multichanneldata.hpp" line="39" column="34" bodyfile="datatypes/multichanneldata/multichanneldata.hpp" bodystart="39" bodyend="47"/>
+    <listofallmembers>
+      <member refid="structnsMultiChannel_1_1Parameters_1a9b67f5b19d7cbd28bef253e6a4ca84a2" prot="public" virt="non-virtual"><scope>nsMultiChannel::Parameters</scope><name>nchannels</name></member>
+      <member refid="structnsMultiChannel_1_1Parameters_1ace3c8550f69bc3ec2d87cce6e9f94219" prot="public" virt="non-virtual"><scope>nsMultiChannel::Parameters</scope><name>nsamples</name></member>
+      <member refid="structnsMultiChannel_1_1Parameters_1a07279a18b2fcc81869ed9c5f87e86812" prot="public" virt="non-virtual"><scope>nsMultiChannel::Parameters</scope><name>Parameters</name></member>
+      <member refid="structnsMultiChannel_1_1Parameters_1a1efefbd5651e0c83fa7de7d2223010d5" prot="public" virt="non-virtual"><scope>nsMultiChannel::Parameters</scope><name>sample_rate</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

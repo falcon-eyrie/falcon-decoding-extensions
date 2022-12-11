@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="dir_edbe85839b1be1d6fcc0cf54dba06d45" kind="dir">
+    <compoundname>processors/onlinedecoder</compoundname>
+    <innerfile refid="onlinedecoder_8cpp">onlinedecoder.cpp</innerfile>
+    <innerfile refid="onlinedecoder_8hpp">onlinedecoder.hpp</innerfile>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="processors/onlinedecoder/"/>
+  </compounddef>
+</doxygen>

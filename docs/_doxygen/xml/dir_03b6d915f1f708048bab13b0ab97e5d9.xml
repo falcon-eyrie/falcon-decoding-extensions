@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="dir_03b6d915f1f708048bab13b0ab97e5d9" kind="dir">
+    <compoundname>lib/neuralynx</compoundname>
+    <innerfile refid="nlx_8cpp">nlx.cpp</innerfile>
+    <innerfile refid="nlx_8hpp">nlx.hpp</innerfile>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="lib/neuralynx/"/>
+  </compounddef>
+</doxygen>

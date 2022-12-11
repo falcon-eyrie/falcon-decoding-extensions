@@ -1,0 +1,106 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="classScalarType" kind="class" language="C++" prot="public">
+    <compoundname>ScalarType</compoundname>
+    <templateparamlist>
+      <param>
+        <type>class TYPE</type>
+      </param>
+    </templateparamlist>
+      <sectiondef kind="public-type">
+      <memberdef kind="typedef" id="classScalarType_1a91e5390be7537548d64641fa5757e344" prot="public" static="no">
+        <type>nsScalarType::Base</type>
+        <definition>using ScalarType&lt; TYPE &gt;::Base =  nsScalarType::Base</definition>
+        <argsstring></argsstring>
+        <name>Base</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="datatypes/scalardata/scalardata.hpp" line="105" column="3" bodyfile="datatypes/scalardata/scalardata.hpp" bodystart="105" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classScalarType_1a4744507e773454f3c68a7290939376bd" prot="public" static="no">
+        <type><ref refid="structnsScalarType_1_1Parameters" kindref="compound">nsScalarType::Parameters</ref>&lt; TYPE &gt;</type>
+        <definition>using ScalarType&lt; TYPE &gt;::Parameters =  nsScalarType::Parameters&lt;TYPE&gt;</definition>
+        <argsstring></argsstring>
+        <name>Parameters</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="datatypes/scalardata/scalardata.hpp" line="106" column="3" bodyfile="datatypes/scalardata/scalardata.hpp" bodystart="106" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classScalarType_1a4d7198230e57ced07ff033917aca8502" prot="public" static="no">
+        <type><ref refid="classnsScalarType_1_1Capabilities" kindref="compound">nsScalarType::Capabilities</ref></type>
+        <definition>using ScalarType&lt; TYPE &gt;::Capabilities =  nsScalarType::Capabilities</definition>
+        <argsstring></argsstring>
+        <name>Capabilities</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="datatypes/scalardata/scalardata.hpp" line="107" column="3" bodyfile="datatypes/scalardata/scalardata.hpp" bodystart="107" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classScalarType_1a32643bb404c6c58a0757770977640a38" prot="public" static="no">
+        <type><ref refid="classnsScalarType_1_1Data" kindref="compound">nsScalarType::Data</ref>&lt; TYPE &gt;</type>
+        <definition>using ScalarType&lt; TYPE &gt;::Data =  nsScalarType::Data&lt;TYPE&gt;</definition>
+        <argsstring></argsstring>
+        <name>Data</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="datatypes/scalardata/scalardata.hpp" line="108" column="3" bodyfile="datatypes/scalardata/scalardata.hpp" bodystart="108" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="classScalarType_1af7da9244c15f1fab9cb767539e6e58ae" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>const std::string</type>
+        <definition>static const std::string ScalarType&lt; TYPE &gt;::datatype</definition>
+        <argsstring>()</argsstring>
+        <name>datatype</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="datatypes/scalardata/scalardata.hpp" line="102" column="28" bodyfile="datatypes/scalardata/scalardata.hpp" bodystart="102" bodyend="102"/>
+      </memberdef>
+      <memberdef kind="function" id="classScalarType_1aa21394df07d5fb18397e27e494b32869" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>const std::string</type>
+        <definition>static const std::string ScalarType&lt; TYPE &gt;::dataname</definition>
+        <argsstring>()</argsstring>
+        <name>dataname</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="datatypes/scalardata/scalardata.hpp" line="103" column="28" bodyfile="datatypes/scalardata/scalardata.hpp" bodystart="103" bodyend="103"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="datatypes/scalardata/scalardata.hpp" line="100" column="29" bodyfile="datatypes/scalardata/scalardata.hpp" bodystart="100" bodyend="109"/>
+    <listofallmembers>
+      <member refid="classScalarType_1a91e5390be7537548d64641fa5757e344" prot="public" virt="non-virtual"><scope>ScalarType</scope><name>Base</name></member>
+      <member refid="classScalarType_1a4d7198230e57ced07ff033917aca8502" prot="public" virt="non-virtual"><scope>ScalarType</scope><name>Capabilities</name></member>
+      <member refid="classScalarType_1a32643bb404c6c58a0757770977640a38" prot="public" virt="non-virtual"><scope>ScalarType</scope><name>Data</name></member>
+      <member refid="classScalarType_1aa21394df07d5fb18397e27e494b32869" prot="public" virt="non-virtual"><scope>ScalarType</scope><name>dataname</name></member>
+      <member refid="classScalarType_1af7da9244c15f1fab9cb767539e6e58ae" prot="public" virt="non-virtual"><scope>ScalarType</scope><name>datatype</name></member>
+      <member refid="classScalarType_1a4744507e773454f3c68a7290939376bd" prot="public" virt="non-virtual"><scope>ScalarType</scope><name>Parameters</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

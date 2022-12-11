@@ -1,0 +1,68 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="namespacedsp_1_1filter" kind="namespace" language="C++">
+    <compoundname>dsp::filter</compoundname>
+    <innerclass refid="classdsp_1_1filter_1_1BiquadFilter" prot="public">dsp::filter::BiquadFilter</innerclass>
+    <innerclass refid="classdsp_1_1filter_1_1FirFilter" prot="public">dsp::filter::FirFilter</innerclass>
+    <innerclass refid="classdsp_1_1filter_1_1IFilter" prot="public">dsp::filter::IFilter</innerclass>
+    <innerclass refid="classdsp_1_1filter_1_1SlopeFilter" prot="public">dsp::filter::SlopeFilter</innerclass>
+      <sectiondef kind="func">
+      <memberdef kind="function" id="filter_8hpp_1ab28353ce014fbbe6d2eb6e0c8c1f04d8" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>std::map&lt; std::string, std::string &gt;</type>
+        <definition>std::map&lt; std::string, std::string &gt; dsp::filter::parse_file_header</definition>
+        <argsstring>(std::istream &amp;stream)</argsstring>
+        <name>parse_file_header</name>
+        <param>
+          <type>std::istream &amp;</type>
+          <declname>stream</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/dsp/filter.hpp" line="254" column="10" bodyfile="lib/dsp/filter.cpp" bodystart="61" bodyend="107" declfile="lib/dsp/filter.hpp" declline="254" declcolumn="10"/>
+      </memberdef>
+      <memberdef kind="function" id="filter_8hpp_1a49e8dec5a2d3c38778c84ad5d1da361a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classdsp_1_1filter_1_1IFilter" kindref="compound">IFilter</ref> *</type>
+        <definition>IFilter * dsp::filter::construct_from_file</definition>
+        <argsstring>(std::string file)</argsstring>
+        <name>construct_from_file</name>
+        <param>
+          <type>std::string</type>
+          <declname>file</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/dsp/filter.hpp" line="255" column="9" bodyfile="lib/dsp/filter.cpp" bodystart="109" bodyend="139" declfile="lib/dsp/filter.hpp" declline="255" declcolumn="9"/>
+      </memberdef>
+      <memberdef kind="function" id="filter_8hpp_1a06e7b0695251ddddd85d192919fed11d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classdsp_1_1filter_1_1IFilter" kindref="compound">IFilter</ref> *</type>
+        <definition>IFilter * dsp::filter::construct_from_yaml</definition>
+        <argsstring>(const YAML::Node &amp;node)</argsstring>
+        <name>construct_from_yaml</name>
+        <param>
+          <type>const YAML::Node &amp;</type>
+          <declname>node</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/dsp/filter.hpp" line="257" column="9" bodyfile="lib/dsp/filter.cpp" bodystart="141" bodyend="178" declfile="lib/dsp/filter.hpp" declline="257" declcolumn="9"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="lib/dsp/filter.hpp" line="40" column="16"/>
+  </compounddef>
+</doxygen>

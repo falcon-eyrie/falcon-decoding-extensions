@@ -1,0 +1,57 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="structYAML_1_1convert_3_01GapFill_01_4" kind="struct" language="C++" prot="public">
+    <compoundname>YAML::convert&lt; GapFill &gt;</compoundname>
+    <templateparamlist>
+    </templateparamlist>
+      <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="structYAML_1_1convert_3_01GapFill_01_4_1a1a51945f709151548ab6a25050267ae1" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>Node</type>
+        <definition>static Node YAML::convert&lt; GapFill &gt;::encode</definition>
+        <argsstring>(const GapFill &amp;rhs)</argsstring>
+        <name>encode</name>
+        <param>
+          <type>const GapFill &amp;</type>
+          <declname>rhs</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/nlxparser/nlxparser.hpp" line="44" column="15" bodyfile="processors/nlxparser/nlxparser.hpp" bodystart="44" bodyend="48"/>
+      </memberdef>
+      <memberdef kind="function" id="structYAML_1_1convert_3_01GapFill_01_4_1aa6d72b77c1dc5c2f114662e0b3664e41" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool YAML::convert&lt; GapFill &gt;::decode</definition>
+        <argsstring>(const Node &amp;node, GapFill &amp;rhs)</argsstring>
+        <name>decode</name>
+        <param>
+          <type>const Node &amp;</type>
+          <declname>node</declname>
+        </param>
+        <param>
+          <type>GapFill &amp;</type>
+          <declname>rhs</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/nlxparser/nlxparser.hpp" line="50" column="15" bodyfile="processors/nlxparser/nlxparser.hpp" bodystart="50" bodyend="53"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="processors/nlxparser/nlxparser.hpp" line="43" column="26" bodyfile="processors/nlxparser/nlxparser.hpp" bodystart="43" bodyend="54"/>
+    <listofallmembers>
+      <member refid="structYAML_1_1convert_3_01GapFill_01_4_1aa6d72b77c1dc5c2f114662e0b3664e41" prot="public" virt="non-virtual"><scope>YAML::convert&lt; GapFill &gt;</scope><name>decode</name></member>
+      <member refid="structYAML_1_1convert_3_01GapFill_01_4_1a1a51945f709151548ab6a25050267ae1" prot="public" virt="non-virtual"><scope>YAML::convert&lt; GapFill &gt;</scope><name>encode</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

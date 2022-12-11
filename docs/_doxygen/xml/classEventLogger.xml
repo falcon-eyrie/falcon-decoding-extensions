@@ -1,0 +1,148 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="classEventLogger" kind="class" language="C++" prot="public">
+    <compoundname>EventLogger</compoundname>
+    <basecompoundref prot="public" virt="non-virtual">IProcessor</basecompoundref>
+      <sectiondef kind="protected-attrib">
+      <memberdef kind="variable" id="classEventLogger_1a0fa7c2204adb51f46ef77cf10afb497f" prot="protected" static="no" mutable="no">
+        <type>PortIn&lt; EventType &gt; *</type>
+        <definition>PortIn&lt;EventType&gt;* EventLogger::event_port_</definition>
+        <argsstring></argsstring>
+        <name>event_port_</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/eventlogger/eventlogger.hpp" line="38" column="10" bodyfile="processors/eventlogger/eventlogger.hpp" bodystart="38" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classEventLogger_1a45fe314f4447e06d7b8f6f2fb92fc3fa" prot="protected" static="no" mutable="no">
+        <type>EventCounter</type>
+        <definition>EventCounter EventLogger::event_counter_</definition>
+        <argsstring></argsstring>
+        <name>event_counter_</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/eventlogger/eventlogger.hpp" line="39" column="16" bodyfile="processors/eventlogger/eventlogger.hpp" bodystart="39" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classEventLogger_1a130f93fc82f213503cf94ea94e561806" prot="protected" static="no" mutable="no">
+        <type>options::Value&lt; EventType::Data, false &gt;</type>
+        <definition>options::Value&lt;EventType::Data, false&gt; EventLogger::target_event_</definition>
+        <argsstring></argsstring>
+        <name>target_event_</name>
+        <initializer>{
+      DEFAULT_EVENT, options::notempty&lt;EventType::Data&gt;()}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/eventlogger/eventlogger.hpp" line="43" column="18" bodyfile="processors/eventlogger/eventlogger.hpp" bodystart="43" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="public-func">
+      <memberdef kind="function" id="classEventLogger_1a4924be89273c1fb3f7bb2e829474c251" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>EventLogger::EventLogger</definition>
+        <argsstring>()</argsstring>
+        <name>EventLogger</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/eventlogger/eventlogger.hpp" line="31" column="3" bodyfile="processors/eventlogger/eventlogger.cpp" bodystart="23" bodyend="25"/>
+      </memberdef>
+      <memberdef kind="function" id="classEventLogger_1aac546a5c5daddac679ac824d64af5578" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void EventLogger::CreatePorts</definition>
+        <argsstring>() override</argsstring>
+        <name>CreatePorts</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/eventlogger/eventlogger.hpp" line="32" column="8" bodyfile="processors/eventlogger/eventlogger.cpp" bodystart="27" bodyend="30"/>
+      </memberdef>
+      <memberdef kind="function" id="classEventLogger_1ad77b6f6c3fb43ec4aa4e78f847250219" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void EventLogger::Process</definition>
+        <argsstring>(ProcessingContext &amp;context) override</argsstring>
+        <name>Process</name>
+        <param>
+          <type>ProcessingContext &amp;</type>
+          <declname>context</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/eventlogger/eventlogger.hpp" line="33" column="8" bodyfile="processors/eventlogger/eventlogger.cpp" bodystart="32" bodyend="52"/>
+      </memberdef>
+      <memberdef kind="function" id="classEventLogger_1a900922741cdc7ead3fb6074ae1c59c86" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void EventLogger::Postprocess</definition>
+        <argsstring>(ProcessingContext &amp;context) override</argsstring>
+        <name>Postprocess</name>
+        <param>
+          <type>ProcessingContext &amp;</type>
+          <declname>context</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/eventlogger/eventlogger.hpp" line="34" column="8" bodyfile="processors/eventlogger/eventlogger.cpp" bodystart="54" bodyend="62"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="1">
+        <label>EventLogger</label>
+        <link refid="classEventLogger"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>IProcessor</label>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="1">
+        <label>EventLogger</label>
+        <link refid="classEventLogger"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>IProcessor</label>
+      </node>
+    </collaborationgraph>
+    <location file="processors/eventlogger/eventlogger.hpp" line="28" column="36" bodyfile="processors/eventlogger/eventlogger.hpp" bodystart="28" bodyend="45"/>
+    <listofallmembers>
+      <member refid="classEventLogger_1aac546a5c5daddac679ac824d64af5578" prot="public" virt="non-virtual"><scope>EventLogger</scope><name>CreatePorts</name></member>
+      <member refid="classEventLogger_1a45fe314f4447e06d7b8f6f2fb92fc3fa" prot="protected" virt="non-virtual"><scope>EventLogger</scope><name>event_counter_</name></member>
+      <member refid="classEventLogger_1a0fa7c2204adb51f46ef77cf10afb497f" prot="protected" virt="non-virtual"><scope>EventLogger</scope><name>event_port_</name></member>
+      <member refid="classEventLogger_1a4924be89273c1fb3f7bb2e829474c251" prot="public" virt="non-virtual"><scope>EventLogger</scope><name>EventLogger</name></member>
+      <member refid="classEventLogger_1a900922741cdc7ead3fb6074ae1c59c86" prot="public" virt="non-virtual"><scope>EventLogger</scope><name>Postprocess</name></member>
+      <member refid="classEventLogger_1ad77b6f6c3fb43ec4aa4e78f847250219" prot="public" virt="non-virtual"><scope>EventLogger</scope><name>Process</name></member>
+      <member refid="classEventLogger_1a130f93fc82f213503cf94ea94e561806" prot="protected" virt="non-virtual"><scope>EventLogger</scope><name>target_event_</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

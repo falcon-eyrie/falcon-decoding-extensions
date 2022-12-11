@@ -1,0 +1,78 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="classDigitalDeviceError" kind="class" language="C++" prot="public">
+    <compoundname>DigitalDeviceError</compoundname>
+    <basecompoundref prot="public" virt="non-virtual">runtime_error</basecompoundref>
+      <sectiondef kind="public-func">
+      <memberdef kind="function" id="classDigitalDeviceError_1af2841edd0d88ee9b398320101a655435" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>DigitalDeviceError::DigitalDeviceError</definition>
+        <argsstring>(std::string msg)</argsstring>
+        <name>DigitalDeviceError</name>
+        <param>
+          <type>std::string</type>
+          <declname>msg</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/dio/dio.hpp" line="31" column="3" bodyfile="lib/dio/dio.hpp" bodystart="31" bodyend="31"/>
+      </memberdef>
+      <memberdef kind="function" id="classDigitalDeviceError_1aee9821c3db9eb7eb90f26873fd8df6f1" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>DigitalDeviceError::DigitalDeviceError</definition>
+        <argsstring>(std::string const command, std::string error)</argsstring>
+        <name>DigitalDeviceError</name>
+        <param>
+          <type>std::string const</type>
+          <declname>command</declname>
+        </param>
+        <param>
+          <type>std::string</type>
+          <declname>error</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/dio/dio.hpp" line="32" column="3" bodyfile="lib/dio/dio.hpp" bodystart="32" bodyend="34"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="2">
+        <label>std::runtime_error</label>
+      </node>
+      <node id="1">
+        <label>DigitalDeviceError</label>
+        <link refid="classDigitalDeviceError"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="2">
+        <label>std::runtime_error</label>
+      </node>
+      <node id="1">
+        <label>DigitalDeviceError</label>
+        <link refid="classDigitalDeviceError"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="lib/dio/dio.hpp" line="29" column="51" bodyfile="lib/dio/dio.hpp" bodystart="29" bodyend="35"/>
+    <listofallmembers>
+      <member refid="classDigitalDeviceError_1af2841edd0d88ee9b398320101a655435" prot="public" virt="non-virtual"><scope>DigitalDeviceError</scope><name>DigitalDeviceError</name></member>
+      <member refid="classDigitalDeviceError_1aee9821c3db9eb7eb90f26873fd8df6f1" prot="public" virt="non-virtual"><scope>DigitalDeviceError</scope><name>DigitalDeviceError</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

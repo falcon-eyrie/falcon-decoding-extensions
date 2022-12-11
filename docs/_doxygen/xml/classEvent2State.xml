@@ -1,0 +1,207 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="classEvent2State" kind="class" language="C++" prot="public">
+    <compoundname>Event2State</compoundname>
+    <basecompoundref prot="public" virt="non-virtual">IProcessor</basecompoundref>
+    <derivedcompoundref refid="classTestEvent2State" prot="public" virt="non-virtual">TestEvent2State</derivedcompoundref>
+      <sectiondef kind="protected-attrib">
+      <memberdef kind="variable" id="classEvent2State_1ac3b9a662f9443cc71897acf486fae07b" prot="protected" static="no" mutable="no">
+        <type>BroadcasterState&lt; bool &gt; *</type>
+        <definition>BroadcasterState&lt;bool&gt;* Event2State::enabled_</definition>
+        <argsstring></argsstring>
+        <name>enabled_</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/event2state/event2state.hpp" line="39" column="20" bodyfile="processors/event2state/event2state.hpp" bodystart="39" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classEvent2State_1aaf1e0f22b42de20435962749f265d709" prot="protected" static="no" mutable="no">
+        <type>PortIn&lt; EventType &gt; *</type>
+        <definition>PortIn&lt;EventType&gt;* Event2State::data_in_port_</definition>
+        <argsstring></argsstring>
+        <name>data_in_port_</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/event2state/event2state.hpp" line="54" column="10" bodyfile="processors/event2state/event2state.hpp" bodystart="54" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classEvent2State_1a063b85410ddd1cfebeb3f2b14e6d013e" prot="protected" static="no" mutable="no">
+        <type>PortOut&lt; EventType &gt; *</type>
+        <definition>PortOut&lt;EventType&gt;* Event2State::data_out_port_</definition>
+        <argsstring></argsstring>
+        <name>data_out_port_</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/event2state/event2state.hpp" line="55" column="11" bodyfile="processors/event2state/event2state.hpp" bodystart="55" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classEvent2State_1a268a67236f3e583b00fe448ed930a24a" prot="protected" static="no" mutable="no">
+        <type>EventCounter</type>
+        <definition>EventCounter Event2State::event_counter_</definition>
+        <argsstring></argsstring>
+        <name>event_counter_</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/event2state/event2state.hpp" line="59" column="16" bodyfile="processors/event2state/event2state.hpp" bodystart="59" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classEvent2State_1a54949ac847fd5939ec8423da688f2d43" prot="protected" static="no" mutable="no">
+        <type>options::Value&lt; EventType::Data, false &gt;</type>
+        <definition>options::Value&lt;EventType::Data, false&gt; Event2State::target_event_</definition>
+        <argsstring></argsstring>
+        <name>target_event_</name>
+        <initializer>{
+      DEFAULT_EVENT, options::notempty&lt;EventType::Data&gt;()}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/event2state/event2state.hpp" line="63" column="18" bodyfile="processors/event2state/event2state.hpp" bodystart="63" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="public-func">
+      <memberdef kind="function" id="classEvent2State_1abf68d36f8f7b94f0bb507045d99319ee" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>Event2State::Event2State</definition>
+        <argsstring>()</argsstring>
+        <name>Event2State</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/event2state/event2state.hpp" line="32" column="3" bodyfile="processors/event2state/event2state.cpp" bodystart="22" bodyend="24"/>
+      </memberdef>
+      <memberdef kind="function" id="classEvent2State_1ab5a30bb88d48ec4abed16e86ca1a5e5b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void Event2State::CreatePorts</definition>
+        <argsstring>() override</argsstring>
+        <name>CreatePorts</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/event2state/event2state.hpp" line="33" column="8" bodyfile="processors/event2state/event2state.cpp" bodystart="26" bodyend="37"/>
+      </memberdef>
+      <memberdef kind="function" id="classEvent2State_1a25c9abb94a689cff1b32fe846eee6619" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void Event2State::Process</definition>
+        <argsstring>(ProcessingContext &amp;context) override</argsstring>
+        <name>Process</name>
+        <param>
+          <type>ProcessingContext &amp;</type>
+          <declname>context</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/event2state/event2state.hpp" line="34" column="8" bodyfile="processors/event2state/event2state.cpp" bodystart="39" bodyend="68"/>
+      </memberdef>
+      <memberdef kind="function" id="classEvent2State_1a59d10788cb3edfc343b2563462317029" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void Event2State::Postprocess</definition>
+        <argsstring>(ProcessingContext &amp;context) override</argsstring>
+        <name>Postprocess</name>
+        <param>
+          <type>ProcessingContext &amp;</type>
+          <declname>context</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/event2state/event2state.hpp" line="35" column="8" bodyfile="processors/event2state/event2state.cpp" bodystart="70" bodyend="72"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="protected-func">
+      <memberdef kind="function" id="classEvent2State_1a20a5286b756ce5c28ffddf4b401b9d37" prot="protected" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void Event2State::log_and_reset_counters</definition>
+        <argsstring>(std::string port_name, EventCounter &amp;counter)</argsstring>
+        <name>log_and_reset_counters</name>
+        <param>
+          <type>std::string</type>
+          <declname>port_name</declname>
+        </param>
+        <param>
+          <type>EventCounter &amp;</type>
+          <declname>counter</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/event2state/event2state.hpp" line="50" column="8" bodyfile="processors/event2state/event2state.cpp" bodystart="74" bodyend="88"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="3">
+        <label>TestEvent2State</label>
+        <link refid="classTestEvent2State"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>IProcessor</label>
+      </node>
+      <node id="1">
+        <label>Event2State</label>
+        <link refid="classEvent2State"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="2">
+        <label>IProcessor</label>
+      </node>
+      <node id="1">
+        <label>Event2State</label>
+        <link refid="classEvent2State"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="processors/event2state/event2state.hpp" line="29" column="36" bodyfile="processors/event2state/event2state.hpp" bodystart="29" bodyend="65"/>
+    <listofallmembers>
+      <member refid="classEvent2State_1ab5a30bb88d48ec4abed16e86ca1a5e5b" prot="public" virt="non-virtual"><scope>Event2State</scope><name>CreatePorts</name></member>
+      <member refid="classEvent2State_1aaf1e0f22b42de20435962749f265d709" prot="protected" virt="non-virtual"><scope>Event2State</scope><name>data_in_port_</name></member>
+      <member refid="classEvent2State_1a063b85410ddd1cfebeb3f2b14e6d013e" prot="protected" virt="non-virtual"><scope>Event2State</scope><name>data_out_port_</name></member>
+      <member refid="classEvent2State_1ac3b9a662f9443cc71897acf486fae07b" prot="protected" virt="non-virtual"><scope>Event2State</scope><name>enabled_</name></member>
+      <member refid="classEvent2State_1abf68d36f8f7b94f0bb507045d99319ee" prot="public" virt="non-virtual"><scope>Event2State</scope><name>Event2State</name></member>
+      <member refid="classEvent2State_1a268a67236f3e583b00fe448ed930a24a" prot="protected" virt="non-virtual"><scope>Event2State</scope><name>event_counter_</name></member>
+      <member refid="classEvent2State_1a20a5286b756ce5c28ffddf4b401b9d37" prot="protected" virt="non-virtual"><scope>Event2State</scope><name>log_and_reset_counters</name></member>
+      <member refid="classEvent2State_1a59d10788cb3edfc343b2563462317029" prot="public" virt="non-virtual"><scope>Event2State</scope><name>Postprocess</name></member>
+      <member refid="classEvent2State_1a25c9abb94a689cff1b32fe846eee6619" prot="public" virt="non-virtual"><scope>Event2State</scope><name>Process</name></member>
+      <member refid="classEvent2State_1a54949ac847fd5939ec8423da688f2d43" prot="protected" virt="non-virtual"><scope>Event2State</scope><name>target_event_</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

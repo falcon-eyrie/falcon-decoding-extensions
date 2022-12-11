@@ -1,0 +1,125 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="namespacegram__sg" kind="namespace" language="C++">
+    <compoundname>gram_sg</compoundname>
+      <sectiondef kind="func">
+      <memberdef kind="function" id="gram__savitzky__golay_8hpp_1aba4e12437d705693b65072a9b7e2fa43" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>double</type>
+        <definition>double gram_sg::compute_gram_polynomial</definition>
+        <argsstring>(const int i, const int m, const int k, const int s)</argsstring>
+        <name>compute_gram_polynomial</name>
+        <param>
+          <type>const int</type>
+          <declname>i</declname>
+        </param>
+        <param>
+          <type>const int</type>
+          <declname>m</declname>
+        </param>
+        <param>
+          <type>const int</type>
+          <declname>k</declname>
+        </param>
+        <param>
+          <type>const int</type>
+          <declname>s</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/dsp/gram_savitzky_golay.hpp" line="41" column="15" bodyfile="lib/dsp/gram_savitzky_golay.hpp" bodystart="41" bodyend="54"/>
+      </memberdef>
+      <memberdef kind="function" id="gram__savitzky__golay_8hpp_1a364a8e000b1bf2e13aaef4c86c12f122" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>double</type>
+        <definition>double gram_sg::compute_generalized_factorial</definition>
+        <argsstring>(const int a, const int b)</argsstring>
+        <name>compute_generalized_factorial</name>
+        <param>
+          <type>const int</type>
+          <declname>a</declname>
+        </param>
+        <param>
+          <type>const int</type>
+          <declname>b</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/dsp/gram_savitzky_golay.hpp" line="57" column="15" bodyfile="lib/dsp/gram_savitzky_golay.hpp" bodystart="57" bodyend="65"/>
+      </memberdef>
+      <memberdef kind="function" id="gram__savitzky__golay_8hpp_1a6d64e8c16981d3d68ab4188f515a1ab9" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>double</type>
+        <definition>double gram_sg::compute_weight</definition>
+        <argsstring>(const int i, const int t, const int m, const int n, const int s)</argsstring>
+        <name>compute_weight</name>
+        <param>
+          <type>const int</type>
+          <declname>i</declname>
+        </param>
+        <param>
+          <type>const int</type>
+          <declname>t</declname>
+        </param>
+        <param>
+          <type>const int</type>
+          <declname>m</declname>
+        </param>
+        <param>
+          <type>const int</type>
+          <declname>n</declname>
+        </param>
+        <param>
+          <type>const int</type>
+          <declname>s</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/dsp/gram_savitzky_golay.hpp" line="68" column="15" bodyfile="lib/dsp/gram_savitzky_golay.hpp" bodystart="68" bodyend="76"/>
+      </memberdef>
+      <memberdef kind="function" id="gram__savitzky__golay_8hpp_1a9f817ecec00ccdaa2da1feb8dc320977" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>std::vector&lt; double &gt;</type>
+        <definition>std::vector&lt;double&gt; gram_sg::compute_weights</definition>
+        <argsstring>(const int m, const int t, const int n, const int s)</argsstring>
+        <name>compute_weights</name>
+        <param>
+          <type>const int</type>
+          <declname>m</declname>
+        </param>
+        <param>
+          <type>const int</type>
+          <declname>t</declname>
+        </param>
+        <param>
+          <type>const int</type>
+          <declname>n</declname>
+        </param>
+        <param>
+          <type>const int</type>
+          <declname>s</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/dsp/gram_savitzky_golay.hpp" line="79" column="20" bodyfile="lib/dsp/gram_savitzky_golay.hpp" bodystart="79" bodyend="87"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="lib/dsp/gram_savitzky_golay.hpp" line="39" column="1"/>
+  </compounddef>
+</doxygen>

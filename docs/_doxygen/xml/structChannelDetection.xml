@@ -1,0 +1,59 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="structChannelDetection" kind="struct" language="C++" prot="public">
+    <compoundname>ChannelDetection</compoundname>
+      <sectiondef kind="public-type">
+      <memberdef kind="enum" id="structChannelDetection_1a7e7124f187b79c4d1d920646748385ef" prot="public" static="no" strong="no">
+        <type></type>
+        <name>Validity</name>
+        <enumvalue id="structChannelDetection_1a7e7124f187b79c4d1d920646748385efabe4ae52619a68ed228d7a16606882bc2" prot="public">
+          <name>UNKNOWN</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structChannelDetection_1a7e7124f187b79c4d1d920646748385efa2a0c9fc7f86eb192adb1865af2ef6ab8" prot="public">
+          <name>VALID</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structChannelDetection_1a7e7124f187b79c4d1d920646748385efa7786a68fa23d3076455636af940deba0" prot="public">
+          <name>BROKEN</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structChannelDetection_1a7e7124f187b79c4d1d920646748385efa77eafb7f845b22ed08fe6cc674c269e4" prot="public">
+          <name>NO_PEAK</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="datatypes/spikedata/channelvalidity.hpp" line="27" column="16" bodyfile="datatypes/spikedata/channelvalidity.hpp" bodystart="27" bodyend="27"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="datatypes/spikedata/channelvalidity.hpp" line="26" column="23" bodyfile="datatypes/spikedata/channelvalidity.hpp" bodystart="26" bodyend="28"/>
+    <listofallmembers>
+      <member refid="structChannelDetection_1a7e7124f187b79c4d1d920646748385efa7786a68fa23d3076455636af940deba0" prot="public" virt="non-virtual"><scope>ChannelDetection</scope><name>BROKEN</name></member>
+      <member refid="structChannelDetection_1a7e7124f187b79c4d1d920646748385efa77eafb7f845b22ed08fe6cc674c269e4" prot="public" virt="non-virtual"><scope>ChannelDetection</scope><name>NO_PEAK</name></member>
+      <member refid="structChannelDetection_1a7e7124f187b79c4d1d920646748385efabe4ae52619a68ed228d7a16606882bc2" prot="public" virt="non-virtual"><scope>ChannelDetection</scope><name>UNKNOWN</name></member>
+      <member refid="structChannelDetection_1a7e7124f187b79c4d1d920646748385efa2a0c9fc7f86eb192adb1865af2ef6ab8" prot="public" virt="non-virtual"><scope>ChannelDetection</scope><name>VALID</name></member>
+      <member refid="structChannelDetection_1a7e7124f187b79c4d1d920646748385ef" prot="public" virt="non-virtual"><scope>ChannelDetection</scope><name>Validity</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

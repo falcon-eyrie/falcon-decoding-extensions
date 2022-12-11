@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="dir_c678d98e4faf362e2176a602caa00709" kind="dir">
+    <compoundname>processors/spikedetector</compoundname>
+    <innerfile refid="spikedetector_8cpp">spikedetector.cpp</innerfile>
+    <innerfile refid="spikedetector_8hpp">spikedetector.hpp</innerfile>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="processors/spikedetector/"/>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,204 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygenindex xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="index.xsd" version="1.8.17">
+  <compound refid="classLikelihoodsMerger" kind="class"><name>LikelihoodsMerger</name>
+    <member refid="classLikelihoodsMerger_1ad5cec788c9adb97abc7efd870533b0be" kind="variable"><name>grid_size_</name></member>
+    <member refid="classLikelihoodsMerger_1a4c861fc41f178eecd8595d3eed6512af" kind="variable"><name>shared_decoder_</name></member>
+    <member refid="classLikelihoodsMerger_1a27a8b675eba452d561910c4c9a213d18" kind="variable"><name>prior_</name></member>
+    <member refid="classLikelihoodsMerger_1ad97355e96606faa7c93a2a19eac432f9" kind="variable"><name>slot_</name></member>
+    <member refid="classLikelihoodsMerger_1a91fe199c14fe913b15bef00ea1b2187e" kind="variable"><name>nslots_</name></member>
+    <member refid="classLikelihoodsMerger_1a789421c7581237a8c751afe16b9da40d" kind="variable"><name>MAX_NCHANNELS</name></member>
+    <member refid="classLikelihoodsMerger_1a41497021abdfa322bfe0a3ddd09e6e65" kind="variable"><name>data_in_port_</name></member>
+    <member refid="classLikelihoodsMerger_1a5461f79a21e9f5ca7b3f93ebc6c6e54c" kind="variable"><name>data_out_port_</name></member>
+    <member refid="classLikelihoodsMerger_1a653234a4cf82c8175b1a05ae58eb0b84" kind="variable"><name>normalize_</name></member>
+    <member refid="classLikelihoodsMerger_1a30e70a5a9127def6d6b0e4b08891340c" kind="function"><name>LikelihoodsMerger</name></member>
+    <member refid="classLikelihoodsMerger_1ae0ab0f907a113d59216449e3d0b232cd" kind="function"><name>CreatePorts</name></member>
+    <member refid="classLikelihoodsMerger_1a1e41014568060db8cb9972298e22a600" kind="function"><name>CompleteStreamInfo</name></member>
+    <member refid="classLikelihoodsMerger_1ad5439077d64fcbb2de3eb154550d7bd0" kind="function"><name>Prepare</name></member>
+    <member refid="classLikelihoodsMerger_1acc486cd1afe4b26997c9133b5aa9a599" kind="function"><name>Process</name></member>
+  </compound>
+  <compound refid="classMultiLikelihoodSource" kind="class"><name>MultiLikelihoodSource</name>
+    <member refid="classMultiLikelihoodSource_1a83cd0d56e308831676302ec2fc7a19fe" kind="variable"><name>shared_likelihoods_</name></member>
+    <member refid="classMultiLikelihoodSource_1aa9400f39240266ca61bae43785f78249" kind="variable"><name>grid_size_</name></member>
+    <member refid="classMultiLikelihoodSource_1a6c8fa20ef5a8f2bf82c58687389821f5" kind="variable"><name>slot_</name></member>
+    <member refid="classMultiLikelihoodSource_1a9bd317422f15826a98a2450299b39133" kind="variable"><name>nslots_</name></member>
+    <member refid="classMultiLikelihoodSource_1ac1ff11070db16aefaa18e3f0ef8cc721" kind="variable"><name>to_decode_</name></member>
+    <member refid="classMultiLikelihoodSource_1a8cfb2cc58cf418b57e76cca82ce6c28b" kind="variable"><name>data_in_port_</name></member>
+    <member refid="classMultiLikelihoodSource_1a3c91208e26aca83cee49393c559196d7" kind="variable"><name>data_out_port_</name></member>
+    <member refid="classMultiLikelihoodSource_1a885d3290e0b0cd81e3ae1768c0facb17" kind="variable"><name>delta_t_</name></member>
+    <member refid="classMultiLikelihoodSource_1a2509273cf70f23f1a2d0156c30dcbddb" kind="variable"><name>MAX_NCHANNELS</name></member>
+    <member refid="classMultiLikelihoodSource_1a307e1e18731d603eb537e53f40bd591c" kind="function"><name>MultiLikelihoodSource</name></member>
+    <member refid="classMultiLikelihoodSource_1af2f6dcf6f0343d3d6ba5cb041e653a57" kind="function"><name>CreatePorts</name></member>
+    <member refid="classMultiLikelihoodSource_1a566dc81cc7055e143e2eb6b760bd2134" kind="function"><name>CompleteStreamInfo</name></member>
+    <member refid="classMultiLikelihoodSource_1a141e288bdda42a6fa36fe75b76d80ba6" kind="function"><name>Prepare</name></member>
+    <member refid="classMultiLikelihoodSource_1a56268121cd69d0bd3d551115c980b288" kind="function"><name>Process</name></member>
+  </compound>
+  <compound refid="classOnlineDecoder" kind="class"><name>OnlineDecoder</name>
+    <member refid="classOnlineDecoder_1afd843604602e13f91b843871edf1260c" kind="variable"><name>shared_decoder_</name></member>
+    <member refid="classOnlineDecoder_1aed0baf3e3690dd0ee436c81458a2e100" kind="variable"><name>to_decode_</name></member>
+    <member refid="classOnlineDecoder_1a645ada82b5fb301a7f23b0a8d5d46dc0" kind="variable"><name>slot_</name></member>
+    <member refid="classOnlineDecoder_1a33751807390f5911de9328eaf6b55d1a" kind="variable"><name>nslots_</name></member>
+    <member refid="classOnlineDecoder_1a39e81626028b22f53ff71582585bdb35" kind="variable"><name>MAX_NCHANNELS</name></member>
+    <member refid="classOnlineDecoder_1a060b706e1ef4c9b1db7ba01e80ce6c3b" kind="variable"><name>buffer_packet_size_</name></member>
+    <member refid="classOnlineDecoder_1a4ed9ed169b0381b4b5b3a39c63562f7f" kind="variable"><name>events_</name></member>
+    <member refid="classOnlineDecoder_1a575cae35759d0407499203d9bb97c7bd" kind="variable"><name>data_in_port_</name></member>
+    <member refid="classOnlineDecoder_1ab23a62e96d270d52e403e9deb2f434c8" kind="variable"><name>data_out_port_</name></member>
+    <member refid="classOnlineDecoder_1aee77c3634ee35503a7f31604265398c2" kind="variable"><name>normalize_</name></member>
+    <member refid="classOnlineDecoder_1a4df05f4518bf8817bdf1099aea22b579" kind="variable"><name>delta_t_</name></member>
+    <member refid="classOnlineDecoder_1ab0c6f148b7ca5e1420efbd0b8d1f78a1" kind="function"><name>OnlineDecoder</name></member>
+    <member refid="classOnlineDecoder_1a5a08187387cfacd403bbe9e3e51f4c5a" kind="function"><name>CreatePorts</name></member>
+    <member refid="classOnlineDecoder_1ab0a8fac308d10cfe05f09857d67bd6af" kind="function"><name>CompleteStreamInfo</name></member>
+    <member refid="classOnlineDecoder_1a37d1fc65833e313591100574f430b946" kind="function"><name>Process</name></member>
+  </compound>
+  <compound refid="classOnlineEncoder" kind="class"><name>OnlineEncoder</name>
+    <member refid="classOnlineEncoder_1a5e895672c91f431377b3ea9e1eae8ba2" kind="variable"><name>slot_</name></member>
+    <member refid="classOnlineEncoder_1ab07432bba51de2f3d93b5dc59f126a0d" kind="variable"><name>nslots_</name></member>
+    <member refid="classOnlineEncoder_1ac4eda85ad5d4cb080aad67d2d271a099" kind="variable"><name>path_</name></member>
+    <member refid="classOnlineEncoder_1a7701969bcce7cf4ddf99bf822b46283c" kind="variable"><name>MAX_NCHANNELS</name></member>
+    <member refid="classOnlineEncoder_1aa82bf52e6d57fc9fd3baab7bdf5a1be1" kind="variable"><name>data_in_port_</name></member>
+    <member refid="classOnlineEncoder_1a15457732dc5d13de7df23a8b874d1cd0" kind="variable"><name>to_encode_</name></member>
+    <member refid="classOnlineEncoder_1a39566742914fcc7edfa2c025118cb8a1" kind="variable"><name>shared_likelihoods_</name></member>
+    <member refid="classOnlineEncoder_1a514b66bb86acc1367e6375966e772425" kind="variable"><name>shared_decoder_</name></member>
+    <member refid="classOnlineEncoder_1a18c877eb6da9402bc4a01f6802afaf1f" kind="variable"><name>decoder_</name></member>
+    <member refid="classOnlineEncoder_1aab8f9b36793a78dc33362c944a89eb81" kind="variable"><name>likelihoods_</name></member>
+    <member refid="classOnlineEncoder_1ac1763de24a3741fd688be7e78c584753" kind="variable"><name>update_frequency_</name></member>
+    <member refid="classOnlineEncoder_1a289e5ebc3e57f94c24d6a59be4fe9d61" kind="variable"><name>model_path_</name></member>
+    <member refid="classOnlineEncoder_1aeb8e74680d192bbbadb4abfb5d9ea948" kind="variable"><name>save_model_</name></member>
+    <member refid="classOnlineEncoder_1a8d787a6c9d595f818620b3026ac95658" kind="variable"><name>training_</name></member>
+    <member refid="classOnlineEncoder_1a657bb313ec24075c5e4028bfc8bfc045" kind="function"><name>OnlineEncoder</name></member>
+    <member refid="classOnlineEncoder_1a781bdc97879dfc184a76711a7c9a2343" kind="function"><name>Configure</name></member>
+    <member refid="classOnlineEncoder_1a6e48b225ff2c3b9b722fca5391c11616" kind="function"><name>CreatePorts</name></member>
+    <member refid="classOnlineEncoder_1a299fb0ecb0002ade282e56e68e19e958" kind="function"><name>CompleteStreamInfo</name></member>
+    <member refid="classOnlineEncoder_1a28051fdabe00453eaf563c50d0c99277" kind="function"><name>Process</name></member>
+    <member refid="classOnlineEncoder_1a55b9672b4c3d299ebe85102af8a93a40" kind="function"><name>Postprocess</name></member>
+  </compound>
+  <compound refid="classReplayDetector" kind="class"><name>ReplayDetector</name>
+    <member refid="classReplayDetector_1ada9045b43f4bd1e8faa354ef5b5834e8" kind="variable"><name>data_in_port_</name></member>
+    <member refid="classReplayDetector_1a0785fdac2c4703a03671fa045ee9da73" kind="variable"><name>data_out_port_</name></member>
+    <member refid="classReplayDetector_1a7e1b7604330e006f45dc25e6a724b8c8" kind="variable"><name>event_in_port_</name></member>
+    <member refid="classReplayDetector_1aeb2e2c70bc47976b548a267d89614d80" kind="variable"><name>history_size_</name></member>
+    <member refid="classReplayDetector_1afbe51ffa1a66a16168e4a364a88a5daa" kind="variable"><name>initial_history_</name></member>
+    <member refid="classReplayDetector_1a6750c278cccfccf00c205bfeec90cb91" kind="variable"><name>min_peakiness_</name></member>
+    <member refid="classReplayDetector_1a21139c80ea637b53bd5cbf4caebbbc13" kind="variable"><name>min_peakiness_avg_</name></member>
+    <member refid="classReplayDetector_1a6462a69afea26ce3a77bbae9dde94718" kind="variable"><name>max_2nd_derivative_</name></member>
+    <member refid="classReplayDetector_1ae351e89c62c6138dc6326df507fa529f" kind="variable"><name>update_interval_</name></member>
+    <member refid="classReplayDetector_1a914459be4697e302d76585d6b4ce757d" kind="variable"><name>half_integration_window_</name></member>
+    <member refid="classReplayDetector_1ad1642c02eb4635816c204be9ef0a8471" kind="variable"><name>spiking_activity_</name></member>
+    <member refid="classReplayDetector_1a5ac93729be6bf42e687bf0a71350eb39" kind="function"><name>ReplayDetector</name></member>
+    <member refid="classReplayDetector_1aa2b467ad0dd1e300b93c5a1cba505e96" kind="function"><name>CreatePorts</name></member>
+    <member refid="classReplayDetector_1aa6ba0c871350a0b0ecb97eb737233b43" kind="function"><name>Process</name></member>
+  </compound>
+  <compound refid="classSpatialFeatures" kind="class"><name>SpatialFeatures</name>
+    <member refid="classSpatialFeatures_1a153c805f32dea19facf760bfef109154" kind="variable"><name>slot_</name></member>
+    <member refid="classSpatialFeatures_1af208dc6b7ea5e444c73976325af1f0da" kind="variable"><name>nslots_</name></member>
+    <member refid="classSpatialFeatures_1aaf06405f940a75bed04d71013b9a9deb" kind="variable"><name>MAX_NCHANNELS</name></member>
+    <member refid="classSpatialFeatures_1afb59b75f10259b8bd6896f5af287cb96" kind="variable"><name>spike_in_port_</name></member>
+    <member refid="classSpatialFeatures_1a59b905877a06c5aa0bb66f5c7147703c" kind="variable"><name>spatial_in_port_</name></member>
+    <member refid="classSpatialFeatures_1a1f06fe16df1bdafc6e25f4e6b686dab6" kind="variable"><name>data_out_port_</name></member>
+    <member refid="classSpatialFeatures_1ae9fe6e284eb28dfbf8c6d401f7f0c5d9" kind="variable"><name>spatial_features_</name></member>
+    <member refid="classSpatialFeatures_1aeafb28bb4866f4bdb810b6f5209a34f2" kind="function"><name>SpatialFeatures</name></member>
+    <member refid="classSpatialFeatures_1a5e894d76a5c5d4cee98adaa4278e51a6" kind="function"><name>CreatePorts</name></member>
+    <member refid="classSpatialFeatures_1ad848f5f427ca04570b86332807dd3e29" kind="function"><name>CompleteStreamInfo</name></member>
+    <member refid="classSpatialFeatures_1add75335c4661735ad3140abc7f21e94b" kind="function"><name>Process</name></member>
+  </compound>
+  <compound refid="classSpatialFilter" kind="class"><name>SpatialFilter</name>
+    <member refid="classSpatialFilter_1a17661fe833113710ea7b08162c31741f" kind="variable"><name>data_in_port_</name></member>
+    <member refid="classSpatialFilter_1a91b66e78c13f93c55cdaed5de63cef9e" kind="variable"><name>data_out_port_</name></member>
+    <member refid="classSpatialFilter_1ab9ece7834afa50ea2c75b4b2267a6449" kind="function"><name>SpatialFilter</name></member>
+    <member refid="classSpatialFilter_1a633b068570e61e43ba5854813ae453bb" kind="function"><name>Configure</name></member>
+    <member refid="classSpatialFilter_1abc5a9e18cca92f81de39b3b2b4e95ebb" kind="function"><name>CreatePorts</name></member>
+    <member refid="classSpatialFilter_1a5b0d9662f44084d1d593b1d49f4b839e" kind="function"><name>CompleteStreamInfo</name></member>
+    <member refid="classSpatialFilter_1a4ac814391ed37795f3c0b90063c83960" kind="function"><name>Process</name></member>
+  </compound>
+  <compound refid="classSpikeFeatures" kind="class"><name>SpikeFeatures</name>
+    <member refid="classSpikeFeatures_1af719ad01cd2cca15b91a89de54eeb35a" kind="variable"><name>data_in_port_</name></member>
+    <member refid="classSpikeFeatures_1acacc030d247e336e6457d890804178cc" kind="variable"><name>decoding_out_port_</name></member>
+    <member refid="classSpikeFeatures_1a932cf53211b914224e53c1c6795f1f4d" kind="variable"><name>spike_detectors_</name></member>
+    <member refid="classSpikeFeatures_1a8df579dfc4f513a24db28fb192defcd6" kind="variable"><name>threshold_</name></member>
+    <member refid="classSpikeFeatures_1a32e3fe695e90034e5e2a1f02a579dd41" kind="variable"><name>peak_lifetime_</name></member>
+    <member refid="classSpikeFeatures_1a4a99d243c668d43e1f95d68f8ba27786" kind="variable"><name>MAX_NCHANNELS</name></member>
+    <member refid="classSpikeFeatures_1ab1006f499b6e5629165b113ebb70e9c4" kind="variable"><name>MAX_NSPIKES</name></member>
+    <member refid="classSpikeFeatures_1a93470a10a619ccdab971501bc8544c38" kind="variable"><name>PEAK_LIFETIME</name></member>
+    <member refid="classSpikeFeatures_1a4a48e75f185a6ddcc6292c6155c7b4ed" kind="variable"><name>THRESHOLD</name></member>
+    <member refid="classSpikeFeatures_1add27956981037a97b6c865b83d5bbd6d" kind="variable"><name>features_labels_</name></member>
+    <member refid="classSpikeFeatures_1aeb4d95b51abbf9fcfb361aef3620a037" kind="variable"><name>default_features_</name></member>
+    <member refid="classSpikeFeatures_1ad0a268ce3656fb88f1b71dfdd75a3de7" kind="variable"><name>slot_</name></member>
+    <member refid="classSpikeFeatures_1a66a6334772aa0ab026d2f6b9418fe1e4" kind="variable"><name>initial_threshold_</name></member>
+    <member refid="classSpikeFeatures_1ac3a160f7e96eeeebb29c6f7bfd4c0d1b" kind="variable"><name>initial_peak_lifetime_</name></member>
+    <member refid="classSpikeFeatures_1aef3d81361691ee237c20e3fb2cf0c560" kind="variable"><name>features_</name></member>
+    <member refid="classSpikeFeatures_1a78f7815e8f8f4899c0d7f38771a13d19" kind="variable"><name>channel_pos_</name></member>
+    <member refid="classSpikeFeatures_1a80f607315cae5b489751696cfbdee65e" kind="variable"><name>invert_signal_</name></member>
+    <member refid="classSpikeFeatures_1af8d9d4cf82fe816f35e7e0820429d9d9" kind="function"><name>SpikeFeatures</name></member>
+    <member refid="classSpikeFeatures_1a22c8c2594734cbeabb78fe5706ad61ba" kind="function"><name>Configure</name></member>
+    <member refid="classSpikeFeatures_1a35379765157698fa430fb501643c8b56" kind="function"><name>CreatePorts</name></member>
+    <member refid="classSpikeFeatures_1a93ad4ddf193bca8f02bf09f345df6048" kind="function"><name>CompleteStreamInfo</name></member>
+    <member refid="classSpikeFeatures_1ad8c5afaa0a10d67c8908854b74f0cb63" kind="function"><name>Prepare</name></member>
+    <member refid="classSpikeFeatures_1ac4f042327b254ba87a39288fb19b9c65" kind="function"><name>Process</name></member>
+  </compound>
+  <compound refid="likelihoodsmerger_2CMakeLists_8txt" kind="file"><name>CMakeLists.txt</name>
+  </compound>
+  <compound refid="multilikelihoodsource_2CMakeLists_8txt" kind="file"><name>CMakeLists.txt</name>
+  </compound>
+  <compound refid="onlinedecoder_2CMakeLists_8txt" kind="file"><name>CMakeLists.txt</name>
+  </compound>
+  <compound refid="onlineencoder_2CMakeLists_8txt" kind="file"><name>CMakeLists.txt</name>
+  </compound>
+  <compound refid="replaydetector_2CMakeLists_8txt" kind="file"><name>CMakeLists.txt</name>
+  </compound>
+  <compound refid="spatialfeatures_2CMakeLists_8txt" kind="file"><name>CMakeLists.txt</name>
+  </compound>
+  <compound refid="spatialfilter_2CMakeLists_8txt" kind="file"><name>CMakeLists.txt</name>
+  </compound>
+  <compound refid="spikefeatures_2CMakeLists_8txt" kind="file"><name>CMakeLists.txt</name>
+  </compound>
+  <compound refid="likelihoodsmerger_8cpp" kind="file"><name>likelihoodsmerger.cpp</name>
+  </compound>
+  <compound refid="likelihoodsmerger_8hpp" kind="file"><name>likelihoodsmerger.hpp</name>
+  </compound>
+  <compound refid="multilikelihoodsource_8cpp" kind="file"><name>multilikelihoodsource.cpp</name>
+  </compound>
+  <compound refid="multilikelihoodsource_8hpp" kind="file"><name>multilikelihoodsource.hpp</name>
+  </compound>
+  <compound refid="onlinedecoder_8cpp" kind="file"><name>onlinedecoder.cpp</name>
+  </compound>
+  <compound refid="onlinedecoder_8hpp" kind="file"><name>onlinedecoder.hpp</name>
+  </compound>
+  <compound refid="onlineencoder_8cpp" kind="file"><name>onlineencoder.cpp</name>
+  </compound>
+  <compound refid="onlineencoder_8hpp" kind="file"><name>onlineencoder.hpp</name>
+  </compound>
+  <compound refid="replaydetector_8cpp" kind="file"><name>replaydetector.cpp</name>
+    <member refid="replaydetector_8cpp_1a6cbd3bcfa44b2730988a69de75341cc3" kind="function"><name>compute_slope</name></member>
+  </compound>
+  <compound refid="replaydetector_8hpp" kind="file"><name>replaydetector.hpp</name>
+  </compound>
+  <compound refid="spatialfeatures_8cpp" kind="file"><name>spatialfeatures.cpp</name>
+  </compound>
+  <compound refid="spatialfeatures_8hpp" kind="file"><name>spatialfeatures.hpp</name>
+  </compound>
+  <compound refid="spatialfilter_8cpp" kind="file"><name>spatialfilter.cpp</name>
+  </compound>
+  <compound refid="spatialfilter_8hpp" kind="file"><name>spatialfilter.hpp</name>
+  </compound>
+  <compound refid="spikefeatures_8cpp" kind="file"><name>spikefeatures.cpp</name>
+  </compound>
+  <compound refid="spikefeatures_8hpp" kind="file"><name>spikefeatures.hpp</name>
+  </compound>
+  <compound refid="dir_af5233a1cfdeb506f812c6d385de2b7b" kind="dir"><name>processors/likelihoodsmerger</name>
+  </compound>
+  <compound refid="dir_9bd60ed79fbd08d5dbf8940ca8dec6b3" kind="dir"><name>processors/multilikelihoodsource</name>
+  </compound>
+  <compound refid="dir_edbe85839b1be1d6fcc0cf54dba06d45" kind="dir"><name>processors/onlinedecoder</name>
+  </compound>
+  <compound refid="dir_8d49acda5955dc9af22ea40fd275e79c" kind="dir"><name>processors/onlineencoder</name>
+  </compound>
+  <compound refid="dir_4ac0cf52b60bedb296701740c5b274e6" kind="dir"><name>processors</name>
+  </compound>
+  <compound refid="dir_730b3e21f67e154d590b7e3c61cab8fe" kind="dir"><name>processors/replaydetector</name>
+  </compound>
+  <compound refid="dir_38cd97f54f5d2ce496e3be7443397357" kind="dir"><name>processors/spatialfeatures</name>
+  </compound>
+  <compound refid="dir_885fa6bfa033eed7b26b6043165c6347" kind="dir"><name>processors/spatialfilter</name>
+  </compound>
+  <compound refid="dir_82abc3f1c73008e8e2dd5631443ad7a1" kind="dir"><name>processors/spikefeatures</name>
+  </compound>
+</doxygenindex>

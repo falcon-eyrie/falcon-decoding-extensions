@@ -1,0 +1,14 @@
+.. _exhale_function_nlx_8hpp_1a5b4979a51b1321e13522173c7e4c31d1:
+
+Function nlx::NLX_NCHANNELS_FROM_NFIELDS
+========================================
+
+- Defined in :ref:`file_lib_neuralynx_nlx.hpp`
+
+
+Function Documentation
+----------------------
+
+
+.. doxygenfunction:: nlx::NLX_NCHANNELS_FROM_NFIELDS(uint16_t)
+   :project: falcon

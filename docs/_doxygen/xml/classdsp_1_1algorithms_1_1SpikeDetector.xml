@@ -1,0 +1,488 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="classdsp_1_1algorithms_1_1SpikeDetector" kind="class" language="C++" prot="public">
+    <compoundname>dsp::algorithms::SpikeDetector</compoundname>
+      <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classdsp_1_1algorithms_1_1SpikeDetector_1a113e3aaa3f2fd3baf8bee97d3ab923b7" prot="private" static="no" mutable="no">
+        <type>unsigned int</type>
+        <definition>unsigned int dsp::algorithms::SpikeDetector::nchannels_</definition>
+        <argsstring></argsstring>
+        <name>nchannels_</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/dsp/algorithms.hpp" line="308" column="16" bodyfile="lib/dsp/algorithms.hpp" bodystart="308" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classdsp_1_1algorithms_1_1SpikeDetector_1a10d99f360bfff0bd05668217073443a0" prot="private" static="no" mutable="no">
+        <type>double</type>
+        <definition>double dsp::algorithms::SpikeDetector::threshold_</definition>
+        <argsstring></argsstring>
+        <name>threshold_</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/dsp/algorithms.hpp" line="309" column="10" bodyfile="lib/dsp/algorithms.hpp" bodystart="309" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classdsp_1_1algorithms_1_1SpikeDetector_1ab1bd9816a60e33c196d959f9f46954ae" prot="private" static="no" mutable="no">
+        <type>unsigned int</type>
+        <definition>unsigned int dsp::algorithms::SpikeDetector::peak_life_time_</definition>
+        <argsstring></argsstring>
+        <name>peak_life_time_</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/dsp/algorithms.hpp" line="310" column="16" bodyfile="lib/dsp/algorithms.hpp" bodystart="310" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classdsp_1_1algorithms_1_1SpikeDetector_1a45b361caaf16673636b53f60d8055211" prot="private" static="no" mutable="no">
+        <type>uint64_t</type>
+        <definition>uint64_t dsp::algorithms::SpikeDetector::nspikes_found_</definition>
+        <argsstring></argsstring>
+        <name>nspikes_found_</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/dsp/algorithms.hpp" line="311" column="12" bodyfile="lib/dsp/algorithms.hpp" bodystart="311" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classdsp_1_1algorithms_1_1SpikeDetector_1a25dbbab8bd0b59e4961222462e9a6e3d" prot="private" static="no" mutable="no">
+        <type>SpikeDetectionMode</type>
+        <definition>SpikeDetectionMode dsp::algorithms::SpikeDetector::detection_mode_</definition>
+        <argsstring></argsstring>
+        <name>detection_mode_</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/dsp/algorithms.hpp" line="314" column="22" bodyfile="lib/dsp/algorithms.hpp" bodystart="314" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classdsp_1_1algorithms_1_1SpikeDetector_1aee26399be66e7c3d1e8fb3fa913b395e" prot="private" static="no" mutable="no">
+        <type>std::vector&lt; double &gt;</type>
+        <definition>std::vector&lt;double&gt; dsp::algorithms::SpikeDetector::previous_sample_</definition>
+        <argsstring></argsstring>
+        <name>previous_sample_</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/dsp/algorithms.hpp" line="315" column="15" bodyfile="lib/dsp/algorithms.hpp" bodystart="315" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classdsp_1_1algorithms_1_1SpikeDetector_1a0d3cb45bb81222185fbcf89caf3a4af2" prot="private" static="no" mutable="no">
+        <type>uint64_t</type>
+        <definition>uint64_t dsp::algorithms::SpikeDetector::spike_timestamp_</definition>
+        <argsstring></argsstring>
+        <name>spike_timestamp_</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/dsp/algorithms.hpp" line="316" column="12" bodyfile="lib/dsp/algorithms.hpp" bodystart="316" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classdsp_1_1algorithms_1_1SpikeDetector_1a0c73bd39ec7f2ed48db57653dcd0cd0a" prot="private" static="no" mutable="no">
+        <type>std::vector&lt; double &gt;</type>
+        <definition>std::vector&lt;double&gt; dsp::algorithms::SpikeDetector::slope_</definition>
+        <argsstring></argsstring>
+        <name>slope_</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/dsp/algorithms.hpp" line="317" column="15" bodyfile="lib/dsp/algorithms.hpp" bodystart="317" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classdsp_1_1algorithms_1_1SpikeDetector_1af0c314936fb82a94fba8b550fb0ee977" prot="private" static="no" mutable="no">
+        <type>unsigned int</type>
+        <definition>unsigned int dsp::algorithms::SpikeDetector::peak_countdown_</definition>
+        <argsstring></argsstring>
+        <name>peak_countdown_</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/dsp/algorithms.hpp" line="318" column="16" bodyfile="lib/dsp/algorithms.hpp" bodystart="318" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classdsp_1_1algorithms_1_1SpikeDetector_1a6228f3df8095e74bf177143868869d74" prot="private" static="no" mutable="no">
+        <type>std::vector&lt; bool &gt;</type>
+        <definition>std::vector&lt;bool&gt; dsp::algorithms::SpikeDetector::peak_found_</definition>
+        <argsstring></argsstring>
+        <name>peak_found_</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/dsp/algorithms.hpp" line="319" column="15" bodyfile="lib/dsp/algorithms.hpp" bodystart="319" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classdsp_1_1algorithms_1_1SpikeDetector_1a92b9f213210a890cab76e497e8d41114" prot="private" static="no" mutable="no">
+        <type>unsigned int</type>
+        <definition>unsigned int dsp::algorithms::SpikeDetector::npeaks_found_</definition>
+        <argsstring></argsstring>
+        <name>npeaks_found_</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/dsp/algorithms.hpp" line="320" column="16" bodyfile="lib/dsp/algorithms.hpp" bodystart="320" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classdsp_1_1algorithms_1_1SpikeDetector_1a33c0e749cb74831e481b4ab744563f34" prot="private" static="no" mutable="no">
+        <type>std::vector&lt; double &gt;</type>
+        <definition>std::vector&lt;double&gt; dsp::algorithms::SpikeDetector::peak_amplitudes_</definition>
+        <argsstring></argsstring>
+        <name>peak_amplitudes_</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/dsp/algorithms.hpp" line="321" column="15" bodyfile="lib/dsp/algorithms.hpp" bodystart="321" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classdsp_1_1algorithms_1_1SpikeDetector_1aa060a00845407e0bd2beacf1c1812c96" prot="private" static="no" mutable="no">
+        <type>SpikeDetectionSign</type>
+        <definition>SpikeDetectionSign dsp::algorithms::SpikeDetector::sign_</definition>
+        <argsstring></argsstring>
+        <name>sign_</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/dsp/algorithms.hpp" line="322" column="22" bodyfile="lib/dsp/algorithms.hpp" bodystart="322" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="public-func">
+      <memberdef kind="function" id="classdsp_1_1algorithms_1_1SpikeDetector_1ae72e3b37ced84b545dcdf50c28a6489e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>SpikeDetector::SpikeDetector</definition>
+        <argsstring>(unsigned int nchannels, double threshold, unsigned int peak_life_time, SpikeDetectionSign sign=SpikeDetectionSign::UP)</argsstring>
+        <name>SpikeDetector</name>
+        <param>
+          <type>unsigned int</type>
+          <declname>nchannels</declname>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>threshold</declname>
+        </param>
+        <param>
+          <type>unsigned int</type>
+          <declname>peak_life_time</declname>
+        </param>
+        <param>
+          <type>SpikeDetectionSign</type>
+          <declname>sign</declname>
+          <defval>SpikeDetectionSign::UP</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/dsp/algorithms.hpp" line="179" column="3" bodyfile="lib/dsp/algorithms.cpp" bodystart="234" bodyend="240"/>
+      </memberdef>
+      <memberdef kind="function" id="classdsp_1_1algorithms_1_1SpikeDetector_1ad104600ec11ddd8fbe5fe75ba78320ca" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>dsp::algorithms::SpikeDetector::~SpikeDetector</definition>
+        <argsstring>()</argsstring>
+        <name>~SpikeDetector</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/dsp/algorithms.hpp" line="182" column="3" bodyfile="lib/dsp/algorithms.hpp" bodystart="182" bodyend="182"/>
+      </memberdef>
+      <memberdef kind="function" id="classdsp_1_1algorithms_1_1SpikeDetector_1a2807f9cb7ba2552d3bf5994fdd21bdfd" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void SpikeDetector::reset</definition>
+        <argsstring>()</argsstring>
+        <name>reset</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/dsp/algorithms.hpp" line="184" column="8" bodyfile="lib/dsp/algorithms.cpp" bodystart="269" bodyend="281"/>
+      </memberdef>
+      <memberdef kind="function" id="classdsp_1_1algorithms_1_1SpikeDetector_1aa144cb597ba4736d29805c2454f67da6" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>unsigned int</type>
+        <definition>unsigned int SpikeDetector::nchannels</definition>
+        <argsstring>() const</argsstring>
+        <name>nchannels</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/dsp/algorithms.hpp" line="186" column="16" bodyfile="lib/dsp/algorithms.cpp" bodystart="247" bodyend="247"/>
+      </memberdef>
+      <memberdef kind="function" id="classdsp_1_1algorithms_1_1SpikeDetector_1a5b9c5e858dba4adb149cbed8ed0eef86" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>double</type>
+        <definition>double SpikeDetector::threshold</definition>
+        <argsstring>() const</argsstring>
+        <name>threshold</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/dsp/algorithms.hpp" line="188" column="10" bodyfile="lib/dsp/algorithms.cpp" bodystart="249" bodyend="249"/>
+      </memberdef>
+      <memberdef kind="function" id="classdsp_1_1algorithms_1_1SpikeDetector_1aed6e0405128d3e789ff70482bf415161" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void SpikeDetector::set_threshold</definition>
+        <argsstring>(double value)</argsstring>
+        <name>set_threshold</name>
+        <param>
+          <type>double</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/dsp/algorithms.hpp" line="189" column="8" bodyfile="lib/dsp/algorithms.cpp" bodystart="251" bodyend="251"/>
+      </memberdef>
+      <memberdef kind="function" id="classdsp_1_1algorithms_1_1SpikeDetector_1ad5853a24ebdb3a5b0321bc32b9ecde2d" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>unsigned int</type>
+        <definition>unsigned int SpikeDetector::peak_life_time</definition>
+        <argsstring>() const</argsstring>
+        <name>peak_life_time</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/dsp/algorithms.hpp" line="191" column="16" bodyfile="lib/dsp/algorithms.cpp" bodystart="253" bodyend="253"/>
+      </memberdef>
+      <memberdef kind="function" id="classdsp_1_1algorithms_1_1SpikeDetector_1abb9e1dae9e27ac513754546bd172accf" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void SpikeDetector::set_peak_life_time</definition>
+        <argsstring>(unsigned int value)</argsstring>
+        <name>set_peak_life_time</name>
+        <param>
+          <type>unsigned int</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/dsp/algorithms.hpp" line="192" column="8" bodyfile="lib/dsp/algorithms.cpp" bodystart="255" bodyend="257"/>
+      </memberdef>
+      <memberdef kind="function" id="classdsp_1_1algorithms_1_1SpikeDetector_1aec5a19d8fc5592d827be884933050197" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>uint64_t</type>
+        <definition>uint64_t SpikeDetector::timestamp_detected_spike</definition>
+        <argsstring>() const</argsstring>
+        <name>timestamp_detected_spike</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/dsp/algorithms.hpp" line="194" column="12" bodyfile="lib/dsp/algorithms.cpp" bodystart="259" bodyend="261"/>
+      </memberdef>
+      <memberdef kind="function" id="classdsp_1_1algorithms_1_1SpikeDetector_1a094ff08076d6f099f494bfe84a582f04" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>const std::vector&lt; double &gt; &amp;</type>
+        <definition>const std::vector&lt; double &gt; &amp; SpikeDetector::amplitudes_detected_spike</definition>
+        <argsstring>() const</argsstring>
+        <name>amplitudes_detected_spike</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/dsp/algorithms.hpp" line="195" column="21" bodyfile="lib/dsp/algorithms.cpp" bodystart="263" bodyend="265"/>
+      </memberdef>
+      <memberdef kind="function" id="classdsp_1_1algorithms_1_1SpikeDetector_1a02ed4717ce808560fbbb5695227ae44d" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename ForwardIterator</type>
+          </param>
+        </templateparamlist>
+        <type>bool</type>
+        <definition>bool dsp::algorithms::SpikeDetector::is_spike</definition>
+        <argsstring>(const uint64_t timestamp, const ForwardIterator sample)</argsstring>
+        <name>is_spike</name>
+        <param>
+          <type>const uint64_t</type>
+          <declname>timestamp</declname>
+        </param>
+        <param>
+          <type>const ForwardIterator</type>
+          <declname>sample</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Spike detection algorithm:</para>
+<para><itemizedlist>
+<listitem><para>operates sample by sample</para>
+</listitem><listitem><para>looks for upwards or downward (depending of the sign mode selected) deflections in at least one of the channels above a certain threshold</para>
+</listitem><listitem><para>a spike is detected if the signal of at least one channel crosses the threshold and a local maxima is found in at least one channel (not necessarily the same of that of threshold crossing) within a certain duration (determined by the peak lifetime)</para>
+</listitem><listitem><para>the timestamp of the detected spike corresponds to that one of the first sample that crossed the threshold first (independently on whether that sample belongs to the current or previous buffers)</para>
+</listitem><listitem><para>in case a proper maximum is found on all channels, the peak values are returned, together with the threshold-crossing timestamp; however, if on one or more channels no peaks were found, the values of the signals at the threshold-crossing sample will be returned. </para>
+</listitem></itemizedlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/dsp/algorithms.hpp" line="216" column="8" bodyfile="lib/dsp/algorithms.hpp" bodystart="216" bodyend="279"/>
+      </memberdef>
+      <memberdef kind="function" id="classdsp_1_1algorithms_1_1SpikeDetector_1aec11e47e2172662784056d21f6582df2" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool SpikeDetector::is_spike</definition>
+        <argsstring>(const uint64_t timestamp, const std::vector&lt; double &gt; &amp;sample)</argsstring>
+        <name>is_spike</name>
+        <param>
+          <type>const uint64_t</type>
+          <declname>timestamp</declname>
+        </param>
+        <param>
+          <type>const std::vector&lt; double &gt; &amp;</type>
+          <declname>sample</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/dsp/algorithms.hpp" line="281" column="8" bodyfile="lib/dsp/algorithms.cpp" bodystart="242" bodyend="245"/>
+      </memberdef>
+      <memberdef kind="function" id="classdsp_1_1algorithms_1_1SpikeDetector_1a58f012451e28c7e546ebf05ba85f6859" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>uint64_t</type>
+        <definition>uint64_t SpikeDetector::nspikes</definition>
+        <argsstring>() const</argsstring>
+        <name>nspikes</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/dsp/algorithms.hpp" line="283" column="12" bodyfile="lib/dsp/algorithms.cpp" bodystart="267" bodyend="267"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="private-func">
+      <memberdef kind="function" id="classdsp_1_1algorithms_1_1SpikeDetector_1a852d080dbdda2acee99b8fad262c1c3a" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename ForwardIterator</type>
+          </param>
+        </templateparamlist>
+        <type>void</type>
+        <definition>void dsp::algorithms::SpikeDetector::update_slope</definition>
+        <argsstring>(ForwardIterator sample)</argsstring>
+        <name>update_slope</name>
+        <param>
+          <type>ForwardIterator</type>
+          <declname>sample</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/dsp/algorithms.hpp" line="287" column="8" bodyfile="lib/dsp/algorithms.hpp" bodystart="287" bodyend="294"/>
+      </memberdef>
+      <memberdef kind="function" id="classdsp_1_1algorithms_1_1SpikeDetector_1abd31c18a1baec487b799733637303afa" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename ForwardIterator</type>
+          </param>
+        </templateparamlist>
+        <type>void</type>
+        <definition>void dsp::algorithms::SpikeDetector::prepare_peak_detection</definition>
+        <argsstring>(const uint64_t timestamp, const ForwardIterator sample)</argsstring>
+        <name>prepare_peak_detection</name>
+        <param>
+          <type>const uint64_t</type>
+          <declname>timestamp</declname>
+        </param>
+        <param>
+          <type>const ForwardIterator</type>
+          <declname>sample</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/dsp/algorithms.hpp" line="297" column="8" bodyfile="lib/dsp/algorithms.hpp" bodystart="297" bodyend="305"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="lib/dsp/algorithms.hpp" line="177" column="20" bodyfile="lib/dsp/algorithms.hpp" bodystart="177" bodyend="323"/>
+    <listofallmembers>
+      <member refid="classdsp_1_1algorithms_1_1SpikeDetector_1a094ff08076d6f099f494bfe84a582f04" prot="public" virt="non-virtual"><scope>dsp::algorithms::SpikeDetector</scope><name>amplitudes_detected_spike</name></member>
+      <member refid="classdsp_1_1algorithms_1_1SpikeDetector_1a25dbbab8bd0b59e4961222462e9a6e3d" prot="private" virt="non-virtual"><scope>dsp::algorithms::SpikeDetector</scope><name>detection_mode_</name></member>
+      <member refid="classdsp_1_1algorithms_1_1SpikeDetector_1a02ed4717ce808560fbbb5695227ae44d" prot="public" virt="non-virtual"><scope>dsp::algorithms::SpikeDetector</scope><name>is_spike</name></member>
+      <member refid="classdsp_1_1algorithms_1_1SpikeDetector_1aec11e47e2172662784056d21f6582df2" prot="public" virt="non-virtual"><scope>dsp::algorithms::SpikeDetector</scope><name>is_spike</name></member>
+      <member refid="classdsp_1_1algorithms_1_1SpikeDetector_1aa144cb597ba4736d29805c2454f67da6" prot="public" virt="non-virtual"><scope>dsp::algorithms::SpikeDetector</scope><name>nchannels</name></member>
+      <member refid="classdsp_1_1algorithms_1_1SpikeDetector_1a113e3aaa3f2fd3baf8bee97d3ab923b7" prot="private" virt="non-virtual"><scope>dsp::algorithms::SpikeDetector</scope><name>nchannels_</name></member>
+      <member refid="classdsp_1_1algorithms_1_1SpikeDetector_1a92b9f213210a890cab76e497e8d41114" prot="private" virt="non-virtual"><scope>dsp::algorithms::SpikeDetector</scope><name>npeaks_found_</name></member>
+      <member refid="classdsp_1_1algorithms_1_1SpikeDetector_1a58f012451e28c7e546ebf05ba85f6859" prot="public" virt="non-virtual"><scope>dsp::algorithms::SpikeDetector</scope><name>nspikes</name></member>
+      <member refid="classdsp_1_1algorithms_1_1SpikeDetector_1a45b361caaf16673636b53f60d8055211" prot="private" virt="non-virtual"><scope>dsp::algorithms::SpikeDetector</scope><name>nspikes_found_</name></member>
+      <member refid="classdsp_1_1algorithms_1_1SpikeDetector_1a33c0e749cb74831e481b4ab744563f34" prot="private" virt="non-virtual"><scope>dsp::algorithms::SpikeDetector</scope><name>peak_amplitudes_</name></member>
+      <member refid="classdsp_1_1algorithms_1_1SpikeDetector_1af0c314936fb82a94fba8b550fb0ee977" prot="private" virt="non-virtual"><scope>dsp::algorithms::SpikeDetector</scope><name>peak_countdown_</name></member>
+      <member refid="classdsp_1_1algorithms_1_1SpikeDetector_1a6228f3df8095e74bf177143868869d74" prot="private" virt="non-virtual"><scope>dsp::algorithms::SpikeDetector</scope><name>peak_found_</name></member>
+      <member refid="classdsp_1_1algorithms_1_1SpikeDetector_1ad5853a24ebdb3a5b0321bc32b9ecde2d" prot="public" virt="non-virtual"><scope>dsp::algorithms::SpikeDetector</scope><name>peak_life_time</name></member>
+      <member refid="classdsp_1_1algorithms_1_1SpikeDetector_1ab1bd9816a60e33c196d959f9f46954ae" prot="private" virt="non-virtual"><scope>dsp::algorithms::SpikeDetector</scope><name>peak_life_time_</name></member>
+      <member refid="classdsp_1_1algorithms_1_1SpikeDetector_1abd31c18a1baec487b799733637303afa" prot="private" virt="non-virtual"><scope>dsp::algorithms::SpikeDetector</scope><name>prepare_peak_detection</name></member>
+      <member refid="classdsp_1_1algorithms_1_1SpikeDetector_1aee26399be66e7c3d1e8fb3fa913b395e" prot="private" virt="non-virtual"><scope>dsp::algorithms::SpikeDetector</scope><name>previous_sample_</name></member>
+      <member refid="classdsp_1_1algorithms_1_1SpikeDetector_1a2807f9cb7ba2552d3bf5994fdd21bdfd" prot="public" virt="non-virtual"><scope>dsp::algorithms::SpikeDetector</scope><name>reset</name></member>
+      <member refid="classdsp_1_1algorithms_1_1SpikeDetector_1abb9e1dae9e27ac513754546bd172accf" prot="public" virt="non-virtual"><scope>dsp::algorithms::SpikeDetector</scope><name>set_peak_life_time</name></member>
+      <member refid="classdsp_1_1algorithms_1_1SpikeDetector_1aed6e0405128d3e789ff70482bf415161" prot="public" virt="non-virtual"><scope>dsp::algorithms::SpikeDetector</scope><name>set_threshold</name></member>
+      <member refid="classdsp_1_1algorithms_1_1SpikeDetector_1aa060a00845407e0bd2beacf1c1812c96" prot="private" virt="non-virtual"><scope>dsp::algorithms::SpikeDetector</scope><name>sign_</name></member>
+      <member refid="classdsp_1_1algorithms_1_1SpikeDetector_1a0c73bd39ec7f2ed48db57653dcd0cd0a" prot="private" virt="non-virtual"><scope>dsp::algorithms::SpikeDetector</scope><name>slope_</name></member>
+      <member refid="classdsp_1_1algorithms_1_1SpikeDetector_1a0d3cb45bb81222185fbcf89caf3a4af2" prot="private" virt="non-virtual"><scope>dsp::algorithms::SpikeDetector</scope><name>spike_timestamp_</name></member>
+      <member refid="classdsp_1_1algorithms_1_1SpikeDetector_1ae72e3b37ced84b545dcdf50c28a6489e" prot="public" virt="non-virtual"><scope>dsp::algorithms::SpikeDetector</scope><name>SpikeDetector</name></member>
+      <member refid="classdsp_1_1algorithms_1_1SpikeDetector_1a5b9c5e858dba4adb149cbed8ed0eef86" prot="public" virt="non-virtual"><scope>dsp::algorithms::SpikeDetector</scope><name>threshold</name></member>
+      <member refid="classdsp_1_1algorithms_1_1SpikeDetector_1a10d99f360bfff0bd05668217073443a0" prot="private" virt="non-virtual"><scope>dsp::algorithms::SpikeDetector</scope><name>threshold_</name></member>
+      <member refid="classdsp_1_1algorithms_1_1SpikeDetector_1aec5a19d8fc5592d827be884933050197" prot="public" virt="non-virtual"><scope>dsp::algorithms::SpikeDetector</scope><name>timestamp_detected_spike</name></member>
+      <member refid="classdsp_1_1algorithms_1_1SpikeDetector_1a852d080dbdda2acee99b8fad262c1c3a" prot="private" virt="non-virtual"><scope>dsp::algorithms::SpikeDetector</scope><name>update_slope</name></member>
+      <member refid="classdsp_1_1algorithms_1_1SpikeDetector_1ad104600ec11ddd8fbe5fe75ba78320ca" prot="public" virt="non-virtual"><scope>dsp::algorithms::SpikeDetector</scope><name>~SpikeDetector</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

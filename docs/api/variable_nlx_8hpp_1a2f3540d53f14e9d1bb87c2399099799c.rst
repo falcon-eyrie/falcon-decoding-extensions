@@ -1,0 +1,14 @@
+.. _exhale_variable_nlx_8hpp_1a2f3540d53f14e9d1bb87c2399099799c:
+
+Variable nlx::ERROR_TOO_SMALL_PACKET
+====================================
+
+- Defined in :ref:`file_lib_neuralynx_nlx.hpp`
+
+
+Variable Documentation
+----------------------
+
+
+.. doxygenvariable:: nlx::ERROR_TOO_SMALL_PACKET
+   :project: falcon

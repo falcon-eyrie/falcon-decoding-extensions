@@ -1,0 +1,88 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="structnsSpikeType_1_1Parameters" kind="struct" language="C++" prot="public">
+    <compoundname>nsSpikeType::Parameters</compoundname>
+      <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structnsSpikeType_1_1Parameters_1a34ab79029d56119f414a0475ede3bd8d" prot="public" static="no" mutable="no">
+        <type>double</type>
+        <definition>double nsSpikeType::Parameters::buffer_size</definition>
+        <argsstring></argsstring>
+        <name>buffer_size</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="datatypes/spikedata/spikedata.hpp" line="38" column="10" bodyfile="datatypes/spikedata/spikedata.hpp" bodystart="38" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structnsSpikeType_1_1Parameters_1a0c0554d2511bd87f329703341a154a42" prot="public" static="no" mutable="no">
+        <type>unsigned int</type>
+        <definition>unsigned int nsSpikeType::Parameters::nchannels</definition>
+        <argsstring></argsstring>
+        <name>nchannels</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="datatypes/spikedata/spikedata.hpp" line="39" column="16" bodyfile="datatypes/spikedata/spikedata.hpp" bodystart="39" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structnsSpikeType_1_1Parameters_1aa9798bca334fef44cf6b19fbcb80befd" prot="public" static="no" mutable="no">
+        <type>double</type>
+        <definition>double nsSpikeType::Parameters::sample_rate</definition>
+        <argsstring></argsstring>
+        <name>sample_rate</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="datatypes/spikedata/spikedata.hpp" line="40" column="10" bodyfile="datatypes/spikedata/spikedata.hpp" bodystart="40" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="public-func">
+      <memberdef kind="function" id="structnsSpikeType_1_1Parameters_1a4f2444a07b76ed01980897e6caa8cd19" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>nsSpikeType::Parameters::Parameters</definition>
+        <argsstring>(double bufsize=0., unsigned int nchan=0, double rate=0.)</argsstring>
+        <name>Parameters</name>
+        <param>
+          <type>double</type>
+          <declname>bufsize</declname>
+          <defval>0.</defval>
+        </param>
+        <param>
+          <type>unsigned int</type>
+          <declname>nchan</declname>
+          <defval>0</defval>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>rate</declname>
+          <defval>0.</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="datatypes/spikedata/spikedata.hpp" line="35" column="3" bodyfile="datatypes/spikedata/spikedata.hpp" bodystart="35" bodyend="36"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="datatypes/spikedata/spikedata.hpp" line="34" column="17" bodyfile="datatypes/spikedata/spikedata.hpp" bodystart="34" bodyend="41"/>
+    <listofallmembers>
+      <member refid="structnsSpikeType_1_1Parameters_1a34ab79029d56119f414a0475ede3bd8d" prot="public" virt="non-virtual"><scope>nsSpikeType::Parameters</scope><name>buffer_size</name></member>
+      <member refid="structnsSpikeType_1_1Parameters_1a0c0554d2511bd87f329703341a154a42" prot="public" virt="non-virtual"><scope>nsSpikeType::Parameters</scope><name>nchannels</name></member>
+      <member refid="structnsSpikeType_1_1Parameters_1a4f2444a07b76ed01980897e6caa8cd19" prot="public" virt="non-virtual"><scope>nsSpikeType::Parameters</scope><name>Parameters</name></member>
+      <member refid="structnsSpikeType_1_1Parameters_1aa9798bca334fef44cf6b19fbcb80befd" prot="public" virt="non-virtual"><scope>nsSpikeType::Parameters</scope><name>sample_rate</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

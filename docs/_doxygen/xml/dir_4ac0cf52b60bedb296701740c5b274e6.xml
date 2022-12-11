@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="dir_4ac0cf52b60bedb296701740c5b274e6" kind="dir">
+    <compoundname>processors</compoundname>
+    <innerdir refid="dir_af5233a1cfdeb506f812c6d385de2b7b">processors/likelihoodsmerger</innerdir>
+    <innerdir refid="dir_9bd60ed79fbd08d5dbf8940ca8dec6b3">processors/multilikelihoodsource</innerdir>
+    <innerdir refid="dir_edbe85839b1be1d6fcc0cf54dba06d45">processors/onlinedecoder</innerdir>
+    <innerdir refid="dir_8d49acda5955dc9af22ea40fd275e79c">processors/onlineencoder</innerdir>
+    <innerdir refid="dir_730b3e21f67e154d590b7e3c61cab8fe">processors/replaydetector</innerdir>
+    <innerdir refid="dir_38cd97f54f5d2ce496e3be7443397357">processors/spatialfeatures</innerdir>
+    <innerdir refid="dir_885fa6bfa033eed7b26b6043165c6347">processors/spatialfilter</innerdir>
+    <innerdir refid="dir_82abc3f1c73008e8e2dd5631443ad7a1">processors/spikefeatures</innerdir>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="processors/"/>
+  </compounddef>
+</doxygen>

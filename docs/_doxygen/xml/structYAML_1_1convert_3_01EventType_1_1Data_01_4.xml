@@ -1,0 +1,57 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="structYAML_1_1convert_3_01EventType_1_1Data_01_4" kind="struct" language="C++" prot="public">
+    <compoundname>YAML::convert&lt; EventType::Data &gt;</compoundname>
+    <templateparamlist>
+    </templateparamlist>
+      <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="structYAML_1_1convert_3_01EventType_1_1Data_01_4_1acdbbc4bffe3f6a4911a8bd458bcf9c88" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>Node</type>
+        <definition>static Node YAML::convert&lt; EventType::Data &gt;::encode</definition>
+        <argsstring>(const EventType::Data &amp;rhs)</argsstring>
+        <name>encode</name>
+        <param>
+          <type>const EventType::Data &amp;</type>
+          <declname>rhs</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="datatypes/eventdata/eventdata.hpp" line="100" column="15" bodyfile="datatypes/eventdata/eventdata.hpp" bodystart="100" bodyend="104"/>
+      </memberdef>
+      <memberdef kind="function" id="structYAML_1_1convert_3_01EventType_1_1Data_01_4_1a81e55b1e70065d4b5c19882b787cac91" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool YAML::convert&lt; EventType::Data &gt;::decode</definition>
+        <argsstring>(const Node &amp;node, EventType::Data &amp;rhs)</argsstring>
+        <name>decode</name>
+        <param>
+          <type>const Node &amp;</type>
+          <declname>node</declname>
+        </param>
+        <param>
+          <type>EventType::Data &amp;</type>
+          <declname>rhs</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="datatypes/eventdata/eventdata.hpp" line="106" column="15" bodyfile="datatypes/eventdata/eventdata.hpp" bodystart="106" bodyend="109"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="datatypes/eventdata/eventdata.hpp" line="99" column="26" bodyfile="datatypes/eventdata/eventdata.hpp" bodystart="99" bodyend="110"/>
+    <listofallmembers>
+      <member refid="structYAML_1_1convert_3_01EventType_1_1Data_01_4_1a81e55b1e70065d4b5c19882b787cac91" prot="public" virt="non-virtual"><scope>YAML::convert&lt; EventType::Data &gt;</scope><name>decode</name></member>
+      <member refid="structYAML_1_1convert_3_01EventType_1_1Data_01_4_1acdbbc4bffe3f6a4911a8bd458bcf9c88" prot="public" virt="non-virtual"><scope>YAML::convert&lt; EventType::Data &gt;</scope><name>encode</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

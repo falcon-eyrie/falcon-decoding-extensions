@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="dir_61dbee7faf8062fd7e19a5b8dc6b4997" kind="dir">
+    <compoundname>processors/dummysink</compoundname>
+    <innerfile refid="dummysink_8cpp">dummysink.cpp</innerfile>
+    <innerfile refid="dummysink_8hpp">dummysink.hpp</innerfile>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="processors/dummysink/"/>
+  </compounddef>
+</doxygen>

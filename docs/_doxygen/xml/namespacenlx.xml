@@ -1,0 +1,638 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="namespacenlx" kind="namespace" language="C++">
+    <compoundname>nlx</compoundname>
+    <innerclass refid="structnlx_1_1____attribute____" prot="public">nlx::__attribute__</innerclass>
+    <innerclass refid="structnlx_1_1ErrorNLXVT" prot="public">nlx::ErrorNLXVT</innerclass>
+    <innerclass refid="classnlx_1_1NlxSignalRecord" prot="public">nlx::NlxSignalRecord</innerclass>
+    <innerclass refid="classnlx_1_1NlxStatistics" prot="public">nlx::NlxStatistics</innerclass>
+      <sectiondef kind="var">
+      <memberdef kind="variable" id="nlx_8hpp_1a08e24089996d119081d4c2d1422ad2ee" prot="public" static="no" constexpr="yes" mutable="no">
+        <type>constexpr uint16_t</type>
+        <definition>constexpr uint16_t nlx::NLX_NFIELDS_EXTRA</definition>
+        <argsstring></argsstring>
+        <name>NLX_NFIELDS_EXTRA</name>
+        <initializer>= 10</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/neuralynx/nlx.hpp" line="45" column="20" bodyfile="lib/neuralynx/nlx.hpp" bodystart="45" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="nlx_8hpp_1aa024eeeac1cb5058758bc89e931a2c80" prot="public" static="no" constexpr="yes" mutable="no">
+        <type>constexpr uint16_t</type>
+        <definition>constexpr uint16_t nlx::NLX_FIELDBYTESIZE</definition>
+        <argsstring></argsstring>
+        <name>NLX_FIELDBYTESIZE</name>
+        <initializer>= 4</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/neuralynx/nlx.hpp" line="46" column="20" bodyfile="lib/neuralynx/nlx.hpp" bodystart="46" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="nlx_8hpp_1aa3036c7b2285041400711bfca5e9bf8a" prot="public" static="no" constexpr="yes" mutable="no">
+        <type>constexpr uint16_t</type>
+        <definition>constexpr uint16_t nlx::SUCCESS_READING_BUFFER</definition>
+        <argsstring></argsstring>
+        <name>SUCCESS_READING_BUFFER</name>
+        <initializer>= 0</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/neuralynx/nlx.hpp" line="60" column="20" bodyfile="lib/neuralynx/nlx.hpp" bodystart="60" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="nlx_8hpp_1a805d881083cdb9348304bc28239660e0" prot="public" static="no" constexpr="yes" mutable="no">
+        <type>constexpr uint16_t</type>
+        <definition>constexpr uint16_t nlx::ERROR_NLX_FIELD_STX</definition>
+        <argsstring></argsstring>
+        <name>ERROR_NLX_FIELD_STX</name>
+        <initializer>= 2</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/neuralynx/nlx.hpp" line="61" column="20" bodyfile="lib/neuralynx/nlx.hpp" bodystart="61" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="nlx_8hpp_1a9b01e40b8391973cd9b49bc659803bf8" prot="public" static="no" constexpr="yes" mutable="no">
+        <type>constexpr uint16_t</type>
+        <definition>constexpr uint16_t nlx::ERROR_NLX_FIELD_RAWPACKETID</definition>
+        <argsstring></argsstring>
+        <name>ERROR_NLX_FIELD_RAWPACKETID</name>
+        <initializer>= 3</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/neuralynx/nlx.hpp" line="62" column="20" bodyfile="lib/neuralynx/nlx.hpp" bodystart="62" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="nlx_8hpp_1a667adccad26063f92570e97996ac3d6e" prot="public" static="no" constexpr="yes" mutable="no">
+        <type>constexpr uint16_t</type>
+        <definition>constexpr uint16_t nlx::ERROR_NLX_FIELD_PACKETSIZE</definition>
+        <argsstring></argsstring>
+        <name>ERROR_NLX_FIELD_PACKETSIZE</name>
+        <initializer>= 5</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/neuralynx/nlx.hpp" line="63" column="20" bodyfile="lib/neuralynx/nlx.hpp" bodystart="63" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="nlx_8hpp_1a2f3540d53f14e9d1bb87c2399099799c" prot="public" static="no" constexpr="yes" mutable="no">
+        <type>constexpr uint16_t</type>
+        <definition>constexpr uint16_t nlx::ERROR_TOO_SMALL_PACKET</definition>
+        <argsstring></argsstring>
+        <name>ERROR_TOO_SMALL_PACKET</name>
+        <initializer>= 4</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/neuralynx/nlx.hpp" line="64" column="20" bodyfile="lib/neuralynx/nlx.hpp" bodystart="64" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="nlx_8hpp_1a9edd543e8de1566d8ef4efe52e7eaf91" prot="public" static="no" constexpr="yes" mutable="no">
+        <type>constexpr uint16_t</type>
+        <definition>constexpr uint16_t nlx::ERROR_BAD_CRC</definition>
+        <argsstring></argsstring>
+        <name>ERROR_BAD_CRC</name>
+        <initializer>= 1</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/neuralynx/nlx.hpp" line="65" column="20" bodyfile="lib/neuralynx/nlx.hpp" bodystart="65" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="nlx_8hpp_1a9cc259dd77e971d1a490f6d1c18eff80" prot="public" static="no" constexpr="yes" mutable="no">
+        <type>constexpr uint16_t</type>
+        <definition>constexpr uint16_t nlx::NLX_FIELD_STX</definition>
+        <argsstring></argsstring>
+        <name>NLX_FIELD_STX</name>
+        <initializer>= 0</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/neuralynx/nlx.hpp" line="68" column="20" bodyfile="lib/neuralynx/nlx.hpp" bodystart="68" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="nlx_8hpp_1a35021fcc6de85301fbd3230c1d15a7c1" prot="public" static="no" constexpr="yes" mutable="no">
+        <type>constexpr uint16_t</type>
+        <definition>constexpr uint16_t nlx::NLX_FIELD_RAWPACKETID</definition>
+        <argsstring></argsstring>
+        <name>NLX_FIELD_RAWPACKETID</name>
+        <initializer>= 1</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/neuralynx/nlx.hpp" line="69" column="20" bodyfile="lib/neuralynx/nlx.hpp" bodystart="69" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="nlx_8hpp_1a31da7f65dcaab39eda18e8e44822b039" prot="public" static="no" constexpr="yes" mutable="no">
+        <type>constexpr uint16_t</type>
+        <definition>constexpr uint16_t nlx::NLX_FIELD_PACKETSIZE</definition>
+        <argsstring></argsstring>
+        <name>NLX_FIELD_PACKETSIZE</name>
+        <initializer>= 2</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/neuralynx/nlx.hpp" line="70" column="20" bodyfile="lib/neuralynx/nlx.hpp" bodystart="70" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="nlx_8hpp_1ae984c47a225629f498216eda5c2fb8e5" prot="public" static="no" constexpr="yes" mutable="no">
+        <type>constexpr uint16_t</type>
+        <definition>constexpr uint16_t nlx::NLX_FIELD_TIMESTAMP_HIGH</definition>
+        <argsstring></argsstring>
+        <name>NLX_FIELD_TIMESTAMP_HIGH</name>
+        <initializer>= 3</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/neuralynx/nlx.hpp" line="71" column="20" bodyfile="lib/neuralynx/nlx.hpp" bodystart="71" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="nlx_8hpp_1a8e6d891b5f018060859b306dd08642d8" prot="public" static="no" constexpr="yes" mutable="no">
+        <type>constexpr uint16_t</type>
+        <definition>constexpr uint16_t nlx::NLX_FIELD_TIMESTAMP_LOW</definition>
+        <argsstring></argsstring>
+        <name>NLX_FIELD_TIMESTAMP_LOW</name>
+        <initializer>= 4</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/neuralynx/nlx.hpp" line="72" column="20" bodyfile="lib/neuralynx/nlx.hpp" bodystart="72" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="nlx_8hpp_1a4517a8c377b4dd13403d55b8f4f572cb" prot="public" static="no" constexpr="yes" mutable="no">
+        <type>constexpr uint16_t</type>
+        <definition>constexpr uint16_t nlx::NLX_FIELD_DIO</definition>
+        <argsstring></argsstring>
+        <name>NLX_FIELD_DIO</name>
+        <initializer>= 6</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/neuralynx/nlx.hpp" line="73" column="20" bodyfile="lib/neuralynx/nlx.hpp" bodystart="73" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="nlx_8hpp_1ac2d8275c025ae7436640bcb2786123d8" prot="public" static="no" constexpr="yes" mutable="no">
+        <type>constexpr uint16_t</type>
+        <definition>constexpr uint16_t nlx::NLX_FIELD_EXTRA_FIRST</definition>
+        <argsstring></argsstring>
+        <name>NLX_FIELD_EXTRA_FIRST</name>
+        <initializer>= 7</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/neuralynx/nlx.hpp" line="74" column="20" bodyfile="lib/neuralynx/nlx.hpp" bodystart="74" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="nlx_8hpp_1a5e79af806bb9fcda9f5f34587d04858a" prot="public" static="no" constexpr="yes" mutable="no">
+        <type>constexpr uint16_t</type>
+        <definition>constexpr uint16_t nlx::NLX_FIELD_DATA_FIRST</definition>
+        <argsstring></argsstring>
+        <name>NLX_FIELD_DATA_FIRST</name>
+        <initializer>=
+    NLX_FIELD_EXTRA_FIRST + NLX_NFIELDS_EXTRA</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/neuralynx/nlx.hpp" line="75" column="20" bodyfile="lib/neuralynx/nlx.hpp" bodystart="75" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="nlx_8hpp_1a2b35a6aca208c2783a7382e5762b444a" prot="public" static="no" constexpr="yes" mutable="no">
+        <type>constexpr double</type>
+        <definition>constexpr double nlx::NLX_AD_BIT_MICROVOLTS</definition>
+        <argsstring></argsstring>
+        <name>NLX_AD_BIT_MICROVOLTS</name>
+        <initializer>= 0.015624999960550667</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/neuralynx/nlx.hpp" line="78" column="18" bodyfile="lib/neuralynx/nlx.hpp" bodystart="78" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="nlx_8hpp_1ab542d81cfffe7d0586f555d6c9c642b1" prot="public" static="no" constexpr="yes" mutable="no">
+        <type>constexpr int32_t</type>
+        <definition>constexpr int32_t nlx::NLX_STX</definition>
+        <argsstring></argsstring>
+        <name>NLX_STX</name>
+        <initializer>= 2048</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/neuralynx/nlx.hpp" line="79" column="19" bodyfile="lib/neuralynx/nlx.hpp" bodystart="79" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="nlx_8hpp_1a799e3d8dcda5e7481c75693ed5064e47" prot="public" static="no" constexpr="yes" mutable="no">
+        <type>constexpr int32_t</type>
+        <definition>constexpr int32_t nlx::NLX_RAWPACKETID</definition>
+        <argsstring></argsstring>
+        <name>NLX_RAWPACKETID</name>
+        <initializer>= 1</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/neuralynx/nlx.hpp" line="80" column="19" bodyfile="lib/neuralynx/nlx.hpp" bodystart="80" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="nlx_8hpp_1a773646d699c4f99c22fb997afe52a52d" prot="public" static="no" constexpr="yes" mutable="no">
+        <type>constexpr uint16_t</type>
+        <definition>constexpr uint16_t nlx::NLX_DEFAULT_NCHANNELS</definition>
+        <argsstring></argsstring>
+        <name>NLX_DEFAULT_NCHANNELS</name>
+        <initializer>= 128</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/neuralynx/nlx.hpp" line="81" column="20" bodyfile="lib/neuralynx/nlx.hpp" bodystart="81" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="nlx_8hpp_1a413911c9a684bd49c9c13ad06c1af36c" prot="public" static="no" constexpr="yes" mutable="no">
+        <type>constexpr uint16_t</type>
+        <definition>constexpr uint16_t nlx::NLX_MAX_NCHANNELS</definition>
+        <argsstring></argsstring>
+        <name>NLX_MAX_NCHANNELS</name>
+        <initializer>= 1024</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/neuralynx/nlx.hpp" line="82" column="20" bodyfile="lib/neuralynx/nlx.hpp" bodystart="82" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="nlx_8hpp_1a66ae304fcca5a27962a26c28cd7e745b" prot="public" static="no" constexpr="yes" mutable="no">
+        <type>constexpr double</type>
+        <definition>constexpr double nlx::NLX_SIGNAL_SAMPLING_FREQUENCY</definition>
+        <argsstring></argsstring>
+        <name>NLX_SIGNAL_SAMPLING_FREQUENCY</name>
+        <initializer>= 32000</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/neuralynx/nlx.hpp" line="83" column="18" bodyfile="lib/neuralynx/nlx.hpp" bodystart="83" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="nlx_8hpp_1a2aa71f5c2bfc1b0dd4cdd17185c412e2" prot="public" static="no" constexpr="yes" mutable="no">
+        <type>constexpr unsigned int</type>
+        <definition>constexpr unsigned int nlx::NLX_DEFAULT_BUFFERSIZE</definition>
+        <argsstring></argsstring>
+        <name>NLX_DEFAULT_BUFFERSIZE</name>
+        <initializer>=
+    NLX_PACKETBYTESIZE(NLX_DEFAULT_NCHANNELS)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/neuralynx/nlx.hpp" line="84" column="24" bodyfile="lib/neuralynx/nlx.hpp" bodystart="84" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="nlx_8hpp_1abdd14c66b8e18fcbf17f9e1496eea781" prot="public" static="no" mutable="no">
+        <type>const double</type>
+        <definition>const double nlx::NLX_VIDEO_SAMPLING_FREQUENCY</definition>
+        <argsstring></argsstring>
+        <name>NLX_VIDEO_SAMPLING_FREQUENCY</name>
+        <initializer>= 25</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/neuralynx/nlx.hpp" line="87" column="14" bodyfile="lib/neuralynx/nlx.hpp" bodystart="87" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="nlx_8hpp_1a586720ef6d3c851d285a56b27cee5384" prot="public" static="no" mutable="no">
+        <type>const int</type>
+        <definition>const int nlx::VTRecNumTransitionBitfields</definition>
+        <argsstring></argsstring>
+        <name>VTRecNumTransitionBitfields</name>
+        <initializer>=
+    400</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Number of VT bitfield transitions stored in the VideoRec::dwPoints array </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/neuralynx/nlx.hpp" line="88" column="11" bodyfile="lib/neuralynx/nlx.hpp" bodystart="88" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="nlx_8hpp_1ac696a720ae1ca06d5c507b539400183f" prot="public" static="no" mutable="no">
+        <type>const int</type>
+        <definition>const int nlx::VTRecNumTargets</definition>
+        <argsstring></argsstring>
+        <name>VTRecNumTargets</name>
+        <initializer>= 50</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Number of VT bitfield transitions stored in the VideoRec::dntargets array </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/neuralynx/nlx.hpp" line="91" column="11" bodyfile="lib/neuralynx/nlx.hpp" bodystart="91" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="nlx_8hpp_1af7a9285d0bddc72ea4aa1c83e6d159f5" prot="public" static="no" mutable="no">
+        <type>const std::uint16_t</type>
+        <definition>const std::uint16_t nlx::VTRecSWST</definition>
+        <argsstring></argsstring>
+        <name>VTRecSWST</name>
+        <initializer>=
+    0x800</initializer>
+        <briefdescription>
+<para>Value always used for VideoRec::swstx. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/neuralynx/nlx.hpp" line="93" column="21" bodyfile="lib/neuralynx/nlx.hpp" bodystart="93" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="nlx_8hpp_1aeab2882329eaeae706183c17cbf68f29" prot="public" static="no" mutable="no">
+        <type>const std::array&lt; std::int32_t, 2 &gt;</type>
+        <definition>const std::array&lt;std::int32_t, 2&gt; nlx::NLX_VIDEO_RESOLUTION</definition>
+        <argsstring></argsstring>
+        <name>NLX_VIDEO_RESOLUTION</name>
+        <initializer>= {{720, 576}}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/neuralynx/nlx.hpp" line="134" column="18" bodyfile="lib/neuralynx/nlx.hpp" bodystart="134" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="nlx_8hpp_1a68e6f97b6091f943778acad5d7ddddbb" prot="public" static="no" constexpr="yes" mutable="no">
+        <type>constexpr decltype(NLX_SIGNAL_SAMPLING_FREQUENCY)</type>
+        <definition>constexpr decltype(NLX_SIGNAL_SAMPLING_FREQUENCY) nlx::SAMPLING_PERIOD_MICROSEC</definition>
+        <argsstring></argsstring>
+        <name>SAMPLING_PERIOD_MICROSEC</name>
+        <initializer>=
+    1e6 / NLX_SIGNAL_SAMPLING_FREQUENCY</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/neuralynx/nlx.hpp" line="244" column="20" bodyfile="lib/neuralynx/nlx.hpp" bodystart="244" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="nlx_8hpp_1a7eb5ae415a79b5b8230b237e99bc2926" prot="public" static="no" mutable="no">
+        <type>const uint64_t</type>
+        <definition>const uint64_t nlx::MAX_ALLOWABLE_TIMEGAP_MICROSECONDS</definition>
+        <argsstring></argsstring>
+        <name>MAX_ALLOWABLE_TIMEGAP_MICROSECONDS</name>
+        <initializer>=
+    trunc(SAMPLING_PERIOD_MICROSEC) + 1</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/neuralynx/nlx.hpp" line="248" column="16" bodyfile="lib/neuralynx/nlx.hpp" bodystart="248" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="nlx_8hpp_1aa49b0d20a95574f791832923809eac3b" prot="public" static="no" constexpr="yes" mutable="no">
+        <type>constexpr uint64_t</type>
+        <definition>constexpr uint64_t nlx::INVALID_TIMESTAMP</definition>
+        <argsstring></argsstring>
+        <name>INVALID_TIMESTAMP</name>
+        <initializer>= std::numeric_limits&lt;uint64_t&gt;::max()</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/neuralynx/nlx.hpp" line="251" column="20" bodyfile="lib/neuralynx/nlx.hpp" bodystart="251" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="func">
+      <memberdef kind="function" id="nlx_8hpp_1acf8b533d685a7a2e8e2c5864c1b7dcf0" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>constexpr uint16_t</type>
+        <definition>constexpr uint16_t nlx::NLX_NFIELDS</definition>
+        <argsstring>(uint16_t c)</argsstring>
+        <name>NLX_NFIELDS</name>
+        <param>
+          <type>uint16_t</type>
+          <declname>c</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/neuralynx/nlx.hpp" line="47" column="20" bodyfile="lib/neuralynx/nlx.hpp" bodystart="47" bodyend="49"/>
+      </memberdef>
+      <memberdef kind="function" id="nlx_8hpp_1a43f40d27edc98bf05d739557615a75f8" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>constexpr uint16_t</type>
+        <definition>constexpr uint16_t nlx::NLX_PACKETBYTESIZE</definition>
+        <argsstring>(uint16_t c)</argsstring>
+        <name>NLX_PACKETBYTESIZE</name>
+        <param>
+          <type>uint16_t</type>
+          <declname>c</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/neuralynx/nlx.hpp" line="50" column="20" bodyfile="lib/neuralynx/nlx.hpp" bodystart="50" bodyend="52"/>
+      </memberdef>
+      <memberdef kind="function" id="nlx_8hpp_1a54424596e072684ce3c8b12de8fbd34a" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>constexpr uint16_t</type>
+        <definition>constexpr uint16_t nlx::NLX_NCHANNELS_FROM_PACKETBYTESIZE</definition>
+        <argsstring>(uint16_t sz)</argsstring>
+        <name>NLX_NCHANNELS_FROM_PACKETBYTESIZE</name>
+        <param>
+          <type>uint16_t</type>
+          <declname>sz</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/neuralynx/nlx.hpp" line="53" column="20" bodyfile="lib/neuralynx/nlx.hpp" bodystart="53" bodyend="55"/>
+      </memberdef>
+      <memberdef kind="function" id="nlx_8hpp_1a5b4979a51b1321e13522173c7e4c31d1" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>constexpr uint16_t</type>
+        <definition>constexpr uint16_t nlx::NLX_NCHANNELS_FROM_NFIELDS</definition>
+        <argsstring>(uint16_t n)</argsstring>
+        <name>NLX_NCHANNELS_FROM_NFIELDS</name>
+        <param>
+          <type>uint16_t</type>
+          <declname>n</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/neuralynx/nlx.hpp" line="56" column="20" bodyfile="lib/neuralynx/nlx.hpp" bodystart="56" bodyend="58"/>
+      </memberdef>
+      <memberdef kind="function" id="nlx_8hpp_1a5da5fca9bc3f41fd07c206ed814960b0" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool nlx::valid_nlx_vt</definition>
+        <argsstring>(VideoRec *vt_record, std::uint16_t vt_id, ErrorNLXVT::Code &amp;error_code, decltype(NLX_VIDEO_RESOLUTION) resolution)</argsstring>
+        <name>valid_nlx_vt</name>
+        <param>
+          <type>VideoRec *</type>
+          <declname>vt_record</declname>
+        </param>
+        <param>
+          <type>std::uint16_t</type>
+          <declname>vt_id</declname>
+        </param>
+        <param>
+          <type>ErrorNLXVT::Code &amp;</type>
+          <declname>error_code</declname>
+        </param>
+        <param>
+          <type>decltype(NLX_VIDEO_RESOLUTION)</type>
+          <declname>resolution</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/neuralynx/nlx.hpp" line="136" column="6" bodyfile="lib/neuralynx/nlx.cpp" bodystart="27" bodyend="53" declfile="lib/neuralynx/nlx.hpp" declline="136" declcolumn="6"/>
+      </memberdef>
+      <memberdef kind="function" id="nlx_8hpp_1a9e2a10f362ed5987c6bf68b262ccea15" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>const unsigned int</type>
+        <definition>const unsigned int nlx::nlx_field_data_last</definition>
+        <argsstring>(unsigned int nchannels=NLX_DEFAULT_NCHANNELS)</argsstring>
+        <name>nlx_field_data_last</name>
+        <param>
+          <type>unsigned int</type>
+          <declname>nchannels</declname>
+          <defval>NLX_DEFAULT_NCHANNELS</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/neuralynx/nlx.hpp" line="141" column="1" bodyfile="lib/neuralynx/nlx.hpp" bodystart="141" bodyend="143"/>
+      </memberdef>
+      <memberdef kind="function" id="nlx_8hpp_1a1b7d2f5413e2399cc91afe1c4acc4ea3" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>const unsigned int</type>
+        <definition>const unsigned int nlx::nlx_field_crc</definition>
+        <argsstring>(unsigned int nchannels=NLX_DEFAULT_NCHANNELS)</argsstring>
+        <name>nlx_field_crc</name>
+        <param>
+          <type>unsigned int</type>
+          <declname>nchannels</declname>
+          <defval>NLX_DEFAULT_NCHANNELS</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/neuralynx/nlx.hpp" line="145" column="1" bodyfile="lib/neuralynx/nlx.hpp" bodystart="145" bodyend="147"/>
+      </memberdef>
+      <memberdef kind="function" id="nlx_8hpp_1a5037fccbaf1bb16bfe324a9956f082b8" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>const int32_t</type>
+        <definition>const int32_t nlx::nlx_packetsize</definition>
+        <argsstring>(unsigned int nchannels=NLX_DEFAULT_NCHANNELS)</argsstring>
+        <name>nlx_packetsize</name>
+        <param>
+          <type>unsigned int</type>
+          <declname>nchannels</declname>
+          <defval>NLX_DEFAULT_NCHANNELS</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/neuralynx/nlx.hpp" line="149" column="1" bodyfile="lib/neuralynx/nlx.hpp" bodystart="149" bodyend="151"/>
+      </memberdef>
+      <memberdef kind="function" id="nlx_8hpp_1aa67d73b030779ad868c287d2164ddc1a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>uint64_t</type>
+        <definition>uint64_t nlx::CheckTimestamp</definition>
+        <argsstring>(const NlxSignalRecord &amp;rec, uint64_t &amp;last_timestamp, NlxStatistics &amp;stats)</argsstring>
+        <name>CheckTimestamp</name>
+        <param>
+          <type>const <ref refid="classnlx_1_1NlxSignalRecord" kindref="compound">NlxSignalRecord</ref> &amp;</type>
+          <declname>rec</declname>
+        </param>
+        <param>
+          <type>uint64_t &amp;</type>
+          <declname>last_timestamp</declname>
+        </param>
+        <param>
+          <type><ref refid="classnlx_1_1NlxStatistics" kindref="compound">NlxStatistics</ref> &amp;</type>
+          <declname>stats</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/neuralynx/nlx.hpp" line="269" column="10" bodyfile="lib/neuralynx/nlx.cpp" bodystart="309" bodyend="331" declfile="lib/neuralynx/nlx.hpp" declline="269" declcolumn="10"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="lib/neuralynx/nlx.hpp" line="30" column="13"/>
+  </compounddef>
+</doxygen>

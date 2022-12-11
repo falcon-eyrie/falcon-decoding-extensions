@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="dir_e127d596abdc9631ffab8ccecc7bd91f" kind="dir">
+    <compoundname>datatypes/eventdata</compoundname>
+    <innerfile refid="eventdata_8cpp">eventdata.cpp</innerfile>
+    <innerfile refid="eventdata_8hpp">eventdata.hpp</innerfile>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="datatypes/eventdata/"/>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,222 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="classMultiChannelFilter" kind="class" language="C++" prot="public">
+    <compoundname>MultiChannelFilter</compoundname>
+    <basecompoundref prot="public" virt="non-virtual">IProcessor</basecompoundref>
+      <sectiondef kind="protected-attrib">
+      <memberdef kind="variable" id="classMultiChannelFilter_1a8ea50491f55d16977e5d4a59eefa4375" prot="protected" static="no" mutable="no">
+        <type>std::unique_ptr&lt; <ref refid="classdsp_1_1filter_1_1IFilter" kindref="compound">dsp::filter::IFilter</ref> &gt;</type>
+        <definition>std::unique_ptr&lt;dsp::filter::IFilter&gt; MultiChannelFilter::filter_template_</definition>
+        <argsstring></argsstring>
+        <name>filter_template_</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/multichannelfilter/multichannelfilter.hpp" line="41" column="19" bodyfile="processors/multichannelfilter/multichannelfilter.hpp" bodystart="41" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classMultiChannelFilter_1a4f346309417a0cc927428040482c317a" prot="protected" static="no" mutable="no">
+        <type>std::vector&lt; std::unique_ptr&lt; <ref refid="classdsp_1_1filter_1_1IFilter" kindref="compound">dsp::filter::IFilter</ref> &gt; &gt;</type>
+        <definition>std::vector&lt;std::unique_ptr&lt;dsp::filter::IFilter&gt; &gt; MultiChannelFilter::filters_</definition>
+        <argsstring></argsstring>
+        <name>filters_</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/multichannelfilter/multichannelfilter.hpp" line="42" column="15" bodyfile="processors/multichannelfilter/multichannelfilter.hpp" bodystart="42" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classMultiChannelFilter_1afab6dd081b54bbc904f2a1622bf89e4b" prot="protected" static="no" mutable="no">
+        <type>PortIn&lt; TimeSeriesType&lt; double &gt; &gt; *</type>
+        <definition>PortIn&lt;TimeSeriesType&lt;double&gt; &gt;* MultiChannelFilter::data_in_port_</definition>
+        <argsstring></argsstring>
+        <name>data_in_port_</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/multichannelfilter/multichannelfilter.hpp" line="46" column="10" bodyfile="processors/multichannelfilter/multichannelfilter.hpp" bodystart="46" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classMultiChannelFilter_1ade85fdd86ea711f181788baaa37e1894" prot="protected" static="no" mutable="no">
+        <type>PortOut&lt; TimeSeriesType&lt; double &gt; &gt; *</type>
+        <definition>PortOut&lt;TimeSeriesType&lt;double&gt; &gt;* MultiChannelFilter::data_out_port_</definition>
+        <argsstring></argsstring>
+        <name>data_out_port_</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/multichannelfilter/multichannelfilter.hpp" line="47" column="11" bodyfile="processors/multichannelfilter/multichannelfilter.hpp" bodystart="47" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classMultiChannelFilter_1a9281ecd3eeecac4f6586eafcebb3b775" prot="protected" static="no" mutable="no">
+        <type>options::Value&lt; YAML::Node, false &gt;</type>
+        <definition>options::Value&lt;YAML::Node, false&gt; MultiChannelFilter::filter_def_</definition>
+        <argsstring></argsstring>
+        <name>filter_def_</name>
+        <initializer>{}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/multichannelfilter/multichannelfilter.hpp" line="51" column="18" bodyfile="processors/multichannelfilter/multichannelfilter.hpp" bodystart="51" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classMultiChannelFilter_1ab5d46f38c296bd753cc6af9f65632288" prot="protected" static="no" mutable="no">
+        <type>const uint32_t</type>
+        <definition>const uint32_t MultiChannelFilter::MAX_NCHANNELS</definition>
+        <argsstring></argsstring>
+        <name>MAX_NCHANNELS</name>
+        <initializer>=384</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/multichannelfilter/multichannelfilter.hpp" line="54" column="17" bodyfile="processors/multichannelfilter/multichannelfilter.hpp" bodystart="54" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="public-func">
+      <memberdef kind="function" id="classMultiChannelFilter_1aa03c2c1a812084d16167e00ae8a11d08" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>MultiChannelFilter::MultiChannelFilter</definition>
+        <argsstring>()</argsstring>
+        <name>MultiChannelFilter</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/multichannelfilter/multichannelfilter.hpp" line="32" column="3" bodyfile="processors/multichannelfilter/multichannelfilter.cpp" bodystart="27" bodyend="29"/>
+      </memberdef>
+      <memberdef kind="function" id="classMultiChannelFilter_1a79f3339a6afd731b0d10df63a97e61d6" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void MultiChannelFilter::Configure</definition>
+        <argsstring>(const GlobalContext &amp;context) override</argsstring>
+        <name>Configure</name>
+        <param>
+          <type>const GlobalContext &amp;</type>
+          <declname>context</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/multichannelfilter/multichannelfilter.hpp" line="33" column="8" bodyfile="processors/multichannelfilter/multichannelfilter.cpp" bodystart="31" bodyend="39"/>
+      </memberdef>
+      <memberdef kind="function" id="classMultiChannelFilter_1ab4d92ecb67969efd27835c735b57c128" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void MultiChannelFilter::CreatePorts</definition>
+        <argsstring>() override</argsstring>
+        <name>CreatePorts</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/multichannelfilter/multichannelfilter.hpp" line="34" column="8" bodyfile="processors/multichannelfilter/multichannelfilter.cpp" bodystart="41" bodyend="49"/>
+      </memberdef>
+      <memberdef kind="function" id="classMultiChannelFilter_1a5aa0bf94578c45a79b8c5f261c864182" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void MultiChannelFilter::CompleteStreamInfo</definition>
+        <argsstring>() override</argsstring>
+        <name>CompleteStreamInfo</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/multichannelfilter/multichannelfilter.hpp" line="35" column="8" bodyfile="processors/multichannelfilter/multichannelfilter.cpp" bodystart="51" bodyend="69"/>
+      </memberdef>
+      <memberdef kind="function" id="classMultiChannelFilter_1afbbf95d14362d4d6976efe37c415ea75" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void MultiChannelFilter::Prepare</definition>
+        <argsstring>(GlobalContext &amp;context) override</argsstring>
+        <name>Prepare</name>
+        <param>
+          <type>GlobalContext &amp;</type>
+          <declname>context</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/multichannelfilter/multichannelfilter.hpp" line="36" column="8" bodyfile="processors/multichannelfilter/multichannelfilter.cpp" bodystart="71" bodyend="80"/>
+      </memberdef>
+      <memberdef kind="function" id="classMultiChannelFilter_1a6b72cafca8fae46dfe8f20cc46752c6b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void MultiChannelFilter::Process</definition>
+        <argsstring>(ProcessingContext &amp;context) override</argsstring>
+        <name>Process</name>
+        <param>
+          <type>ProcessingContext &amp;</type>
+          <declname>context</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/multichannelfilter/multichannelfilter.hpp" line="37" column="8" bodyfile="processors/multichannelfilter/multichannelfilter.cpp" bodystart="82" bodyend="111"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="2">
+        <label>IProcessor</label>
+      </node>
+      <node id="1">
+        <label>MultiChannelFilter</label>
+        <link refid="classMultiChannelFilter"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="2">
+        <label>IProcessor</label>
+      </node>
+      <node id="1">
+        <label>MultiChannelFilter</label>
+        <link refid="classMultiChannelFilter"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="processors/multichannelfilter/multichannelfilter.hpp" line="29" column="43" bodyfile="processors/multichannelfilter/multichannelfilter.hpp" bodystart="29" bodyend="55"/>
+    <listofallmembers>
+      <member refid="classMultiChannelFilter_1a5aa0bf94578c45a79b8c5f261c864182" prot="public" virt="non-virtual"><scope>MultiChannelFilter</scope><name>CompleteStreamInfo</name></member>
+      <member refid="classMultiChannelFilter_1a79f3339a6afd731b0d10df63a97e61d6" prot="public" virt="non-virtual"><scope>MultiChannelFilter</scope><name>Configure</name></member>
+      <member refid="classMultiChannelFilter_1ab4d92ecb67969efd27835c735b57c128" prot="public" virt="non-virtual"><scope>MultiChannelFilter</scope><name>CreatePorts</name></member>
+      <member refid="classMultiChannelFilter_1afab6dd081b54bbc904f2a1622bf89e4b" prot="protected" virt="non-virtual"><scope>MultiChannelFilter</scope><name>data_in_port_</name></member>
+      <member refid="classMultiChannelFilter_1ade85fdd86ea711f181788baaa37e1894" prot="protected" virt="non-virtual"><scope>MultiChannelFilter</scope><name>data_out_port_</name></member>
+      <member refid="classMultiChannelFilter_1a9281ecd3eeecac4f6586eafcebb3b775" prot="protected" virt="non-virtual"><scope>MultiChannelFilter</scope><name>filter_def_</name></member>
+      <member refid="classMultiChannelFilter_1a8ea50491f55d16977e5d4a59eefa4375" prot="protected" virt="non-virtual"><scope>MultiChannelFilter</scope><name>filter_template_</name></member>
+      <member refid="classMultiChannelFilter_1a4f346309417a0cc927428040482c317a" prot="protected" virt="non-virtual"><scope>MultiChannelFilter</scope><name>filters_</name></member>
+      <member refid="classMultiChannelFilter_1ab5d46f38c296bd753cc6af9f65632288" prot="protected" virt="non-virtual"><scope>MultiChannelFilter</scope><name>MAX_NCHANNELS</name></member>
+      <member refid="classMultiChannelFilter_1aa03c2c1a812084d16167e00ae8a11d08" prot="public" virt="non-virtual"><scope>MultiChannelFilter</scope><name>MultiChannelFilter</name></member>
+      <member refid="classMultiChannelFilter_1afbbf95d14362d4d6976efe37c415ea75" prot="public" virt="non-virtual"><scope>MultiChannelFilter</scope><name>Prepare</name></member>
+      <member refid="classMultiChannelFilter_1a6b72cafca8fae46dfe8f20cc46752c6b" prot="public" virt="non-virtual"><scope>MultiChannelFilter</scope><name>Process</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

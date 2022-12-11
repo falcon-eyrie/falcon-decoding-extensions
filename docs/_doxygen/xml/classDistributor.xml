@@ -1,0 +1,251 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="classDistributor" kind="class" language="C++" prot="public">
+    <compoundname>Distributor</compoundname>
+    <basecompoundref prot="public" virt="non-virtual">IProcessor</basecompoundref>
+      <sectiondef kind="protected-attrib">
+      <memberdef kind="variable" id="classDistributor_1a45be73cc7124a4daefbc9678d7a4de88" prot="protected" static="no" mutable="no">
+        <type>PortIn&lt; TimeSeriesType&lt; double &gt; &gt; *</type>
+        <definition>PortIn&lt;TimeSeriesType&lt;double&gt; &gt;* Distributor::input_port_</definition>
+        <argsstring></argsstring>
+        <name>input_port_</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/distributor/distributor.hpp" line="45" column="10" bodyfile="processors/distributor/distributor.hpp" bodystart="45" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classDistributor_1aa1f40044aa51d9c1a16403f65ba810c8" prot="protected" static="no" mutable="no">
+        <type>std::map&lt; std::string, PortOut&lt; TimeSeriesType&lt; double &gt; &gt; * &gt;</type>
+        <definition>std::map&lt;std::string, PortOut&lt;TimeSeriesType&lt;double&gt; &gt; *&gt; Distributor::data_ports_</definition>
+        <argsstring></argsstring>
+        <name>data_ports_</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/distributor/distributor.hpp" line="46" column="12" bodyfile="processors/distributor/distributor.hpp" bodystart="46" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classDistributor_1a854fdba803a7e294c3dfcc8fc3025ef2" prot="protected" static="no" mutable="no">
+        <type>unsigned int</type>
+        <definition>unsigned int Distributor::incoming_batch_size_</definition>
+        <argsstring></argsstring>
+        <name>incoming_batch_size_</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/distributor/distributor.hpp" line="50" column="16" bodyfile="processors/distributor/distributor.hpp" bodystart="50" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classDistributor_1a6ebeb498c6dce5b3b20b2102743d577f" prot="protected" static="no" mutable="no">
+        <type>unsigned int</type>
+        <definition>unsigned int Distributor::max_n_channels_</definition>
+        <argsstring></argsstring>
+        <name>max_n_channels_</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/distributor/distributor.hpp" line="51" column="16" bodyfile="processors/distributor/distributor.hpp" bodystart="51" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classDistributor_1a2258be4c51d0e5a1bdb907ff6ce160b9" prot="protected" static="no" mutable="no">
+        <type>const unsigned int</type>
+        <definition>const unsigned int Distributor::MAX_N_CHANNELS</definition>
+        <argsstring></argsstring>
+        <name>MAX_N_CHANNELS</name>
+        <initializer>= 4096</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/distributor/distributor.hpp" line="55" column="22" bodyfile="processors/distributor/distributor.hpp" bodystart="55" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classDistributor_1ad927d0655ba02df981e76cfc6d1006e7" prot="protected" static="no" mutable="no">
+        <type>const int</type>
+        <definition>const int Distributor::BUFFER_SIZE</definition>
+        <argsstring></argsstring>
+        <name>BUFFER_SIZE</name>
+        <initializer>= 2000</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/distributor/distributor.hpp" line="57" column="13" bodyfile="processors/distributor/distributor.hpp" bodystart="57" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classDistributor_1a83eb7a29a8a22b058d354ce4438abb06" prot="protected" static="no" mutable="no">
+        <type>const WaitStrategy</type>
+        <definition>const WaitStrategy Distributor::WAIT_STRATEGY</definition>
+        <argsstring></argsstring>
+        <name>WAIT_STRATEGY</name>
+        <initializer>= WaitStrategy::kBlockingStrategy</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/distributor/distributor.hpp" line="58" column="22" bodyfile="processors/distributor/distributor.hpp" bodystart="58" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classDistributor_1a0e0c3a990300f594eb51be6e7819826f" prot="protected" static="no" mutable="no">
+        <type>options::Value&lt; ChannelMap, false &gt;</type>
+        <definition>options::Value&lt;ChannelMap, false&gt; Distributor::channelmap_</definition>
+        <argsstring></argsstring>
+        <name>channelmap_</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/distributor/distributor.hpp" line="62" column="18" bodyfile="processors/distributor/distributor.hpp" bodystart="62" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="public-func">
+      <memberdef kind="function" id="classDistributor_1a6d765c53dfa55726206ba0ced2dfcaa2" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>Distributor::Distributor</definition>
+        <argsstring>()</argsstring>
+        <name>Distributor</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/distributor/distributor.hpp" line="36" column="3" bodyfile="processors/distributor/distributor.cpp" bodystart="23" bodyend="26"/>
+      </memberdef>
+      <memberdef kind="function" id="classDistributor_1a4f7e6b5b13549d03d8d682d7f8cd74d3" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void Distributor::CreatePorts</definition>
+        <argsstring>() override</argsstring>
+        <name>CreatePorts</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/distributor/distributor.hpp" line="37" column="8" bodyfile="processors/distributor/distributor.cpp" bodystart="28" bodyend="39"/>
+      </memberdef>
+      <memberdef kind="function" id="classDistributor_1ae845215b150e95d54cde5e41205d65ea" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void Distributor::CompleteStreamInfo</definition>
+        <argsstring>() override</argsstring>
+        <name>CompleteStreamInfo</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/distributor/distributor.hpp" line="38" column="8" bodyfile="processors/distributor/distributor.cpp" bodystart="41" bodyend="58"/>
+      </memberdef>
+      <memberdef kind="function" id="classDistributor_1a0948312341453c13441ac9ccf890bf15" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void Distributor::Prepare</definition>
+        <argsstring>(GlobalContext &amp;context) override</argsstring>
+        <name>Prepare</name>
+        <param>
+          <type>GlobalContext &amp;</type>
+          <declname>context</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/distributor/distributor.hpp" line="39" column="8" bodyfile="processors/distributor/distributor.cpp" bodystart="60" bodyend="80"/>
+      </memberdef>
+      <memberdef kind="function" id="classDistributor_1a955097281caabbbcc284b0f3e5db04b8" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void Distributor::Process</definition>
+        <argsstring>(ProcessingContext &amp;context) override</argsstring>
+        <name>Process</name>
+        <param>
+          <type>ProcessingContext &amp;</type>
+          <declname>context</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/distributor/distributor.hpp" line="40" column="8" bodyfile="processors/distributor/distributor.cpp" bodystart="82" bodyend="129"/>
+      </memberdef>
+      <memberdef kind="function" id="classDistributor_1a32eb0d5f1c23e346246f424d157613b8" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void Distributor::Postprocess</definition>
+        <argsstring>(ProcessingContext &amp;context) override</argsstring>
+        <name>Postprocess</name>
+        <param>
+          <type>ProcessingContext &amp;</type>
+          <declname>context</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/distributor/distributor.hpp" line="41" column="8" bodyfile="processors/distributor/distributor.cpp" bodystart="131" bodyend="140"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="1">
+        <label>Distributor</label>
+        <link refid="classDistributor"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>IProcessor</label>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="1">
+        <label>Distributor</label>
+        <link refid="classDistributor"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>IProcessor</label>
+      </node>
+    </collaborationgraph>
+    <location file="processors/distributor/distributor.hpp" line="33" column="36" bodyfile="processors/distributor/distributor.hpp" bodystart="33" bodyend="63"/>
+    <listofallmembers>
+      <member refid="classDistributor_1ad927d0655ba02df981e76cfc6d1006e7" prot="protected" virt="non-virtual"><scope>Distributor</scope><name>BUFFER_SIZE</name></member>
+      <member refid="classDistributor_1a0e0c3a990300f594eb51be6e7819826f" prot="protected" virt="non-virtual"><scope>Distributor</scope><name>channelmap_</name></member>
+      <member refid="classDistributor_1ae845215b150e95d54cde5e41205d65ea" prot="public" virt="non-virtual"><scope>Distributor</scope><name>CompleteStreamInfo</name></member>
+      <member refid="classDistributor_1a4f7e6b5b13549d03d8d682d7f8cd74d3" prot="public" virt="non-virtual"><scope>Distributor</scope><name>CreatePorts</name></member>
+      <member refid="classDistributor_1aa1f40044aa51d9c1a16403f65ba810c8" prot="protected" virt="non-virtual"><scope>Distributor</scope><name>data_ports_</name></member>
+      <member refid="classDistributor_1a6d765c53dfa55726206ba0ced2dfcaa2" prot="public" virt="non-virtual"><scope>Distributor</scope><name>Distributor</name></member>
+      <member refid="classDistributor_1a854fdba803a7e294c3dfcc8fc3025ef2" prot="protected" virt="non-virtual"><scope>Distributor</scope><name>incoming_batch_size_</name></member>
+      <member refid="classDistributor_1a45be73cc7124a4daefbc9678d7a4de88" prot="protected" virt="non-virtual"><scope>Distributor</scope><name>input_port_</name></member>
+      <member refid="classDistributor_1a2258be4c51d0e5a1bdb907ff6ce160b9" prot="protected" virt="non-virtual"><scope>Distributor</scope><name>MAX_N_CHANNELS</name></member>
+      <member refid="classDistributor_1a6ebeb498c6dce5b3b20b2102743d577f" prot="protected" virt="non-virtual"><scope>Distributor</scope><name>max_n_channels_</name></member>
+      <member refid="classDistributor_1a32eb0d5f1c23e346246f424d157613b8" prot="public" virt="non-virtual"><scope>Distributor</scope><name>Postprocess</name></member>
+      <member refid="classDistributor_1a0948312341453c13441ac9ccf890bf15" prot="public" virt="non-virtual"><scope>Distributor</scope><name>Prepare</name></member>
+      <member refid="classDistributor_1a955097281caabbbcc284b0f3e5db04b8" prot="public" virt="non-virtual"><scope>Distributor</scope><name>Process</name></member>
+      <member refid="classDistributor_1a83eb7a29a8a22b058d354ce4438abb06" prot="protected" virt="non-virtual"><scope>Distributor</scope><name>WAIT_STRATEGY</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,251 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="classdsp_1_1filter_1_1SlopeFilter" kind="class" language="C++" prot="public">
+    <compoundname>dsp::filter::SlopeFilter</compoundname>
+    <basecompoundref refid="classdsp_1_1filter_1_1FirFilter" prot="public" virt="non-virtual">dsp::filter::FirFilter</basecompoundref>
+      <sectiondef kind="protected-attrib">
+      <memberdef kind="variable" id="classdsp_1_1filter_1_1SlopeFilter_1a0a25a979836cc461fffb755e5f946711" prot="protected" static="no" mutable="no">
+        <type>size_t</type>
+        <definition>size_t dsp::filter::SlopeFilter::window_size_</definition>
+        <argsstring></argsstring>
+        <name>window_size_</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/dsp/filter.hpp" line="184" column="12" bodyfile="lib/dsp/filter.hpp" bodystart="181" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classdsp_1_1filter_1_1SlopeFilter_1adae6bbc032541ededfc8a69963bd2606" prot="protected" static="no" mutable="no">
+        <type>uint32_t</type>
+        <definition>uint32_t dsp::filter::SlopeFilter::order_</definition>
+        <argsstring></argsstring>
+        <name>order_</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/dsp/filter.hpp" line="185" column="14" bodyfile="lib/dsp/filter.hpp" bodystart="185" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classdsp_1_1filter_1_1SlopeFilter_1a8be830c8e122cb39ac07dd0afd23d291" prot="protected" static="no" mutable="no">
+        <type>uint32_t</type>
+        <definition>uint32_t dsp::filter::SlopeFilter::derivative_order_</definition>
+        <argsstring></argsstring>
+        <name>derivative_order_</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/dsp/filter.hpp" line="186" column="14" bodyfile="lib/dsp/filter.hpp" bodystart="186" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="public-static-attrib">
+      <memberdef kind="variable" id="classdsp_1_1filter_1_1SlopeFilter_1a76423deca1ea3e0346ac52bf83b65d4d" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>constexpr uint16_t</type>
+        <definition>constexpr uint16_t dsp::filter::SlopeFilter::DEFAULT_WINDOW_SIZE</definition>
+        <argsstring></argsstring>
+        <name>DEFAULT_WINDOW_SIZE</name>
+        <initializer>= 4</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/dsp/filter.hpp" line="188" column="31" bodyfile="lib/dsp/filter.hpp" bodystart="188" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classdsp_1_1filter_1_1SlopeFilter_1a88349b370600dadfbce42c57b7564b13" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>constexpr uint8_t</type>
+        <definition>constexpr uint8_t dsp::filter::SlopeFilter::DEFAULT_ORDER</definition>
+        <argsstring></argsstring>
+        <name>DEFAULT_ORDER</name>
+        <initializer>= 1</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/dsp/filter.hpp" line="189" column="30" bodyfile="lib/dsp/filter.hpp" bodystart="189" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classdsp_1_1filter_1_1SlopeFilter_1afdf0921dd602935971d6ec8efbeb219c" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>constexpr uint8_t</type>
+        <definition>constexpr uint8_t dsp::filter::SlopeFilter::DEFAULT_DERIVATIVE_ORDER</definition>
+        <argsstring></argsstring>
+        <name>DEFAULT_DERIVATIVE_ORDER</name>
+        <initializer>= 1</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/dsp/filter.hpp" line="190" column="30" bodyfile="lib/dsp/filter.hpp" bodystart="190" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="public-func">
+      <memberdef kind="function" id="classdsp_1_1filter_1_1SlopeFilter_1a129fb6efdbed4f777faa45249272dc9b" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>dsp::filter::SlopeFilter::SlopeFilter</definition>
+        <argsstring>(uint32_t window_size, uint32_t order, uint32_t derivative_order, std::string description=&quot;&quot;)</argsstring>
+        <name>SlopeFilter</name>
+        <param>
+          <type>uint32_t</type>
+          <declname>window_size</declname>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>order</declname>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>derivative_order</declname>
+        </param>
+        <param>
+          <type>std::string</type>
+          <declname>description</declname>
+          <defval>&quot;&quot;</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/dsp/filter.hpp" line="171" column="5" bodyfile="lib/dsp/filter.hpp" bodystart="171" bodyend="173"/>
+      </memberdef>
+      <memberdef kind="function" id="classdsp_1_1filter_1_1SlopeFilter_1a46130971d76702f7474117d470417092" prot="public" static="no" const="no" explicit="no" inline="yes" virt="virtual">
+        <type><ref refid="classdsp_1_1filter_1_1IFilter" kindref="compound">IFilter</ref> *</type>
+        <definition>virtual IFilter* dsp::filter::SlopeFilter::clone</definition>
+        <argsstring>()</argsstring>
+        <name>clone</name>
+        <reimplements refid="classdsp_1_1filter_1_1FirFilter_1a70dddb2f70836de7a9c6eaad2fd55f87">clone</reimplements>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/dsp/filter.hpp" line="179" column="21" bodyfile="lib/dsp/filter.hpp" bodystart="179" bodyend="181"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="classdsp_1_1filter_1_1SlopeFilter_1a77441efdea4034b738466b7e49ab9924" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classdsp_1_1filter_1_1SlopeFilter" kindref="compound">SlopeFilter</ref> *</type>
+        <definition>SlopeFilter * SlopeFilter::FromStream</definition>
+        <argsstring>(std::istream &amp;stream, std::string description, bool binary)</argsstring>
+        <name>FromStream</name>
+        <param>
+          <type>std::istream &amp;</type>
+          <declname>stream</declname>
+        </param>
+        <param>
+          <type>std::string</type>
+          <declname>description</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>binary</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/dsp/filter.hpp" line="175" column="24" bodyfile="lib/dsp/filter.cpp" bodystart="414" bodyend="428"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="1">
+        <label>dsp::filter::SlopeFilter</label>
+        <link refid="classdsp_1_1filter_1_1SlopeFilter"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>dsp::filter::FirFilter</label>
+        <link refid="classdsp_1_1filter_1_1FirFilter"/>
+        <childnode refid="3" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>dsp::filter::IFilter</label>
+        <link refid="classdsp_1_1filter_1_1IFilter"/>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="1">
+        <label>dsp::filter::SlopeFilter</label>
+        <link refid="classdsp_1_1filter_1_1SlopeFilter"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>dsp::filter::FirFilter</label>
+        <link refid="classdsp_1_1filter_1_1FirFilter"/>
+        <childnode refid="3" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>dsp::filter::IFilter</label>
+        <link refid="classdsp_1_1filter_1_1IFilter"/>
+      </node>
+    </collaborationgraph>
+    <location file="lib/dsp/filter.hpp" line="168" column="35" bodyfile="lib/dsp/filter.hpp" bodystart="168" bodyend="191"/>
+    <listofallmembers>
+      <member refid="classdsp_1_1filter_1_1SlopeFilter_1a46130971d76702f7474117d470417092" prot="public" virt="virtual"><scope>dsp::filter::SlopeFilter</scope><name>clone</name></member>
+      <member refid="classdsp_1_1filter_1_1FirFilter_1af5a233432932f259d85daf2d3a011895" prot="protected" virt="non-virtual"><scope>dsp::filter::SlopeFilter</scope><name>coefficients_</name></member>
+      <member refid="classdsp_1_1filter_1_1SlopeFilter_1afdf0921dd602935971d6ec8efbeb219c" prot="public" virt="non-virtual"><scope>dsp::filter::SlopeFilter</scope><name>DEFAULT_DERIVATIVE_ORDER</name></member>
+      <member refid="classdsp_1_1filter_1_1SlopeFilter_1a88349b370600dadfbce42c57b7564b13" prot="public" virt="non-virtual"><scope>dsp::filter::SlopeFilter</scope><name>DEFAULT_ORDER</name></member>
+      <member refid="classdsp_1_1filter_1_1SlopeFilter_1a76423deca1ea3e0346ac52bf83b65d4d" prot="public" virt="non-virtual"><scope>dsp::filter::SlopeFilter</scope><name>DEFAULT_WINDOW_SIZE</name></member>
+      <member refid="classdsp_1_1filter_1_1SlopeFilter_1a8be830c8e122cb39ac07dd0afd23d291" prot="protected" virt="non-virtual"><scope>dsp::filter::SlopeFilter</scope><name>derivative_order_</name></member>
+      <member refid="classdsp_1_1filter_1_1IFilter_1a65174408b26901256cb8b6a0e5c163a6" prot="public" virt="non-virtual"><scope>dsp::filter::SlopeFilter</scope><name>description</name></member>
+      <member refid="classdsp_1_1filter_1_1IFilter_1a57df08075631416db3a3d44451c078ef" prot="protected" virt="non-virtual"><scope>dsp::filter::SlopeFilter</scope><name>description_</name></member>
+      <member refid="classdsp_1_1filter_1_1FirFilter_1ae637188d5d0fd055f1dd9ac419e1a2e9" prot="public" virt="non-virtual"><scope>dsp::filter::SlopeFilter</scope><name>FirFilter</name></member>
+      <member refid="classdsp_1_1filter_1_1SlopeFilter_1a77441efdea4034b738466b7e49ab9924" prot="public" virt="non-virtual"><scope>dsp::filter::SlopeFilter</scope><name>FromStream</name></member>
+      <member refid="classdsp_1_1filter_1_1FirFilter_1a343ee68ab81433f0c4409a6f292b0dff" prot="public" virt="non-virtual"><scope>dsp::filter::SlopeFilter</scope><name>group_delay</name></member>
+      <member refid="classdsp_1_1filter_1_1IFilter_1a6d7de08e9a088f02e2d952610540ce17" prot="public" virt="non-virtual"><scope>dsp::filter::SlopeFilter</scope><name>IFilter</name></member>
+      <member refid="classdsp_1_1filter_1_1IFilter_1a91ef6ac9ccbf244a5da0437f3d3ec597" prot="public" virt="non-virtual"><scope>dsp::filter::SlopeFilter</scope><name>nchannels</name></member>
+      <member refid="classdsp_1_1filter_1_1IFilter_1a6172ae04f80e1dabe91758ccce270d14" prot="protected" virt="non-virtual"><scope>dsp::filter::SlopeFilter</scope><name>nchannels_</name></member>
+      <member refid="classdsp_1_1filter_1_1FirFilter_1a90ecb326b1517a1990fc02a35a32896d" prot="protected" virt="non-virtual"><scope>dsp::filter::SlopeFilter</scope><name>ntaps_</name></member>
+      <member refid="classdsp_1_1filter_1_1FirFilter_1a82ea5f9b36061a2bea8cfc2166f95f78" prot="public" virt="virtual"><scope>dsp::filter::SlopeFilter</scope><name>order</name></member>
+      <member refid="classdsp_1_1filter_1_1SlopeFilter_1adae6bbc032541ededfc8a69963bd2606" prot="protected" virt="non-virtual"><scope>dsp::filter::SlopeFilter</scope><name>order_</name></member>
+      <member refid="classdsp_1_1filter_1_1FirFilter_1acf5fc82180c5c1330f41c0b909054bde" prot="protected" virt="non-virtual"><scope>dsp::filter::SlopeFilter</scope><name>pcoefficients_</name></member>
+      <member refid="classdsp_1_1filter_1_1FirFilter_1a166c5d33f764c2d38de4026c49497074" prot="protected" virt="non-virtual"><scope>dsp::filter::SlopeFilter</scope><name>preg_</name></member>
+      <member refid="classdsp_1_1filter_1_1FirFilter_1a83ad2f66c11028c7ba6fda76f6098e02" prot="protected" virt="non-virtual"><scope>dsp::filter::SlopeFilter</scope><name>pregisters_</name></member>
+      <member refid="classdsp_1_1filter_1_1FirFilter_1a6189efd9d35d763a94acb01df7e25fe5" prot="public" virt="virtual"><scope>dsp::filter::SlopeFilter</scope><name>process_by_channel</name></member>
+      <member refid="classdsp_1_1filter_1_1FirFilter_1aa2f6d87e8cbd9fdb9e5974b529c4fa26" prot="public" virt="virtual"><scope>dsp::filter::SlopeFilter</scope><name>process_by_channel</name></member>
+      <member refid="classdsp_1_1filter_1_1FirFilter_1a294790ae1b16ec25f62934ede0ffc8c3" prot="public" virt="virtual"><scope>dsp::filter::SlopeFilter</scope><name>process_by_channel</name></member>
+      <member refid="classdsp_1_1filter_1_1FirFilter_1aae6351c1a7afdadd148b72116d9a6df1" prot="public" virt="virtual"><scope>dsp::filter::SlopeFilter</scope><name>process_by_sample</name></member>
+      <member refid="classdsp_1_1filter_1_1FirFilter_1ac9606d03f36442cc7fe4fc0822e2f591" prot="public" virt="virtual"><scope>dsp::filter::SlopeFilter</scope><name>process_by_sample</name></member>
+      <member refid="classdsp_1_1filter_1_1FirFilter_1ae33a9c0c01f1f3e4da7712c723282fcc" prot="public" virt="virtual"><scope>dsp::filter::SlopeFilter</scope><name>process_by_sample</name></member>
+      <member refid="classdsp_1_1filter_1_1FirFilter_1a67399911270141cfa1cfce7a9c65bf27" prot="public" virt="virtual"><scope>dsp::filter::SlopeFilter</scope><name>process_channel</name></member>
+      <member refid="classdsp_1_1filter_1_1FirFilter_1a15d7430ab7ed88b4cbf70667e3a996c0" prot="public" virt="virtual"><scope>dsp::filter::SlopeFilter</scope><name>process_channel</name></member>
+      <member refid="classdsp_1_1filter_1_1FirFilter_1a9cbdbf0a929a765312734f938e6bca7e" prot="public" virt="virtual"><scope>dsp::filter::SlopeFilter</scope><name>process_channel</name></member>
+      <member refid="classdsp_1_1filter_1_1FirFilter_1a01d91fe20a57202dae5ba98fbc3ea88c" prot="public" virt="virtual"><scope>dsp::filter::SlopeFilter</scope><name>process_channel</name></member>
+      <member refid="classdsp_1_1filter_1_1FirFilter_1aa5fac01f174ae07f37b657bd397ef405" prot="public" virt="virtual"><scope>dsp::filter::SlopeFilter</scope><name>process_sample</name></member>
+      <member refid="classdsp_1_1filter_1_1FirFilter_1abc9f0afbf6636438e43e8c9da72255fe" prot="public" virt="virtual"><scope>dsp::filter::SlopeFilter</scope><name>process_sample</name></member>
+      <member refid="classdsp_1_1filter_1_1FirFilter_1aafc5839c62d8b94a024e33325df06743" prot="public" virt="virtual"><scope>dsp::filter::SlopeFilter</scope><name>process_sample</name></member>
+      <member refid="classdsp_1_1filter_1_1IFilter_1a1605d3e70d9929eced982167aa98f1f5" prot="public" virt="non-virtual"><scope>dsp::filter::SlopeFilter</scope><name>realize</name></member>
+      <member refid="classdsp_1_1filter_1_1FirFilter_1a76fff8bc3bf2128c6735950d5e676435" prot="protected" virt="virtual"><scope>dsp::filter::SlopeFilter</scope><name>realize_filter</name></member>
+      <member refid="classdsp_1_1filter_1_1IFilter_1a8a7be895cc7891263f766b7f5056dff8" prot="public" virt="non-virtual"><scope>dsp::filter::SlopeFilter</scope><name>realized</name></member>
+      <member refid="classdsp_1_1filter_1_1IFilter_1a120c19feb9d95432e5ed5b7a5b936fbc" prot="protected" virt="non-virtual"><scope>dsp::filter::SlopeFilter</scope><name>realized_</name></member>
+      <member refid="classdsp_1_1filter_1_1FirFilter_1acdd2493fc2d8f09330d3ece87d7dd62e" prot="protected" virt="non-virtual"><scope>dsp::filter::SlopeFilter</scope><name>registers_</name></member>
+      <member refid="classdsp_1_1filter_1_1SlopeFilter_1a129fb6efdbed4f777faa45249272dc9b" prot="public" virt="non-virtual"><scope>dsp::filter::SlopeFilter</scope><name>SlopeFilter</name></member>
+      <member refid="classdsp_1_1filter_1_1IFilter_1a548210b33de5b4bb67d71aa5037e7e7b" prot="public" virt="non-virtual"><scope>dsp::filter::SlopeFilter</scope><name>unrealize</name></member>
+      <member refid="classdsp_1_1filter_1_1FirFilter_1adea2abb6cf28833bb06ebc7eafcb7133" prot="protected" virt="virtual"><scope>dsp::filter::SlopeFilter</scope><name>unrealize_filter</name></member>
+      <member refid="classdsp_1_1filter_1_1SlopeFilter_1a0a25a979836cc461fffb755e5f946711" prot="protected" virt="non-virtual"><scope>dsp::filter::SlopeFilter</scope><name>window_size_</name></member>
+      <member refid="classdsp_1_1filter_1_1IFilter_1a818141073e41991d81f8939bf34baef2" prot="public" virt="virtual"><scope>dsp::filter::SlopeFilter</scope><name>~IFilter</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

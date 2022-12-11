@@ -1,0 +1,615 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="classBurstDetector" kind="class" language="C++" prot="public">
+    <compoundname>BurstDetector</compoundname>
+    <basecompoundref prot="public" virt="non-virtual">IProcessor</basecompoundref>
+      <sectiondef kind="protected-attrib">
+      <memberdef kind="variable" id="classBurstDetector_1a0dba0b7b5c24ea112b7eb4faf4ce78a3" prot="protected" static="no" mutable="no">
+        <type>PortIn&lt; MUAType &gt; *</type>
+        <definition>PortIn&lt;MUAType&gt;* BurstDetector::data_in_port_</definition>
+        <argsstring></argsstring>
+        <name>data_in_port_</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/burstdetector/burstdetector.hpp" line="43" column="10" bodyfile="processors/burstdetector/burstdetector.hpp" bodystart="43" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classBurstDetector_1ae33c393596a0c6fb580f01f6685e2297" prot="protected" static="no" mutable="no">
+        <type>PortOut&lt; EventType &gt; *</type>
+        <definition>PortOut&lt;EventType&gt;* BurstDetector::data_out_port_</definition>
+        <argsstring></argsstring>
+        <name>data_out_port_</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/burstdetector/burstdetector.hpp" line="44" column="11" bodyfile="processors/burstdetector/burstdetector.hpp" bodystart="44" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classBurstDetector_1a338c3ab8f3930b650103406914bd09c6" prot="protected" static="no" mutable="no">
+        <type>PortOut&lt; TimeSeriesType&lt; double &gt; &gt; *</type>
+        <definition>PortOut&lt;TimeSeriesType&lt;double&gt; &gt;* BurstDetector::stats_out_port_</definition>
+        <argsstring></argsstring>
+        <name>stats_out_port_</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/burstdetector/burstdetector.hpp" line="45" column="11" bodyfile="processors/burstdetector/burstdetector.hpp" bodystart="45" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classBurstDetector_1a937955b2edb96497a90460c07c318fcf" prot="protected" static="no" mutable="no">
+        <type>BroadcasterState&lt; double &gt; *</type>
+        <definition>BroadcasterState&lt;double&gt;* BurstDetector::threshold_</definition>
+        <argsstring></argsstring>
+        <name>threshold_</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/burstdetector/burstdetector.hpp" line="49" column="20" bodyfile="processors/burstdetector/burstdetector.hpp" bodystart="49" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classBurstDetector_1ae0e37f49daf6f67bc18e60a86caf6d1e" prot="protected" static="no" mutable="no">
+        <type>BroadcasterState&lt; double &gt; *</type>
+        <definition>BroadcasterState&lt;double&gt;* BurstDetector::signal_mean_</definition>
+        <argsstring></argsstring>
+        <name>signal_mean_</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/burstdetector/burstdetector.hpp" line="50" column="20" bodyfile="processors/burstdetector/burstdetector.hpp" bodystart="50" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classBurstDetector_1afac9e416fc4f81f851220631f07bf9fb" prot="protected" static="no" mutable="no">
+        <type>BroadcasterState&lt; double &gt; *</type>
+        <definition>BroadcasterState&lt;double&gt;* BurstDetector::signal_dev_</definition>
+        <argsstring></argsstring>
+        <name>signal_dev_</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/burstdetector/burstdetector.hpp" line="51" column="20" bodyfile="processors/burstdetector/burstdetector.hpp" bodystart="51" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classBurstDetector_1a98b7875d89683a35843fefaf8814043f" prot="protected" static="no" mutable="no">
+        <type>BroadcasterState&lt; bool &gt; *</type>
+        <definition>BroadcasterState&lt;bool&gt;* BurstDetector::burst_</definition>
+        <argsstring></argsstring>
+        <name>burst_</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/burstdetector/burstdetector.hpp" line="52" column="20" bodyfile="processors/burstdetector/burstdetector.hpp" bodystart="52" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classBurstDetector_1a28cfb9a08238623e653d533619a84f12" prot="protected" static="no" mutable="no">
+        <type>FollowerState&lt; double &gt; *</type>
+        <definition>FollowerState&lt;double&gt;* BurstDetector::bin_size_mua_</definition>
+        <argsstring></argsstring>
+        <name>bin_size_mua_</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/burstdetector/burstdetector.hpp" line="53" column="17" bodyfile="processors/burstdetector/burstdetector.hpp" bodystart="53" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classBurstDetector_1ae8a4ba4cc26ed50c686206896dc1e911" prot="protected" static="no" mutable="no">
+        <type>StaticState&lt; double &gt; *</type>
+        <definition>StaticState&lt;double&gt;* BurstDetector::threshold_dev_</definition>
+        <argsstring></argsstring>
+        <name>threshold_dev_</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/burstdetector/burstdetector.hpp" line="55" column="15" bodyfile="processors/burstdetector/burstdetector.hpp" bodystart="55" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classBurstDetector_1a3d5e8bb21e54bf1268ac076d5f9c9873" prot="protected" static="no" mutable="no">
+        <type>StaticState&lt; double &gt; *</type>
+        <definition>StaticState&lt;double&gt;* BurstDetector::smooth_time_</definition>
+        <argsstring></argsstring>
+        <name>smooth_time_</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/burstdetector/burstdetector.hpp" line="56" column="15" bodyfile="processors/burstdetector/burstdetector.hpp" bodystart="56" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classBurstDetector_1a9f8e013a42d21a4dfdcffda340b62c19" prot="protected" static="no" mutable="no">
+        <type>StaticState&lt; double &gt; *</type>
+        <definition>StaticState&lt;double&gt;* BurstDetector::detection_lockout_time_</definition>
+        <argsstring></argsstring>
+        <name>detection_lockout_time_</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/burstdetector/burstdetector.hpp" line="57" column="15" bodyfile="processors/burstdetector/burstdetector.hpp" bodystart="57" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classBurstDetector_1ac5e006179f37eeae3303c21ff3618bf6" prot="protected" static="no" mutable="no">
+        <type>StaticState&lt; bool &gt; *</type>
+        <definition>StaticState&lt;bool&gt;* BurstDetector::stream_events_</definition>
+        <argsstring></argsstring>
+        <name>stream_events_</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/burstdetector/burstdetector.hpp" line="58" column="15" bodyfile="processors/burstdetector/burstdetector.hpp" bodystart="58" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classBurstDetector_1a2810f67b03cfd6fa2a388cd32fff10c0" prot="protected" static="no" mutable="no">
+        <type>StaticState&lt; bool &gt; *</type>
+        <definition>StaticState&lt;bool&gt;* BurstDetector::stats_out_</definition>
+        <argsstring></argsstring>
+        <name>stats_out_</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/burstdetector/burstdetector.hpp" line="59" column="15" bodyfile="processors/burstdetector/burstdetector.hpp" bodystart="59" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classBurstDetector_1a48d8515e0086b70fac00823023314fa6" prot="protected" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool BurstDetector::stats_out_enabled_</definition>
+        <argsstring></argsstring>
+        <name>stats_out_enabled_</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/burstdetector/burstdetector.hpp" line="61" column="8" bodyfile="processors/burstdetector/burstdetector.hpp" bodystart="61" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classBurstDetector_1a5999e82a811dd7c9ec4761265e210c53" prot="protected" static="no" mutable="no">
+        <type>std::uint64_t</type>
+        <definition>std::uint64_t BurstDetector::stats_nsamples_</definition>
+        <argsstring></argsstring>
+        <name>stats_nsamples_</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/burstdetector/burstdetector.hpp" line="62" column="17" bodyfile="processors/burstdetector/burstdetector.hpp" bodystart="62" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classBurstDetector_1a2f3304cde8386b6cceaadfff109a116a" prot="protected" static="no" mutable="no">
+        <type>std::uint64_t</type>
+        <definition>std::uint64_t BurstDetector::block_</definition>
+        <argsstring></argsstring>
+        <name>block_</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/burstdetector/burstdetector.hpp" line="64" column="17" bodyfile="processors/burstdetector/burstdetector.hpp" bodystart="64" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classBurstDetector_1a73400523288a9850036007672bd8e2cb" prot="protected" static="no" mutable="no">
+        <type>std::uint64_t</type>
+        <definition>std::uint64_t BurstDetector::burn_in_</definition>
+        <argsstring></argsstring>
+        <name>burn_in_</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/burstdetector/burstdetector.hpp" line="65" column="17" bodyfile="processors/burstdetector/burstdetector.hpp" bodystart="65" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classBurstDetector_1a68b73d53525c3078b420d9b18a4a6fa2" prot="protected" static="no" mutable="no">
+        <type>double</type>
+        <definition>double BurstDetector::sample_rate_</definition>
+        <argsstring></argsstring>
+        <name>sample_rate_</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/burstdetector/burstdetector.hpp" line="66" column="10" bodyfile="processors/burstdetector/burstdetector.hpp" bodystart="66" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classBurstDetector_1a5b16a4816bfb470855c2d4edac5d7afc" prot="protected" static="no" mutable="no">
+        <type>double</type>
+        <definition>double BurstDetector::acc_</definition>
+        <argsstring></argsstring>
+        <name>acc_</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/burstdetector/burstdetector.hpp" line="68" column="10" bodyfile="processors/burstdetector/burstdetector.hpp" bodystart="68" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classBurstDetector_1ab9097ffe0a6275388d074a8f19d76a8e" prot="protected" static="no" mutable="no">
+        <type>std::unique_ptr&lt; <ref refid="classdsp_1_1algorithms_1_1RunningMeanMAD" kindref="compound">dsp::algorithms::RunningMeanMAD</ref> &gt;</type>
+        <definition>std::unique_ptr&lt;dsp::algorithms::RunningMeanMAD&gt; BurstDetector::running_statistics_</definition>
+        <argsstring></argsstring>
+        <name>running_statistics_</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/burstdetector/burstdetector.hpp" line="70" column="19" bodyfile="processors/burstdetector/burstdetector.hpp" bodystart="70" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classBurstDetector_1aa31e65780ef6e17d6e39ae7c98e0ba6a" prot="protected" static="no" mutable="no">
+        <type>std::unique_ptr&lt; <ref refid="classdsp_1_1algorithms_1_1ThresholdCrosser" kindref="compound">dsp::algorithms::ThresholdCrosser</ref> &gt;</type>
+        <definition>std::unique_ptr&lt;dsp::algorithms::ThresholdCrosser&gt; BurstDetector::threshold_detector_</definition>
+        <argsstring></argsstring>
+        <name>threshold_detector_</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/burstdetector/burstdetector.hpp" line="71" column="19" bodyfile="processors/burstdetector/burstdetector.hpp" bodystart="71" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classBurstDetector_1a466166703a3e65773fde77ad7560f6ce" prot="protected" static="no" mutable="no">
+        <type>const unsigned int</type>
+        <definition>const unsigned int BurstDetector::N_STATS_OUT</definition>
+        <argsstring></argsstring>
+        <name>N_STATS_OUT</name>
+        <initializer>= 2</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/burstdetector/burstdetector.hpp" line="82" column="22" bodyfile="processors/burstdetector/burstdetector.hpp" bodystart="82" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classBurstDetector_1ae30a40af2e1bc49ec3f021714d158d2a" prot="protected" static="no" mutable="no">
+        <type>options::Double</type>
+        <definition>options::Double BurstDetector::initial_threshold_dev_</definition>
+        <argsstring></argsstring>
+        <name>initial_threshold_dev_</name>
+        <initializer>{6.}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/burstdetector/burstdetector.hpp" line="86" column="19" bodyfile="processors/burstdetector/burstdetector.hpp" bodystart="86" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classBurstDetector_1a834bbeef44f96d5970ddfd3c4ec183e9" prot="protected" static="no" mutable="no">
+        <type>options::Measurement&lt; double, false &gt;</type>
+        <definition>options::Measurement&lt;double, false&gt; BurstDetector::initial_smooth_time_</definition>
+        <argsstring></argsstring>
+        <name>initial_smooth_time_</name>
+        <initializer>{
+      10., &quot;second&quot;, options::positive&lt;double&gt;(true)}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/burstdetector/burstdetector.hpp" line="87" column="24" bodyfile="processors/burstdetector/burstdetector.hpp" bodystart="87" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classBurstDetector_1a8fc21f30c4b2a5493f64be70d493ca5e" prot="protected" static="no" mutable="no">
+        <type>options::Measurement&lt; double, false &gt;</type>
+        <definition>options::Measurement&lt;double, false&gt; BurstDetector::initial_detection_lockout_time_</definition>
+        <argsstring></argsstring>
+        <name>initial_detection_lockout_time_</name>
+        <initializer>{
+      30., &quot;ms&quot;, options::positive&lt;double&gt;(true)}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/burstdetector/burstdetector.hpp" line="89" column="24" bodyfile="processors/burstdetector/burstdetector.hpp" bodystart="89" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classBurstDetector_1a079d208952c30c6e44ce9a9df790b1c7" prot="protected" static="no" mutable="no">
+        <type>options::Bool</type>
+        <definition>options::Bool BurstDetector::default_stream_events_</definition>
+        <argsstring></argsstring>
+        <name>default_stream_events_</name>
+        <initializer>{true}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/burstdetector/burstdetector.hpp" line="91" column="17" bodyfile="processors/burstdetector/burstdetector.hpp" bodystart="91" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classBurstDetector_1a6b5443173104e2e50a4c0f72449a905b" prot="protected" static="no" mutable="no">
+        <type>options::Bool</type>
+        <definition>options::Bool BurstDetector::initial_stats_out_</definition>
+        <argsstring></argsstring>
+        <name>initial_stats_out_</name>
+        <initializer>{true}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/burstdetector/burstdetector.hpp" line="92" column="17" bodyfile="processors/burstdetector/burstdetector.hpp" bodystart="92" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classBurstDetector_1a80a35a2d8038e729bacb31f533042f91" prot="protected" static="no" mutable="no">
+        <type>options::Measurement&lt; double, false &gt;</type>
+        <definition>options::Measurement&lt;double, false&gt; BurstDetector::stats_buffer_size_</definition>
+        <argsstring></argsstring>
+        <name>stats_buffer_size_</name>
+        <initializer>{
+      0.5, &quot;second&quot;, options::positive&lt;double&gt;(true)}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/burstdetector/burstdetector.hpp" line="93" column="24" bodyfile="processors/burstdetector/burstdetector.hpp" bodystart="93" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="classBurstDetector_1aeeaba60d86f4489f68629c4172f8cef1" prot="public" static="no" mutable="no">
+        <type>const std::string</type>
+        <definition>const std::string BurstDetector::THRESHOLD_DEV</definition>
+        <argsstring></argsstring>
+        <name>THRESHOLD_DEV</name>
+        <initializer>= &quot;threshold dev&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/burstdetector/burstdetector.hpp" line="75" column="21" bodyfile="processors/burstdetector/burstdetector.hpp" bodystart="75" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classBurstDetector_1a076a00f03bd688805a902f6d54d721f3" prot="public" static="no" mutable="no">
+        <type>const std::string</type>
+        <definition>const std::string BurstDetector::SMOOTH_TIME</definition>
+        <argsstring></argsstring>
+        <name>SMOOTH_TIME</name>
+        <initializer>= &quot;smooth time&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/burstdetector/burstdetector.hpp" line="76" column="21" bodyfile="processors/burstdetector/burstdetector.hpp" bodystart="76" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classBurstDetector_1afd328fbf7baa9d6b7fafd943b6243d29" prot="public" static="no" mutable="no">
+        <type>const std::string</type>
+        <definition>const std::string BurstDetector::DETECTION_LOCKOUT_TIME</definition>
+        <argsstring></argsstring>
+        <name>DETECTION_LOCKOUT_TIME</name>
+        <initializer>= &quot;detection lockout time&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/burstdetector/burstdetector.hpp" line="77" column="21" bodyfile="processors/burstdetector/burstdetector.hpp" bodystart="77" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classBurstDetector_1a3daba8f9a3a619f09028cee00e60d12e" prot="public" static="no" mutable="no">
+        <type>const std::string</type>
+        <definition>const std::string BurstDetector::STREAM_EVENTS</definition>
+        <argsstring></argsstring>
+        <name>STREAM_EVENTS</name>
+        <initializer>= &quot;stream events&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/burstdetector/burstdetector.hpp" line="78" column="21" bodyfile="processors/burstdetector/burstdetector.hpp" bodystart="78" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classBurstDetector_1ad699065ec08263019510566edf83033d" prot="public" static="no" mutable="no">
+        <type>const std::string</type>
+        <definition>const std::string BurstDetector::STREAM_STATISTICS</definition>
+        <argsstring></argsstring>
+        <name>STREAM_STATISTICS</name>
+        <initializer>= &quot;stream statistics&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/burstdetector/burstdetector.hpp" line="79" column="21" bodyfile="processors/burstdetector/burstdetector.hpp" bodystart="79" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="public-func">
+      <memberdef kind="function" id="classBurstDetector_1a173c2a14fb5f62bb6b7d2de46b503e6c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>BurstDetector::BurstDetector</definition>
+        <argsstring>()</argsstring>
+        <name>BurstDetector</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/burstdetector/burstdetector.hpp" line="34" column="3" bodyfile="processors/burstdetector/burstdetector.cpp" bodystart="22" bodyend="36"/>
+      </memberdef>
+      <memberdef kind="function" id="classBurstDetector_1a0bf0dd2fbed8d652338220eba95c40f9" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void BurstDetector::CreatePorts</definition>
+        <argsstring>() override</argsstring>
+        <name>CreatePorts</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/burstdetector/burstdetector.hpp" line="35" column="8" bodyfile="processors/burstdetector/burstdetector.cpp" bodystart="38" bodyend="77"/>
+      </memberdef>
+      <memberdef kind="function" id="classBurstDetector_1a455d7f47b1525b64c8d0b06762932424" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void BurstDetector::CompleteStreamInfo</definition>
+        <argsstring>() override</argsstring>
+        <name>CompleteStreamInfo</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/burstdetector/burstdetector.hpp" line="36" column="8" bodyfile="processors/burstdetector/burstdetector.cpp" bodystart="79" bodyend="95"/>
+      </memberdef>
+      <memberdef kind="function" id="classBurstDetector_1afc507cf5e847629ba813d3eeb60087e0" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void BurstDetector::Preprocess</definition>
+        <argsstring>(ProcessingContext &amp;context) override</argsstring>
+        <name>Preprocess</name>
+        <param>
+          <type>ProcessingContext &amp;</type>
+          <declname>context</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/burstdetector/burstdetector.hpp" line="37" column="8" bodyfile="processors/burstdetector/burstdetector.cpp" bodystart="97" bodyend="121"/>
+      </memberdef>
+      <memberdef kind="function" id="classBurstDetector_1a320dfde259866a7e48974683993a395a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void BurstDetector::Process</definition>
+        <argsstring>(ProcessingContext &amp;context) override</argsstring>
+        <name>Process</name>
+        <param>
+          <type>ProcessingContext &amp;</type>
+          <declname>context</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/burstdetector/burstdetector.hpp" line="38" column="8" bodyfile="processors/burstdetector/burstdetector.cpp" bodystart="123" bodyend="213"/>
+      </memberdef>
+      <memberdef kind="function" id="classBurstDetector_1a92042dcd70973702532adb00453a7dbd" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void BurstDetector::Postprocess</definition>
+        <argsstring>(ProcessingContext &amp;context) override</argsstring>
+        <name>Postprocess</name>
+        <param>
+          <type>ProcessingContext &amp;</type>
+          <declname>context</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/burstdetector/burstdetector.hpp" line="39" column="8" bodyfile="processors/burstdetector/burstdetector.cpp" bodystart="215" bodyend="218"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="2">
+        <label>IProcessor</label>
+      </node>
+      <node id="1">
+        <label>BurstDetector</label>
+        <link refid="classBurstDetector"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="2">
+        <label>IProcessor</label>
+      </node>
+      <node id="1">
+        <label>BurstDetector</label>
+        <link refid="classBurstDetector"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="processors/burstdetector/burstdetector.hpp" line="31" column="38" bodyfile="processors/burstdetector/burstdetector.hpp" bodystart="31" bodyend="95"/>
+    <listofallmembers>
+      <member refid="classBurstDetector_1a5b16a4816bfb470855c2d4edac5d7afc" prot="protected" virt="non-virtual"><scope>BurstDetector</scope><name>acc_</name></member>
+      <member refid="classBurstDetector_1a28cfb9a08238623e653d533619a84f12" prot="protected" virt="non-virtual"><scope>BurstDetector</scope><name>bin_size_mua_</name></member>
+      <member refid="classBurstDetector_1a2f3304cde8386b6cceaadfff109a116a" prot="protected" virt="non-virtual"><scope>BurstDetector</scope><name>block_</name></member>
+      <member refid="classBurstDetector_1a73400523288a9850036007672bd8e2cb" prot="protected" virt="non-virtual"><scope>BurstDetector</scope><name>burn_in_</name></member>
+      <member refid="classBurstDetector_1a98b7875d89683a35843fefaf8814043f" prot="protected" virt="non-virtual"><scope>BurstDetector</scope><name>burst_</name></member>
+      <member refid="classBurstDetector_1a173c2a14fb5f62bb6b7d2de46b503e6c" prot="public" virt="non-virtual"><scope>BurstDetector</scope><name>BurstDetector</name></member>
+      <member refid="classBurstDetector_1a455d7f47b1525b64c8d0b06762932424" prot="public" virt="non-virtual"><scope>BurstDetector</scope><name>CompleteStreamInfo</name></member>
+      <member refid="classBurstDetector_1a0bf0dd2fbed8d652338220eba95c40f9" prot="public" virt="non-virtual"><scope>BurstDetector</scope><name>CreatePorts</name></member>
+      <member refid="classBurstDetector_1a0dba0b7b5c24ea112b7eb4faf4ce78a3" prot="protected" virt="non-virtual"><scope>BurstDetector</scope><name>data_in_port_</name></member>
+      <member refid="classBurstDetector_1ae33c393596a0c6fb580f01f6685e2297" prot="protected" virt="non-virtual"><scope>BurstDetector</scope><name>data_out_port_</name></member>
+      <member refid="classBurstDetector_1a079d208952c30c6e44ce9a9df790b1c7" prot="protected" virt="non-virtual"><scope>BurstDetector</scope><name>default_stream_events_</name></member>
+      <member refid="classBurstDetector_1afd328fbf7baa9d6b7fafd943b6243d29" prot="public" virt="non-virtual"><scope>BurstDetector</scope><name>DETECTION_LOCKOUT_TIME</name></member>
+      <member refid="classBurstDetector_1a9f8e013a42d21a4dfdcffda340b62c19" prot="protected" virt="non-virtual"><scope>BurstDetector</scope><name>detection_lockout_time_</name></member>
+      <member refid="classBurstDetector_1a8fc21f30c4b2a5493f64be70d493ca5e" prot="protected" virt="non-virtual"><scope>BurstDetector</scope><name>initial_detection_lockout_time_</name></member>
+      <member refid="classBurstDetector_1a834bbeef44f96d5970ddfd3c4ec183e9" prot="protected" virt="non-virtual"><scope>BurstDetector</scope><name>initial_smooth_time_</name></member>
+      <member refid="classBurstDetector_1a6b5443173104e2e50a4c0f72449a905b" prot="protected" virt="non-virtual"><scope>BurstDetector</scope><name>initial_stats_out_</name></member>
+      <member refid="classBurstDetector_1ae30a40af2e1bc49ec3f021714d158d2a" prot="protected" virt="non-virtual"><scope>BurstDetector</scope><name>initial_threshold_dev_</name></member>
+      <member refid="classBurstDetector_1a466166703a3e65773fde77ad7560f6ce" prot="protected" virt="non-virtual"><scope>BurstDetector</scope><name>N_STATS_OUT</name></member>
+      <member refid="classBurstDetector_1a92042dcd70973702532adb00453a7dbd" prot="public" virt="non-virtual"><scope>BurstDetector</scope><name>Postprocess</name></member>
+      <member refid="classBurstDetector_1afc507cf5e847629ba813d3eeb60087e0" prot="public" virt="non-virtual"><scope>BurstDetector</scope><name>Preprocess</name></member>
+      <member refid="classBurstDetector_1a320dfde259866a7e48974683993a395a" prot="public" virt="non-virtual"><scope>BurstDetector</scope><name>Process</name></member>
+      <member refid="classBurstDetector_1ab9097ffe0a6275388d074a8f19d76a8e" prot="protected" virt="non-virtual"><scope>BurstDetector</scope><name>running_statistics_</name></member>
+      <member refid="classBurstDetector_1a68b73d53525c3078b420d9b18a4a6fa2" prot="protected" virt="non-virtual"><scope>BurstDetector</scope><name>sample_rate_</name></member>
+      <member refid="classBurstDetector_1afac9e416fc4f81f851220631f07bf9fb" prot="protected" virt="non-virtual"><scope>BurstDetector</scope><name>signal_dev_</name></member>
+      <member refid="classBurstDetector_1ae0e37f49daf6f67bc18e60a86caf6d1e" prot="protected" virt="non-virtual"><scope>BurstDetector</scope><name>signal_mean_</name></member>
+      <member refid="classBurstDetector_1a076a00f03bd688805a902f6d54d721f3" prot="public" virt="non-virtual"><scope>BurstDetector</scope><name>SMOOTH_TIME</name></member>
+      <member refid="classBurstDetector_1a3d5e8bb21e54bf1268ac076d5f9c9873" prot="protected" virt="non-virtual"><scope>BurstDetector</scope><name>smooth_time_</name></member>
+      <member refid="classBurstDetector_1a80a35a2d8038e729bacb31f533042f91" prot="protected" virt="non-virtual"><scope>BurstDetector</scope><name>stats_buffer_size_</name></member>
+      <member refid="classBurstDetector_1a5999e82a811dd7c9ec4761265e210c53" prot="protected" virt="non-virtual"><scope>BurstDetector</scope><name>stats_nsamples_</name></member>
+      <member refid="classBurstDetector_1a2810f67b03cfd6fa2a388cd32fff10c0" prot="protected" virt="non-virtual"><scope>BurstDetector</scope><name>stats_out_</name></member>
+      <member refid="classBurstDetector_1a48d8515e0086b70fac00823023314fa6" prot="protected" virt="non-virtual"><scope>BurstDetector</scope><name>stats_out_enabled_</name></member>
+      <member refid="classBurstDetector_1a338c3ab8f3930b650103406914bd09c6" prot="protected" virt="non-virtual"><scope>BurstDetector</scope><name>stats_out_port_</name></member>
+      <member refid="classBurstDetector_1a3daba8f9a3a619f09028cee00e60d12e" prot="public" virt="non-virtual"><scope>BurstDetector</scope><name>STREAM_EVENTS</name></member>
+      <member refid="classBurstDetector_1ac5e006179f37eeae3303c21ff3618bf6" prot="protected" virt="non-virtual"><scope>BurstDetector</scope><name>stream_events_</name></member>
+      <member refid="classBurstDetector_1ad699065ec08263019510566edf83033d" prot="public" virt="non-virtual"><scope>BurstDetector</scope><name>STREAM_STATISTICS</name></member>
+      <member refid="classBurstDetector_1a937955b2edb96497a90460c07c318fcf" prot="protected" virt="non-virtual"><scope>BurstDetector</scope><name>threshold_</name></member>
+      <member refid="classBurstDetector_1aa31e65780ef6e17d6e39ae7c98e0ba6a" prot="protected" virt="non-virtual"><scope>BurstDetector</scope><name>threshold_detector_</name></member>
+      <member refid="classBurstDetector_1aeeaba60d86f4489f68629c4172f8cef1" prot="public" virt="non-virtual"><scope>BurstDetector</scope><name>THRESHOLD_DEV</name></member>
+      <member refid="classBurstDetector_1ae8a4ba4cc26ed50c686206896dc1e911" prot="protected" virt="non-virtual"><scope>BurstDetector</scope><name>threshold_dev_</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

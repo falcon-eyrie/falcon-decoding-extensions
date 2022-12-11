@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="dir_730b3e21f67e154d590b7e3c61cab8fe" kind="dir">
+    <compoundname>processors/replaydetector</compoundname>
+    <innerfile refid="replaydetector_8cpp">replaydetector.cpp</innerfile>
+    <innerfile refid="replaydetector_8hpp">replaydetector.hpp</innerfile>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="processors/replaydetector/"/>
+  </compounddef>
+</doxygen>

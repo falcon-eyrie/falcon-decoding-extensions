@@ -1,0 +1,56 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="classnsVectorType_1_1Capabilities" kind="class" language="C++" prot="public">
+    <compoundname>nsVectorType::Capabilities</compoundname>
+    <basecompoundref prot="public" virt="non-virtual">Capabilities</basecompoundref>
+      <sectiondef kind="public-func">
+      <memberdef kind="function" id="classnsVectorType_1_1Capabilities_1a39f5ea5f70d9d9f1df42dc89583f7b68" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void nsVectorType::Capabilities::Validate</definition>
+        <argsstring>(const Parameters &amp;parameters)</argsstring>
+        <name>Validate</name>
+        <param>
+          <type>const <ref refid="structnsVectorType_1_1Parameters" kindref="compound">Parameters</ref> &amp;</type>
+          <declname>parameters</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="datatypes/vectordata/vectordata.hpp" line="39" column="8" bodyfile="datatypes/vectordata/vectordata.hpp" bodystart="39" bodyend="43"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="2">
+        <label>Capabilities</label>
+      </node>
+      <node id="1">
+        <label>nsVectorType::Capabilities</label>
+        <link refid="classnsVectorType_1_1Capabilities"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="2">
+        <label>Capabilities</label>
+      </node>
+      <node id="1">
+        <label>nsVectorType::Capabilities</label>
+        <link refid="classnsVectorType_1_1Capabilities"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="datatypes/vectordata/vectordata.hpp" line="37" column="45" bodyfile="datatypes/vectordata/vectordata.hpp" bodystart="37" bodyend="44"/>
+    <listofallmembers>
+      <member refid="classnsVectorType_1_1Capabilities_1a39f5ea5f70d9d9f1df42dc89583f7b68" prot="public" virt="non-virtual"><scope>nsVectorType::Capabilities</scope><name>Validate</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

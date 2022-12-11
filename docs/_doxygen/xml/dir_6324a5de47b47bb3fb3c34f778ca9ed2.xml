@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="dir_6324a5de47b47bb3fb3c34f778ca9ed2" kind="dir">
+    <compoundname>processors/eventfilter</compoundname>
+    <innerfile refid="eventfilter_8cpp">eventfilter.cpp</innerfile>
+    <innerfile refid="eventfilter_8hpp">eventfilter.hpp</innerfile>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="processors/eventfilter/"/>
+  </compounddef>
+</doxygen>

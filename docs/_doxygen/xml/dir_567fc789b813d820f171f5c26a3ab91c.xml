@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="dir_567fc789b813d820f171f5c26a3ab91c" kind="dir">
+    <compoundname>processors/digitaloutput</compoundname>
+    <innerfile refid="digitaloutput_8cpp">digitaloutput.cpp</innerfile>
+    <innerfile refid="digitaloutput_8hpp">digitaloutput.hpp</innerfile>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="processors/digitaloutput/"/>
+  </compounddef>
+</doxygen>

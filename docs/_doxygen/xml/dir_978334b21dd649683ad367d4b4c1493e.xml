@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="dir_978334b21dd649683ad367d4b4c1493e" kind="dir">
+    <compoundname>processors/levelcrossingdetector</compoundname>
+    <innerfile refid="levelcrossingdetector_8cpp">levelcrossingdetector.cpp</innerfile>
+    <innerfile refid="levelcrossingdetector_8hpp">levelcrossingdetector.hpp</innerfile>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="processors/levelcrossingdetector/"/>
+  </compounddef>
+</doxygen>

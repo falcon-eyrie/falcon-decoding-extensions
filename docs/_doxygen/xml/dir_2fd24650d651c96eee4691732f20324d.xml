@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="dir_2fd24650d651c96eee4691732f20324d" kind="dir">
+    <compoundname>processors/eventsync</compoundname>
+    <innerfile refid="eventsync_8cpp">eventsync.cpp</innerfile>
+    <innerfile refid="eventsync_8hpp">eventsync.hpp</innerfile>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="processors/eventsync/"/>
+  </compounddef>
+</doxygen>

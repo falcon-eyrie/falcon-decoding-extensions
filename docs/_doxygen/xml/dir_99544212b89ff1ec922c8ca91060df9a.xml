@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="dir_99544212b89ff1ec922c8ca91060df9a" kind="dir">
+    <compoundname>processors/openephysZMQ</compoundname>
+    <innerfile refid="openephysZMQ_8cpp">openephysZMQ.cpp</innerfile>
+    <innerfile refid="openephysZMQ_8hpp">openephysZMQ.hpp</innerfile>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="processors/openephysZMQ/"/>
+  </compounddef>
+</doxygen>

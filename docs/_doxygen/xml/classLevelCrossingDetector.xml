@@ -1,0 +1,407 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="classLevelCrossingDetector" kind="class" language="C++" prot="public">
+    <compoundname>LevelCrossingDetector</compoundname>
+    <basecompoundref prot="public" virt="non-virtual">IProcessor</basecompoundref>
+      <sectiondef kind="protected-attrib">
+      <memberdef kind="variable" id="classLevelCrossingDetector_1a22b93fe9747c41b38c2b320fba0e9067" prot="protected" static="no" mutable="no">
+        <type>PortIn&lt; TimeSeriesType&lt; double &gt; &gt; *</type>
+        <definition>PortIn&lt;TimeSeriesType&lt;double&gt; &gt;* LevelCrossingDetector::data_in_port_</definition>
+        <argsstring></argsstring>
+        <name>data_in_port_</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/levelcrossingdetector/levelcrossingdetector.hpp" line="42" column="10" bodyfile="processors/levelcrossingdetector/levelcrossingdetector.hpp" bodystart="42" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classLevelCrossingDetector_1a411c4334600a26e098eb11d124d85ea5" prot="protected" static="no" mutable="no">
+        <type>PortOut&lt; EventType &gt; *</type>
+        <definition>PortOut&lt;EventType&gt;* LevelCrossingDetector::data_out_port_</definition>
+        <argsstring></argsstring>
+        <name>data_out_port_</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/levelcrossingdetector/levelcrossingdetector.hpp" line="43" column="11" bodyfile="processors/levelcrossingdetector/levelcrossingdetector.hpp" bodystart="43" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classLevelCrossingDetector_1a5e986adf6f0bb0ed9cbb84d57615c915" prot="protected" static="no" mutable="no">
+        <type>StaticState&lt; double &gt; *</type>
+        <definition>StaticState&lt;double&gt;* LevelCrossingDetector::threshold_</definition>
+        <argsstring></argsstring>
+        <name>threshold_</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/levelcrossingdetector/levelcrossingdetector.hpp" line="47" column="15" bodyfile="processors/levelcrossingdetector/levelcrossingdetector.hpp" bodystart="47" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classLevelCrossingDetector_1a14a6374b33e437a11f3033c46ccff1bf" prot="protected" static="no" mutable="no">
+        <type>StaticState&lt; bool &gt; *</type>
+        <definition>StaticState&lt;bool&gt;* LevelCrossingDetector::upslope_</definition>
+        <argsstring></argsstring>
+        <name>upslope_</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/levelcrossingdetector/levelcrossingdetector.hpp" line="48" column="15" bodyfile="processors/levelcrossingdetector/levelcrossingdetector.hpp" bodystart="48" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classLevelCrossingDetector_1a0b45ecc359b11bcf026426f2784a0fe0" prot="protected" static="no" mutable="no">
+        <type>StaticState&lt; unsigned int &gt; *</type>
+        <definition>StaticState&lt;unsigned int&gt;* LevelCrossingDetector::post_detect_block_</definition>
+        <argsstring></argsstring>
+        <name>post_detect_block_</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/levelcrossingdetector/levelcrossingdetector.hpp" line="49" column="15" bodyfile="processors/levelcrossingdetector/levelcrossingdetector.hpp" bodystart="49" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classLevelCrossingDetector_1a526ef858f983f24398c8d71ce74af588" prot="protected" static="no" mutable="no">
+        <type>std::vector&lt; double &gt;</type>
+        <definition>std::vector&lt;double&gt; LevelCrossingDetector::previous_sample_</definition>
+        <argsstring></argsstring>
+        <name>previous_sample_</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/levelcrossingdetector/levelcrossingdetector.hpp" line="53" column="15" bodyfile="processors/levelcrossingdetector/levelcrossingdetector.hpp" bodystart="53" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classLevelCrossingDetector_1a62e6fc5520eb167aada4106da61fa0b1" prot="protected" static="no" mutable="no">
+        <type>uint64_t</type>
+        <definition>uint64_t LevelCrossingDetector::n_detections_</definition>
+        <argsstring></argsstring>
+        <name>n_detections_</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/levelcrossingdetector/levelcrossingdetector.hpp" line="54" column="12" bodyfile="processors/levelcrossingdetector/levelcrossingdetector.hpp" bodystart="54" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classLevelCrossingDetector_1ae089fe6df85eb06bdbf2177e3e093f87" prot="protected" static="no" mutable="no">
+        <type>TimeSeriesType&lt; double &gt;::Data *</type>
+        <definition>TimeSeriesType&lt;double&gt;::Data* LevelCrossingDetector::data_in_</definition>
+        <argsstring></argsstring>
+        <name>data_in_</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/levelcrossingdetector/levelcrossingdetector.hpp" line="55" column="25" bodyfile="processors/levelcrossingdetector/levelcrossingdetector.hpp" bodystart="55" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classLevelCrossingDetector_1aee2662f04ae64e72777703ea124429b7" prot="protected" static="no" mutable="no">
+        <type>EventType::Data *</type>
+        <definition>EventType::Data* LevelCrossingDetector::data_out_</definition>
+        <argsstring></argsstring>
+        <name>data_out_</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/levelcrossingdetector/levelcrossingdetector.hpp" line="56" column="19" bodyfile="processors/levelcrossingdetector/levelcrossingdetector.hpp" bodystart="56" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classLevelCrossingDetector_1aee911f15fe85f1422bce04a71878ecbd" prot="protected" static="no" mutable="no">
+        <type>options::Double</type>
+        <definition>options::Double LevelCrossingDetector::initial_threshold_</definition>
+        <argsstring></argsstring>
+        <name>initial_threshold_</name>
+        <initializer>{0.0}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/levelcrossingdetector/levelcrossingdetector.hpp" line="77" column="19" bodyfile="processors/levelcrossingdetector/levelcrossingdetector.hpp" bodystart="77" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classLevelCrossingDetector_1ae228c1e037a1f28ed9e9cebd5f00a2e5" prot="protected" static="no" mutable="no">
+        <type>options::Bool</type>
+        <definition>options::Bool LevelCrossingDetector::initial_upslope_</definition>
+        <argsstring></argsstring>
+        <name>initial_upslope_</name>
+        <initializer>{true}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/levelcrossingdetector/levelcrossingdetector.hpp" line="78" column="17" bodyfile="processors/levelcrossingdetector/levelcrossingdetector.hpp" bodystart="78" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classLevelCrossingDetector_1a9daea486aa1dda277e1f75ca2dc431c0" prot="protected" static="no" mutable="no">
+        <type>options::Measurement&lt; unsigned int, false &gt;</type>
+        <definition>options::Measurement&lt;unsigned int, false&gt; LevelCrossingDetector::initial_post_detect_block_</definition>
+        <argsstring></argsstring>
+        <name>initial_post_detect_block_</name>
+        <initializer>{
+      2, &quot;sample&quot;}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/levelcrossingdetector/levelcrossingdetector.hpp" line="80" column="24" bodyfile="processors/levelcrossingdetector/levelcrossingdetector.hpp" bodystart="80" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classLevelCrossingDetector_1a82d523307c354157d96f52727d65c647" prot="protected" static="no" mutable="no">
+        <type>options::Value&lt; EventType::Data, false &gt;</type>
+        <definition>options::Value&lt;EventType::Data, false&gt; LevelCrossingDetector::event_prototype_</definition>
+        <argsstring></argsstring>
+        <name>event_prototype_</name>
+        <initializer>{
+      DEFAULT_EVENT, options::notempty&lt;EventType::Data&gt;()}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/levelcrossingdetector/levelcrossingdetector.hpp" line="83" column="18" bodyfile="processors/levelcrossingdetector/levelcrossingdetector.hpp" bodystart="83" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="classLevelCrossingDetector_1af24b94378740e5a612b81ea49b2aae03" prot="public" static="no" mutable="no">
+        <type>const std::string</type>
+        <definition>const std::string LevelCrossingDetector::DEFAULT_EVENT</definition>
+        <argsstring></argsstring>
+        <name>DEFAULT_EVENT</name>
+        <initializer>= &quot;threshold_crossing&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/levelcrossingdetector/levelcrossingdetector.hpp" line="69" column="21" bodyfile="processors/levelcrossingdetector/levelcrossingdetector.hpp" bodystart="69" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classLevelCrossingDetector_1a7f95e991c39c7fb56bc5f6a6a90d77aa" prot="public" static="no" mutable="no">
+        <type>const unsigned int</type>
+        <definition>const unsigned int LevelCrossingDetector::LOW_POST_DETECTION_BLOCK_US</definition>
+        <argsstring></argsstring>
+        <name>LOW_POST_DETECTION_BLOCK_US</name>
+        <initializer>= 30</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/levelcrossingdetector/levelcrossingdetector.hpp" line="70" column="22" bodyfile="processors/levelcrossingdetector/levelcrossingdetector.hpp" bodystart="70" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classLevelCrossingDetector_1a1e3b2943cdb306bae88802f574b57888" prot="public" static="no" mutable="no">
+        <type>const std::string</type>
+        <definition>const std::string LevelCrossingDetector::THRESHOLD</definition>
+        <argsstring></argsstring>
+        <name>THRESHOLD</name>
+        <initializer>= &quot;threshold&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/levelcrossingdetector/levelcrossingdetector.hpp" line="71" column="21" bodyfile="processors/levelcrossingdetector/levelcrossingdetector.hpp" bodystart="71" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classLevelCrossingDetector_1af7ae4463980d3e2a89accbd0f0835e6e" prot="public" static="no" mutable="no">
+        <type>const std::string</type>
+        <definition>const std::string LevelCrossingDetector::UPSLOPE</definition>
+        <argsstring></argsstring>
+        <name>UPSLOPE</name>
+        <initializer>= &quot;upslope&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/levelcrossingdetector/levelcrossingdetector.hpp" line="72" column="21" bodyfile="processors/levelcrossingdetector/levelcrossingdetector.hpp" bodystart="72" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classLevelCrossingDetector_1a620fb5c2efed36b4053a431cfa7a3f2d" prot="public" static="no" mutable="no">
+        <type>const std::string</type>
+        <definition>const std::string LevelCrossingDetector::POST_DETECT_BLOCK</definition>
+        <argsstring></argsstring>
+        <name>POST_DETECT_BLOCK</name>
+        <initializer>= &quot;post detect block&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/levelcrossingdetector/levelcrossingdetector.hpp" line="73" column="21" bodyfile="processors/levelcrossingdetector/levelcrossingdetector.hpp" bodystart="73" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="public-func">
+      <memberdef kind="function" id="classLevelCrossingDetector_1a71c9e5f2640f87d188dc201cf06c9c0b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>LevelCrossingDetector::LevelCrossingDetector</definition>
+        <argsstring>()</argsstring>
+        <name>LevelCrossingDetector</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/levelcrossingdetector/levelcrossingdetector.hpp" line="34" column="3" bodyfile="processors/levelcrossingdetector/levelcrossingdetector.cpp" bodystart="24" bodyend="35"/>
+      </memberdef>
+      <memberdef kind="function" id="classLevelCrossingDetector_1a752373c599bde26b299a43ee24847701" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void LevelCrossingDetector::CreatePorts</definition>
+        <argsstring>() override</argsstring>
+        <name>CreatePorts</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/levelcrossingdetector/levelcrossingdetector.hpp" line="35" column="8" bodyfile="processors/levelcrossingdetector/levelcrossingdetector.cpp" bodystart="37" bodyend="55"/>
+      </memberdef>
+      <memberdef kind="function" id="classLevelCrossingDetector_1a2c056854305b8005bdf3fc6750dfb4a0" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void LevelCrossingDetector::Preprocess</definition>
+        <argsstring>(ProcessingContext &amp;context) override</argsstring>
+        <name>Preprocess</name>
+        <param>
+          <type>ProcessingContext &amp;</type>
+          <declname>context</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/levelcrossingdetector/levelcrossingdetector.hpp" line="36" column="8" bodyfile="processors/levelcrossingdetector/levelcrossingdetector.cpp" bodystart="57" bodyend="69"/>
+      </memberdef>
+      <memberdef kind="function" id="classLevelCrossingDetector_1ab38fbf5d065402eac0fe1a3aa9962598" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void LevelCrossingDetector::Process</definition>
+        <argsstring>(ProcessingContext &amp;context) override</argsstring>
+        <name>Process</name>
+        <param>
+          <type>ProcessingContext &amp;</type>
+          <declname>context</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/levelcrossingdetector/levelcrossingdetector.hpp" line="37" column="8" bodyfile="processors/levelcrossingdetector/levelcrossingdetector.cpp" bodystart="71" bodyend="151"/>
+      </memberdef>
+      <memberdef kind="function" id="classLevelCrossingDetector_1a214868cbbb2f6e1bbfa32d5625eaa82e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void LevelCrossingDetector::Postprocess</definition>
+        <argsstring>(ProcessingContext &amp;context) override</argsstring>
+        <name>Postprocess</name>
+        <param>
+          <type>ProcessingContext &amp;</type>
+          <declname>context</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/levelcrossingdetector/levelcrossingdetector.hpp" line="38" column="8" bodyfile="processors/levelcrossingdetector/levelcrossingdetector.cpp" bodystart="153" bodyend="157"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="protected-func">
+      <memberdef kind="function" id="classLevelCrossingDetector_1af81939c604ba218662286c815ea028c6" prot="protected" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void LevelCrossingDetector::post_detection_block_update</definition>
+        <argsstring>(unsigned int post_detection_block)</argsstring>
+        <name>post_detection_block_update</name>
+        <param>
+          <type>unsigned int</type>
+          <declname>post_detection_block</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/levelcrossingdetector/levelcrossingdetector.hpp" line="65" column="8" bodyfile="processors/levelcrossingdetector/levelcrossingdetector.cpp" bodystart="159" bodyend="171"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="2">
+        <label>IProcessor</label>
+      </node>
+      <node id="1">
+        <label>LevelCrossingDetector</label>
+        <link refid="classLevelCrossingDetector"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="2">
+        <label>IProcessor</label>
+      </node>
+      <node id="1">
+        <label>LevelCrossingDetector</label>
+        <link refid="classLevelCrossingDetector"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="processors/levelcrossingdetector/levelcrossingdetector.hpp" line="31" column="46" bodyfile="processors/levelcrossingdetector/levelcrossingdetector.hpp" bodystart="31" bodyend="85"/>
+    <listofallmembers>
+      <member refid="classLevelCrossingDetector_1a752373c599bde26b299a43ee24847701" prot="public" virt="non-virtual"><scope>LevelCrossingDetector</scope><name>CreatePorts</name></member>
+      <member refid="classLevelCrossingDetector_1ae089fe6df85eb06bdbf2177e3e093f87" prot="protected" virt="non-virtual"><scope>LevelCrossingDetector</scope><name>data_in_</name></member>
+      <member refid="classLevelCrossingDetector_1a22b93fe9747c41b38c2b320fba0e9067" prot="protected" virt="non-virtual"><scope>LevelCrossingDetector</scope><name>data_in_port_</name></member>
+      <member refid="classLevelCrossingDetector_1aee2662f04ae64e72777703ea124429b7" prot="protected" virt="non-virtual"><scope>LevelCrossingDetector</scope><name>data_out_</name></member>
+      <member refid="classLevelCrossingDetector_1a411c4334600a26e098eb11d124d85ea5" prot="protected" virt="non-virtual"><scope>LevelCrossingDetector</scope><name>data_out_port_</name></member>
+      <member refid="classLevelCrossingDetector_1af24b94378740e5a612b81ea49b2aae03" prot="public" virt="non-virtual"><scope>LevelCrossingDetector</scope><name>DEFAULT_EVENT</name></member>
+      <member refid="classLevelCrossingDetector_1a82d523307c354157d96f52727d65c647" prot="protected" virt="non-virtual"><scope>LevelCrossingDetector</scope><name>event_prototype_</name></member>
+      <member refid="classLevelCrossingDetector_1a9daea486aa1dda277e1f75ca2dc431c0" prot="protected" virt="non-virtual"><scope>LevelCrossingDetector</scope><name>initial_post_detect_block_</name></member>
+      <member refid="classLevelCrossingDetector_1aee911f15fe85f1422bce04a71878ecbd" prot="protected" virt="non-virtual"><scope>LevelCrossingDetector</scope><name>initial_threshold_</name></member>
+      <member refid="classLevelCrossingDetector_1ae228c1e037a1f28ed9e9cebd5f00a2e5" prot="protected" virt="non-virtual"><scope>LevelCrossingDetector</scope><name>initial_upslope_</name></member>
+      <member refid="classLevelCrossingDetector_1a71c9e5f2640f87d188dc201cf06c9c0b" prot="public" virt="non-virtual"><scope>LevelCrossingDetector</scope><name>LevelCrossingDetector</name></member>
+      <member refid="classLevelCrossingDetector_1a7f95e991c39c7fb56bc5f6a6a90d77aa" prot="public" virt="non-virtual"><scope>LevelCrossingDetector</scope><name>LOW_POST_DETECTION_BLOCK_US</name></member>
+      <member refid="classLevelCrossingDetector_1a62e6fc5520eb167aada4106da61fa0b1" prot="protected" virt="non-virtual"><scope>LevelCrossingDetector</scope><name>n_detections_</name></member>
+      <member refid="classLevelCrossingDetector_1a620fb5c2efed36b4053a431cfa7a3f2d" prot="public" virt="non-virtual"><scope>LevelCrossingDetector</scope><name>POST_DETECT_BLOCK</name></member>
+      <member refid="classLevelCrossingDetector_1a0b45ecc359b11bcf026426f2784a0fe0" prot="protected" virt="non-virtual"><scope>LevelCrossingDetector</scope><name>post_detect_block_</name></member>
+      <member refid="classLevelCrossingDetector_1af81939c604ba218662286c815ea028c6" prot="protected" virt="non-virtual"><scope>LevelCrossingDetector</scope><name>post_detection_block_update</name></member>
+      <member refid="classLevelCrossingDetector_1a214868cbbb2f6e1bbfa32d5625eaa82e" prot="public" virt="non-virtual"><scope>LevelCrossingDetector</scope><name>Postprocess</name></member>
+      <member refid="classLevelCrossingDetector_1a2c056854305b8005bdf3fc6750dfb4a0" prot="public" virt="non-virtual"><scope>LevelCrossingDetector</scope><name>Preprocess</name></member>
+      <member refid="classLevelCrossingDetector_1a526ef858f983f24398c8d71ce74af588" prot="protected" virt="non-virtual"><scope>LevelCrossingDetector</scope><name>previous_sample_</name></member>
+      <member refid="classLevelCrossingDetector_1ab38fbf5d065402eac0fe1a3aa9962598" prot="public" virt="non-virtual"><scope>LevelCrossingDetector</scope><name>Process</name></member>
+      <member refid="classLevelCrossingDetector_1a1e3b2943cdb306bae88802f574b57888" prot="public" virt="non-virtual"><scope>LevelCrossingDetector</scope><name>THRESHOLD</name></member>
+      <member refid="classLevelCrossingDetector_1a5e986adf6f0bb0ed9cbb84d57615c915" prot="protected" virt="non-virtual"><scope>LevelCrossingDetector</scope><name>threshold_</name></member>
+      <member refid="classLevelCrossingDetector_1af7ae4463980d3e2a89accbd0f0835e6e" prot="public" virt="non-virtual"><scope>LevelCrossingDetector</scope><name>UPSLOPE</name></member>
+      <member refid="classLevelCrossingDetector_1a14a6374b33e437a11f3033c46ccff1bf" prot="protected" virt="non-virtual"><scope>LevelCrossingDetector</scope><name>upslope_</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,238 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="classDigitalOutput" kind="class" language="C++" prot="public">
+    <compoundname>DigitalOutput</compoundname>
+    <basecompoundref prot="public" virt="non-virtual">IProcessor</basecompoundref>
+      <sectiondef kind="protected-attrib">
+      <memberdef kind="variable" id="classDigitalOutput_1a98f5bc23e4abc3c344062a54e7981ff9" prot="protected" static="no" mutable="no">
+        <type>PortIn&lt; EventType &gt; *</type>
+        <definition>PortIn&lt;EventType&gt;* DigitalOutput::data_in_port_</definition>
+        <argsstring></argsstring>
+        <name>data_in_port_</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/digitaloutput/digitaloutput.hpp" line="41" column="10" bodyfile="processors/digitaloutput/digitaloutput.hpp" bodystart="41" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classDigitalOutput_1ad37724d034b02b6227cb6c3cdf209563" prot="protected" static="no" mutable="no">
+        <type>options::Measurement&lt; double, false &gt;</type>
+        <definition>options::Measurement&lt;double, false&gt; DigitalOutput::initial_lockout_period_</definition>
+        <argsstring></argsstring>
+        <name>initial_lockout_period_</name>
+        <initializer>{
+      300, &quot;ms&quot;, options::positive&lt;double&gt;(true)}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/digitaloutput/digitaloutput.hpp" line="44" column="24" bodyfile="processors/digitaloutput/digitaloutput.hpp" bodystart="44" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classDigitalOutput_1a8697f80424af68f549cd24510c3c14f1" prot="protected" static="no" mutable="no">
+        <type>options::Measurement&lt; unsigned int, false &gt;</type>
+        <definition>options::Measurement&lt;unsigned int, false&gt; DigitalOutput::pulse_width_</definition>
+        <argsstring></argsstring>
+        <name>pulse_width_</name>
+        <initializer>{
+      400, &quot;ms&quot;, options::positive&lt;double&gt;(true)}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/digitaloutput/digitaloutput.hpp" line="47" column="24" bodyfile="processors/digitaloutput/digitaloutput.hpp" bodystart="47" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classDigitalOutput_1a57c45dd0cf3e8d1354b734ae5bbb0768" prot="protected" static="no" mutable="no">
+        <type>options::String</type>
+        <definition>options::String DigitalOutput::device_type_</definition>
+        <argsstring></argsstring>
+        <name>device_type_</name>
+        <initializer>{}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/digitaloutput/digitaloutput.hpp" line="50" column="19" bodyfile="processors/digitaloutput/digitaloutput.hpp" bodystart="50" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classDigitalOutput_1ae5a77e3bb53eccf4004dc01a02658c89" prot="protected" static="no" mutable="no">
+        <type>options::Value&lt; std::uint32_t, false &gt;</type>
+        <definition>options::Value&lt;std::uint32_t, false&gt; DigitalOutput::nchannels_</definition>
+        <argsstring></argsstring>
+        <name>nchannels_</name>
+        <initializer>{16}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/digitaloutput/digitaloutput.hpp" line="51" column="18" bodyfile="processors/digitaloutput/digitaloutput.hpp" bodystart="51" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classDigitalOutput_1aaa7025b4c8686245effc6ea88e6ed933" prot="protected" static="no" mutable="no">
+        <type>options::Value&lt; ProtocolYAMLMap, false &gt;</type>
+        <definition>options::Value&lt;ProtocolYAMLMap, false&gt; DigitalOutput::protocols_yaml_</definition>
+        <argsstring></argsstring>
+        <name>protocols_yaml_</name>
+        <initializer>{}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/digitaloutput/digitaloutput.hpp" line="52" column="18" bodyfile="processors/digitaloutput/digitaloutput.hpp" bodystart="52" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classDigitalOutput_1a897c7864b4ca3f97a9e1103fdf0db372" prot="protected" static="no" mutable="no">
+        <type>options::Bool</type>
+        <definition>options::Bool DigitalOutput::event_log_</definition>
+        <argsstring></argsstring>
+        <name>event_log_</name>
+        <initializer>{true}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/digitaloutput/digitaloutput.hpp" line="54" column="17" bodyfile="processors/digitaloutput/digitaloutput.hpp" bodystart="54" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classDigitalOutput_1a9fa7ee874cea08094ba787719c6560ba" prot="protected" static="no" mutable="no">
+        <type>std::unique_ptr&lt; <ref refid="classDigitalDevice" kindref="compound">DigitalDevice</ref> &gt;</type>
+        <definition>std::unique_ptr&lt;DigitalDevice&gt; DigitalOutput::device_</definition>
+        <argsstring></argsstring>
+        <name>device_</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/digitaloutput/digitaloutput.hpp" line="56" column="19" bodyfile="processors/digitaloutput/digitaloutput.hpp" bodystart="56" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classDigitalOutput_1a622fa826cc456cd79bfc5dbd6a6af866" prot="protected" static="no" mutable="no">
+        <type>ProtocolMap</type>
+        <definition>ProtocolMap DigitalOutput::protocols_</definition>
+        <argsstring></argsstring>
+        <name>protocols_</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/digitaloutput/digitaloutput.hpp" line="57" column="15" bodyfile="processors/digitaloutput/digitaloutput.hpp" bodystart="57" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="public-func">
+      <memberdef kind="function" id="classDigitalOutput_1a3c90d348bcdf426b3cd014314cc4f029" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>DigitalOutput::DigitalOutput</definition>
+        <argsstring>()</argsstring>
+        <name>DigitalOutput</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/digitaloutput/digitaloutput.hpp" line="34" column="3" bodyfile="processors/digitaloutput/digitaloutput.cpp" bodystart="25" bodyend="31"/>
+      </memberdef>
+      <memberdef kind="function" id="classDigitalOutput_1a9646dcc6c8a729f57b1e620ea77c1863" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void DigitalOutput::CreatePorts</definition>
+        <argsstring>() override</argsstring>
+        <name>CreatePorts</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/digitaloutput/digitaloutput.hpp" line="35" column="8" bodyfile="processors/digitaloutput/digitaloutput.cpp" bodystart="63" bodyend="66"/>
+      </memberdef>
+      <memberdef kind="function" id="classDigitalOutput_1a767d78bc99d9170af2eced078aa01e77" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void DigitalOutput::Configure</definition>
+        <argsstring>(const GlobalContext &amp;context) override</argsstring>
+        <name>Configure</name>
+        <param>
+          <type>const GlobalContext &amp;</type>
+          <declname>context</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/digitaloutput/digitaloutput.hpp" line="36" column="8" bodyfile="processors/digitaloutput/digitaloutput.cpp" bodystart="32" bodyend="61"/>
+      </memberdef>
+      <memberdef kind="function" id="classDigitalOutput_1a4683f4b2ddc04312e8a3317657eda495" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void DigitalOutput::Process</definition>
+        <argsstring>(ProcessingContext &amp;context) override</argsstring>
+        <name>Process</name>
+        <param>
+          <type>ProcessingContext &amp;</type>
+          <declname>context</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/digitaloutput/digitaloutput.hpp" line="37" column="8" bodyfile="processors/digitaloutput/digitaloutput.cpp" bodystart="68" bodyend="95"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="1">
+        <label>DigitalOutput</label>
+        <link refid="classDigitalOutput"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>IProcessor</label>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="1">
+        <label>DigitalOutput</label>
+        <link refid="classDigitalOutput"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>IProcessor</label>
+      </node>
+    </collaborationgraph>
+    <location file="processors/digitaloutput/digitaloutput.hpp" line="31" column="38" bodyfile="processors/digitaloutput/digitaloutput.hpp" bodystart="31" bodyend="58"/>
+    <listofallmembers>
+      <member refid="classDigitalOutput_1a767d78bc99d9170af2eced078aa01e77" prot="public" virt="non-virtual"><scope>DigitalOutput</scope><name>Configure</name></member>
+      <member refid="classDigitalOutput_1a9646dcc6c8a729f57b1e620ea77c1863" prot="public" virt="non-virtual"><scope>DigitalOutput</scope><name>CreatePorts</name></member>
+      <member refid="classDigitalOutput_1a98f5bc23e4abc3c344062a54e7981ff9" prot="protected" virt="non-virtual"><scope>DigitalOutput</scope><name>data_in_port_</name></member>
+      <member refid="classDigitalOutput_1a9fa7ee874cea08094ba787719c6560ba" prot="protected" virt="non-virtual"><scope>DigitalOutput</scope><name>device_</name></member>
+      <member refid="classDigitalOutput_1a57c45dd0cf3e8d1354b734ae5bbb0768" prot="protected" virt="non-virtual"><scope>DigitalOutput</scope><name>device_type_</name></member>
+      <member refid="classDigitalOutput_1a3c90d348bcdf426b3cd014314cc4f029" prot="public" virt="non-virtual"><scope>DigitalOutput</scope><name>DigitalOutput</name></member>
+      <member refid="classDigitalOutput_1a897c7864b4ca3f97a9e1103fdf0db372" prot="protected" virt="non-virtual"><scope>DigitalOutput</scope><name>event_log_</name></member>
+      <member refid="classDigitalOutput_1ad37724d034b02b6227cb6c3cdf209563" prot="protected" virt="non-virtual"><scope>DigitalOutput</scope><name>initial_lockout_period_</name></member>
+      <member refid="classDigitalOutput_1ae5a77e3bb53eccf4004dc01a02658c89" prot="protected" virt="non-virtual"><scope>DigitalOutput</scope><name>nchannels_</name></member>
+      <member refid="classDigitalOutput_1a4683f4b2ddc04312e8a3317657eda495" prot="public" virt="non-virtual"><scope>DigitalOutput</scope><name>Process</name></member>
+      <member refid="classDigitalOutput_1a622fa826cc456cd79bfc5dbd6a6af866" prot="protected" virt="non-virtual"><scope>DigitalOutput</scope><name>protocols_</name></member>
+      <member refid="classDigitalOutput_1aaa7025b4c8686245effc6ea88e6ed933" prot="protected" virt="non-virtual"><scope>DigitalOutput</scope><name>protocols_yaml_</name></member>
+      <member refid="classDigitalOutput_1a8697f80424af68f549cd24510c3c14f1" prot="protected" virt="non-virtual"><scope>DigitalOutput</scope><name>pulse_width_</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

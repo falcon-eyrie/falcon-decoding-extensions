@@ -1,0 +1,249 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="classReplayDetector" kind="class" language="C++" prot="public">
+    <compoundname>ReplayDetector</compoundname>
+    <basecompoundref prot="public" virt="non-virtual">IProcessor</basecompoundref>
+      <sectiondef kind="protected-attrib">
+      <memberdef kind="variable" id="classReplayDetector_1ada9045b43f4bd1e8faa354ef5b5834e8" prot="protected" static="no" mutable="no">
+        <type>PortIn&lt; ColumnsType&lt; double &gt; &gt; *</type>
+        <definition>PortIn&lt;ColumnsType&lt;double&gt; &gt;* ReplayDetector::data_in_port_</definition>
+        <argsstring></argsstring>
+        <name>data_in_port_</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/replaydetector/replaydetector.hpp" line="38" column="10" bodyfile="processors/replaydetector/replaydetector.hpp" bodystart="38" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classReplayDetector_1a0785fdac2c4703a03671fa045ee9da73" prot="protected" static="no" mutable="no">
+        <type>PortOut&lt; EventType &gt; *</type>
+        <definition>PortOut&lt;EventType&gt;* ReplayDetector::data_out_port_</definition>
+        <argsstring></argsstring>
+        <name>data_out_port_</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/replaydetector/replaydetector.hpp" line="39" column="11" bodyfile="processors/replaydetector/replaydetector.hpp" bodystart="39" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classReplayDetector_1a7e1b7604330e006f45dc25e6a724b8c8" prot="protected" static="no" mutable="no">
+        <type>PortIn&lt; EventType &gt; *</type>
+        <definition>PortIn&lt;EventType&gt;* ReplayDetector::event_in_port_</definition>
+        <argsstring></argsstring>
+        <name>event_in_port_</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/replaydetector/replaydetector.hpp" line="40" column="10" bodyfile="processors/replaydetector/replaydetector.hpp" bodystart="40" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classReplayDetector_1aeb2e2c70bc47976b548a267d89614d80" prot="protected" static="no" mutable="no">
+        <type>StaticState&lt; unsigned long &gt; *</type>
+        <definition>StaticState&lt;unsigned long&gt;* ReplayDetector::history_size_</definition>
+        <argsstring></argsstring>
+        <name>history_size_</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/replaydetector/replaydetector.hpp" line="44" column="15" bodyfile="processors/replaydetector/replaydetector.hpp" bodystart="44" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classReplayDetector_1afbe51ffa1a66a16168e4a364a88a5daa" prot="private" static="no" mutable="no">
+        <type>options::Value&lt; unsigned long, true &gt;</type>
+        <definition>options::Value&lt;unsigned long, true&gt; ReplayDetector::initial_history_</definition>
+        <argsstring></argsstring>
+        <name>initial_history_</name>
+        <initializer>{3}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/replaydetector/replaydetector.hpp" line="47" column="17" bodyfile="processors/replaydetector/replaydetector.hpp" bodystart="47" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classReplayDetector_1a6750c278cccfccf00c205bfeec90cb91" prot="private" static="no" mutable="no">
+        <type>options::Double</type>
+        <definition>options::Double ReplayDetector::min_peakiness_</definition>
+        <argsstring></argsstring>
+        <name>min_peakiness_</name>
+        <initializer>{0.2}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/replaydetector/replaydetector.hpp" line="48" column="18" bodyfile="processors/replaydetector/replaydetector.hpp" bodystart="48" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classReplayDetector_1a21139c80ea637b53bd5cbf4caebbbc13" prot="private" static="no" mutable="no">
+        <type>options::Double</type>
+        <definition>options::Double ReplayDetector::min_peakiness_avg_</definition>
+        <argsstring></argsstring>
+        <name>min_peakiness_avg_</name>
+        <initializer>{0.65}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/replaydetector/replaydetector.hpp" line="49" column="18" bodyfile="processors/replaydetector/replaydetector.hpp" bodystart="49" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classReplayDetector_1a6462a69afea26ce3a77bbae9dde94718" prot="private" static="no" mutable="no">
+        <type>options::Double</type>
+        <definition>options::Double ReplayDetector::max_2nd_derivative_</definition>
+        <argsstring></argsstring>
+        <name>max_2nd_derivative_</name>
+        <initializer>{6.5}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/replaydetector/replaydetector.hpp" line="50" column="18" bodyfile="processors/replaydetector/replaydetector.hpp" bodystart="50" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classReplayDetector_1ae351e89c62c6138dc6326df507fa529f" prot="private" static="no" mutable="no">
+        <type>options::Int</type>
+        <definition>options::Int ReplayDetector::update_interval_</definition>
+        <argsstring></argsstring>
+        <name>update_interval_</name>
+        <initializer>{10}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/replaydetector/replaydetector.hpp" line="51" column="15" bodyfile="processors/replaydetector/replaydetector.hpp" bodystart="51" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classReplayDetector_1a914459be4697e302d76585d6b4ce757d" prot="private" static="no" mutable="no">
+        <type>options::Value&lt; unsigned long, true &gt;</type>
+        <definition>options::Value&lt;unsigned long, true&gt; ReplayDetector::half_integration_window_</definition>
+        <argsstring></argsstring>
+        <name>half_integration_window_</name>
+        <initializer>{4}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/replaydetector/replaydetector.hpp" line="52" column="18" bodyfile="processors/replaydetector/replaydetector.hpp" bodystart="52" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classReplayDetector_1ad1642c02eb4635816c204be9ef0a8471" prot="private" static="no" mutable="no">
+        <type>options::Bool</type>
+        <definition>options::Bool ReplayDetector::spiking_activity_</definition>
+        <argsstring></argsstring>
+        <name>spiking_activity_</name>
+        <initializer>{false}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/replaydetector/replaydetector.hpp" line="53" column="16" bodyfile="processors/replaydetector/replaydetector.hpp" bodystart="53" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="public-func">
+      <memberdef kind="function" id="classReplayDetector_1a5ac93729be6bf42e687bf0a71350eb39" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>ReplayDetector::ReplayDetector</definition>
+        <argsstring>()</argsstring>
+        <name>ReplayDetector</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/replaydetector/replaydetector.hpp" line="31" column="3" bodyfile="processors/replaydetector/replaydetector.cpp" bodystart="38" bodyend="49"/>
+      </memberdef>
+      <memberdef kind="function" id="classReplayDetector_1aa2b467ad0dd1e300b93c5a1cba505e96" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void ReplayDetector::CreatePorts</definition>
+        <argsstring>() override</argsstring>
+        <name>CreatePorts</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/replaydetector/replaydetector.hpp" line="32" column="8" bodyfile="processors/replaydetector/replaydetector.cpp" bodystart="52" bodyend="69"/>
+      </memberdef>
+      <memberdef kind="function" id="classReplayDetector_1aa6ba0c871350a0b0ecb97eb737233b43" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void ReplayDetector::Process</definition>
+        <argsstring>(ProcessingContext &amp;context) override</argsstring>
+        <name>Process</name>
+        <param>
+          <type>ProcessingContext &amp;</type>
+          <declname>context</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/replaydetector/replaydetector.hpp" line="33" column="8" bodyfile="processors/replaydetector/replaydetector.cpp" bodystart="73" bodyend="151"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="1">
+        <label>ReplayDetector</label>
+        <link refid="classReplayDetector"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>IProcessor</label>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="1">
+        <label>ReplayDetector</label>
+        <link refid="classReplayDetector"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>IProcessor</label>
+      </node>
+    </collaborationgraph>
+    <location file="processors/replaydetector/replaydetector.hpp" line="28" column="39" bodyfile="processors/replaydetector/replaydetector.hpp" bodystart="28" bodyend="55"/>
+    <listofallmembers>
+      <member refid="classReplayDetector_1aa2b467ad0dd1e300b93c5a1cba505e96" prot="public" virt="non-virtual"><scope>ReplayDetector</scope><name>CreatePorts</name></member>
+      <member refid="classReplayDetector_1ada9045b43f4bd1e8faa354ef5b5834e8" prot="protected" virt="non-virtual"><scope>ReplayDetector</scope><name>data_in_port_</name></member>
+      <member refid="classReplayDetector_1a0785fdac2c4703a03671fa045ee9da73" prot="protected" virt="non-virtual"><scope>ReplayDetector</scope><name>data_out_port_</name></member>
+      <member refid="classReplayDetector_1a7e1b7604330e006f45dc25e6a724b8c8" prot="protected" virt="non-virtual"><scope>ReplayDetector</scope><name>event_in_port_</name></member>
+      <member refid="classReplayDetector_1a914459be4697e302d76585d6b4ce757d" prot="private" virt="non-virtual"><scope>ReplayDetector</scope><name>half_integration_window_</name></member>
+      <member refid="classReplayDetector_1aeb2e2c70bc47976b548a267d89614d80" prot="protected" virt="non-virtual"><scope>ReplayDetector</scope><name>history_size_</name></member>
+      <member refid="classReplayDetector_1afbe51ffa1a66a16168e4a364a88a5daa" prot="private" virt="non-virtual"><scope>ReplayDetector</scope><name>initial_history_</name></member>
+      <member refid="classReplayDetector_1a6462a69afea26ce3a77bbae9dde94718" prot="private" virt="non-virtual"><scope>ReplayDetector</scope><name>max_2nd_derivative_</name></member>
+      <member refid="classReplayDetector_1a6750c278cccfccf00c205bfeec90cb91" prot="private" virt="non-virtual"><scope>ReplayDetector</scope><name>min_peakiness_</name></member>
+      <member refid="classReplayDetector_1a21139c80ea637b53bd5cbf4caebbbc13" prot="private" virt="non-virtual"><scope>ReplayDetector</scope><name>min_peakiness_avg_</name></member>
+      <member refid="classReplayDetector_1aa6ba0c871350a0b0ecb97eb737233b43" prot="public" virt="non-virtual"><scope>ReplayDetector</scope><name>Process</name></member>
+      <member refid="classReplayDetector_1a5ac93729be6bf42e687bf0a71350eb39" prot="public" virt="non-virtual"><scope>ReplayDetector</scope><name>ReplayDetector</name></member>
+      <member refid="classReplayDetector_1ad1642c02eb4635816c204be9ef0a8471" prot="private" virt="non-virtual"><scope>ReplayDetector</scope><name>spiking_activity_</name></member>
+      <member refid="classReplayDetector_1ae351e89c62c6138dc6326df507fa529f" prot="private" virt="non-virtual"><scope>ReplayDetector</scope><name>update_interval_</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

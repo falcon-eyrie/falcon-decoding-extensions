@@ -1,0 +1,14 @@
+.. _exhale_variable_nlx_8hpp_1a805d881083cdb9348304bc28239660e0:
+
+Variable nlx::ERROR_NLX_FIELD_STX
+=================================
+
+- Defined in :ref:`file_lib_neuralynx_nlx.hpp`
+
+
+Variable Documentation
+----------------------
+
+
+.. doxygenvariable:: nlx::ERROR_NLX_FIELD_STX
+   :project: falcon

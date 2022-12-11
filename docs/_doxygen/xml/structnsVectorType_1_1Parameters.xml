@@ -1,0 +1,49 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="structnsVectorType_1_1Parameters" kind="struct" language="C++" prot="public">
+    <compoundname>nsVectorType::Parameters</compoundname>
+      <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structnsVectorType_1_1Parameters_1a46a2a9c01dcbef6e6f5066f6053e92b9" prot="public" static="no" mutable="no">
+        <type>unsigned int</type>
+        <definition>unsigned int nsVectorType::Parameters::size</definition>
+        <argsstring></argsstring>
+        <name>size</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="datatypes/vectordata/vectordata.hpp" line="33" column="16" bodyfile="datatypes/vectordata/vectordata.hpp" bodystart="33" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="public-func">
+      <memberdef kind="function" id="structnsVectorType_1_1Parameters_1afb5ebb8ca24f265468628de3cd325efd" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>nsVectorType::Parameters::Parameters</definition>
+        <argsstring>(unsigned int n)</argsstring>
+        <name>Parameters</name>
+        <param>
+          <type>unsigned int</type>
+          <declname>n</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="datatypes/vectordata/vectordata.hpp" line="32" column="3" bodyfile="datatypes/vectordata/vectordata.hpp" bodystart="32" bodyend="32"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="datatypes/vectordata/vectordata.hpp" line="31" column="17" bodyfile="datatypes/vectordata/vectordata.hpp" bodystart="31" bodyend="34"/>
+    <listofallmembers>
+      <member refid="structnsVectorType_1_1Parameters_1afb5ebb8ca24f265468628de3cd325efd" prot="public" virt="non-virtual"><scope>nsVectorType::Parameters</scope><name>Parameters</name></member>
+      <member refid="structnsVectorType_1_1Parameters_1a46a2a9c01dcbef6e6f5066f6053e92b9" prot="public" virt="non-virtual"><scope>nsVectorType::Parameters</scope><name>size</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,41 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="namespacensMUAType" kind="namespace" language="C++">
+    <compoundname>nsMUAType</compoundname>
+    <innerclass refid="classnsMUAType_1_1Data" prot="public">nsMUAType::Data</innerclass>
+    <innerclass refid="structnsMUAType_1_1Parameters" prot="public">nsMUAType::Parameters</innerclass>
+      <sectiondef kind="typedef">
+      <memberdef kind="typedef" id="muadata_8hpp_1a804e09976818ba1c3c477f6c4b9b6d23" prot="public" static="no">
+        <type>AnyType</type>
+        <definition>using nsMUAType::ParentType = typedef AnyType</definition>
+        <argsstring></argsstring>
+        <name>ParentType</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="datatypes/muadata/muadata.hpp" line="27" column="1" bodyfile="datatypes/muadata/muadata.hpp" bodystart="27" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="muadata_8hpp_1a1e66951bc56518538f32c344994f23f6" prot="public" static="no">
+        <type>ParentType::Capabilities</type>
+        <definition>using nsMUAType::Capabilities = typedef ParentType::Capabilities</definition>
+        <argsstring></argsstring>
+        <name>Capabilities</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="datatypes/muadata/muadata.hpp" line="73" column="1" bodyfile="datatypes/muadata/muadata.hpp" bodystart="73" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="datatypes/muadata/muadata.hpp" line="25" column="19"/>
+  </compounddef>
+</doxygen>

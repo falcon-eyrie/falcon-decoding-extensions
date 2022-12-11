@@ -1,0 +1,26 @@
+
+Class Hierarchy
+---------------
+
+
+.. raw:: html
+
+   <ul class="treeView" id="class-treeView">
+     <li>
+       <ul class="collapsibleList">
+         <li>Class <a href="classLikelihoodsMerger.html#exhale-class-classLikelihoodsMerger">LikelihoodsMerger</a></li>
+         <li>Class <a href="classMultiLikelihoodSource.html#exhale-class-classMultiLikelihoodSource">MultiLikelihoodSource</a></li>
+         <li>Class <a href="classOnlineDecoder.html#exhale-class-classOnlineDecoder">OnlineDecoder</a></li>
+         <li>Class <a href="classOnlineEncoder.html#exhale-class-classOnlineEncoder">OnlineEncoder</a></li>
+         <li>Class <a href="classReplayDetector.html#exhale-class-classReplayDetector">ReplayDetector</a></li>
+         <li>Class <a href="classSpatialFeatures.html#exhale-class-classSpatialFeatures">SpatialFeatures</a></li>
+         <li>Class <a href="classSpatialFilter.html#exhale-class-classSpatialFilter">SpatialFilter</a></li>
+         <li class="lastChild">Class <a href="classSpikeFeatures.html#exhale-class-classSpikeFeatures">SpikeFeatures</a></li>
+
+       </ul>
+     </li><!-- only tree view element -->
+   </ul><!-- /treeView class-treeView -->
+
+.. end raw html for treeView
+
+

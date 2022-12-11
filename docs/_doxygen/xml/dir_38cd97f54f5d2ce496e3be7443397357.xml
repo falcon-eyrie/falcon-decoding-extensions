@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="dir_38cd97f54f5d2ce496e3be7443397357" kind="dir">
+    <compoundname>processors/spatialfeatures</compoundname>
+    <innerfile refid="spatialfeatures_8cpp">spatialfeatures.cpp</innerfile>
+    <innerfile refid="spatialfeatures_8hpp">spatialfeatures.hpp</innerfile>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="processors/spatialfeatures/"/>
+  </compounddef>
+</doxygen>

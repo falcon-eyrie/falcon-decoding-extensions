@@ -1,0 +1,170 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="classChannelValidityMask" kind="class" language="C++" prot="public">
+    <compoundname>ChannelValidityMask</compoundname>
+      <sectiondef kind="protected-attrib">
+      <memberdef kind="variable" id="classChannelValidityMask_1aef50cd232e8b9efdde52157637a21b41" prot="protected" static="no" mutable="no">
+        <type>std::vector&lt; ChannelDetection::Validity &gt;</type>
+        <definition>std::vector&lt;ChannelDetection::Validity&gt; ChannelValidityMask::mask_</definition>
+        <argsstring></argsstring>
+        <name>mask_</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="datatypes/spikedata/channelvalidity.hpp" line="52" column="15" bodyfile="datatypes/spikedata/channelvalidity.hpp" bodystart="52" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="public-func">
+      <memberdef kind="function" id="classChannelValidityMask_1a3b0f330745e7db87caa285073b52c879" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>ChannelValidityMask::ChannelValidityMask</definition>
+        <argsstring>(unsigned int n_channels=MAX_N_CHANNELS_SPIKE_DETECTION, ChannelDetection::Validity validity=ChannelDetection::Validity::UNKNOWN)</argsstring>
+        <name>ChannelValidityMask</name>
+        <param>
+          <type>unsigned int</type>
+          <declname>n_channels</declname>
+          <defval>MAX_N_CHANNELS_SPIKE_DETECTION</defval>
+        </param>
+        <param>
+          <type>ChannelDetection::Validity</type>
+          <declname>validity</declname>
+          <defval>ChannelDetection::Validity::UNKNOWN</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="datatypes/spikedata/channelvalidity.hpp" line="32" column="3" bodyfile="datatypes/spikedata/channelvalidity.cpp" bodystart="23" bodyend="26"/>
+      </memberdef>
+      <memberdef kind="function" id="classChannelValidityMask_1a44df48e6a160b6f63ae88b758b3ceefa" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>ChannelValidityMask::~ChannelValidityMask</definition>
+        <argsstring>()</argsstring>
+        <name>~ChannelValidityMask</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="datatypes/spikedata/channelvalidity.hpp" line="36" column="3" bodyfile="datatypes/spikedata/channelvalidity.hpp" bodystart="36" bodyend="36"/>
+      </memberdef>
+      <memberdef kind="function" id="classChannelValidityMask_1a0f12557c56aca67bdf0f55c38c4944e3" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>unsigned int</type>
+        <definition>unsigned int ChannelValidityMask::n_channels</definition>
+        <argsstring>() const</argsstring>
+        <name>n_channels</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="datatypes/spikedata/channelvalidity.hpp" line="38" column="16" bodyfile="datatypes/spikedata/channelvalidity.cpp" bodystart="28" bodyend="28"/>
+      </memberdef>
+      <memberdef kind="function" id="classChannelValidityMask_1a24b1d637dd2c7221177b8029f20a14b5" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>std::vector&lt; ChannelDetection::Validity &gt; &amp;</type>
+        <definition>std::vector&lt; ChannelDetection::Validity &gt; &amp; ChannelValidityMask::validity_mask</definition>
+        <argsstring>()</argsstring>
+        <name>validity_mask</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="datatypes/spikedata/channelvalidity.hpp" line="40" column="15" bodyfile="datatypes/spikedata/channelvalidity.cpp" bodystart="30" bodyend="32"/>
+      </memberdef>
+      <memberdef kind="function" id="classChannelValidityMask_1a6d5ebfb37675f2a2c537a32006a5e69c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void ChannelValidityMask::set_validity</definition>
+        <argsstring>(size_t channel_index, ChannelDetection::Validity value)</argsstring>
+        <name>set_validity</name>
+        <param>
+          <type>size_t</type>
+          <declname>channel_index</declname>
+        </param>
+        <param>
+          <type>ChannelDetection::Validity</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="datatypes/spikedata/channelvalidity.hpp" line="42" column="8" bodyfile="datatypes/spikedata/channelvalidity.cpp" bodystart="34" bodyend="37"/>
+      </memberdef>
+      <memberdef kind="function" id="classChannelValidityMask_1abbb06fca42a54d5ff882e8a5cced31bf" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool ChannelValidityMask::is_channel_valid</definition>
+        <argsstring>(size_t channel_index) const</argsstring>
+        <name>is_channel_valid</name>
+        <param>
+          <type>size_t</type>
+          <declname>channel_index</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="datatypes/spikedata/channelvalidity.hpp" line="44" column="8" bodyfile="datatypes/spikedata/channelvalidity.cpp" bodystart="39" bodyend="41"/>
+      </memberdef>
+      <memberdef kind="function" id="classChannelValidityMask_1a83615811a5269264bc8355a3bf0d4f30" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool ChannelValidityMask::all_channels_valid</definition>
+        <argsstring>() const</argsstring>
+        <name>all_channels_valid</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="datatypes/spikedata/channelvalidity.hpp" line="46" column="8" bodyfile="datatypes/spikedata/channelvalidity.cpp" bodystart="43" bodyend="50"/>
+      </memberdef>
+      <memberdef kind="function" id="classChannelValidityMask_1aa48a5af9aa823c3b928c96f0da294137" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void ChannelValidityMask::reset</definition>
+        <argsstring>(ChannelDetection::Validity value=ChannelDetection::Validity::UNKNOWN)</argsstring>
+        <name>reset</name>
+        <param>
+          <type>ChannelDetection::Validity</type>
+          <declname>value</declname>
+          <defval>ChannelDetection::Validity::UNKNOWN</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="datatypes/spikedata/channelvalidity.hpp" line="48" column="8" bodyfile="datatypes/spikedata/channelvalidity.cpp" bodystart="52" bodyend="54"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="datatypes/spikedata/channelvalidity.hpp" line="30" column="26" bodyfile="datatypes/spikedata/channelvalidity.hpp" bodystart="30" bodyend="53"/>
+    <listofallmembers>
+      <member refid="classChannelValidityMask_1a83615811a5269264bc8355a3bf0d4f30" prot="public" virt="non-virtual"><scope>ChannelValidityMask</scope><name>all_channels_valid</name></member>
+      <member refid="classChannelValidityMask_1a3b0f330745e7db87caa285073b52c879" prot="public" virt="non-virtual"><scope>ChannelValidityMask</scope><name>ChannelValidityMask</name></member>
+      <member refid="classChannelValidityMask_1abbb06fca42a54d5ff882e8a5cced31bf" prot="public" virt="non-virtual"><scope>ChannelValidityMask</scope><name>is_channel_valid</name></member>
+      <member refid="classChannelValidityMask_1aef50cd232e8b9efdde52157637a21b41" prot="protected" virt="non-virtual"><scope>ChannelValidityMask</scope><name>mask_</name></member>
+      <member refid="classChannelValidityMask_1a0f12557c56aca67bdf0f55c38c4944e3" prot="public" virt="non-virtual"><scope>ChannelValidityMask</scope><name>n_channels</name></member>
+      <member refid="classChannelValidityMask_1aa48a5af9aa823c3b928c96f0da294137" prot="public" virt="non-virtual"><scope>ChannelValidityMask</scope><name>reset</name></member>
+      <member refid="classChannelValidityMask_1a6d5ebfb37675f2a2c537a32006a5e69c" prot="public" virt="non-virtual"><scope>ChannelValidityMask</scope><name>set_validity</name></member>
+      <member refid="classChannelValidityMask_1a24b1d637dd2c7221177b8029f20a14b5" prot="public" virt="non-virtual"><scope>ChannelValidityMask</scope><name>validity_mask</name></member>
+      <member refid="classChannelValidityMask_1a44df48e6a160b6f63ae88b758b3ceefa" prot="public" virt="non-virtual"><scope>ChannelValidityMask</scope><name>~ChannelValidityMask</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

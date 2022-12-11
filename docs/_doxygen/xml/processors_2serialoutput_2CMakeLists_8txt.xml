@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="processors_2serialoutput_2CMakeLists_8txt" kind="file" language="C++">
+    <compoundname>CMakeLists.txt</compoundname>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="normal"></highlight></codeline>
+<codeline lineno="2"><highlight class="normal">ADD_LIBRARY(<sp/>serialoutput<sp/></highlight><highlight class="stringliteral">&quot;serialoutput.cpp&quot;</highlight><highlight class="normal"><sp/>)</highlight></codeline>
+<codeline lineno="3"><highlight class="normal">TARGET_LINK_LIBRARIES(<sp/>serialoutput<sp/>serialib)</highlight></codeline>
+    </programlisting>
+    <location file="processors/serialoutput/CMakeLists.txt"/>
+  </compounddef>
+</doxygen>

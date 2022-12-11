@@ -1,0 +1,101 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="classMUAType" kind="class" language="C++" prot="public">
+    <compoundname>MUAType</compoundname>
+      <sectiondef kind="public-type">
+      <memberdef kind="typedef" id="classMUAType_1af50c57752d3f9dc9ca3d14df585017f8" prot="public" static="no">
+        <type>nsMUAType::Base</type>
+        <definition>using MUAType::Base =  nsMUAType::Base</definition>
+        <argsstring></argsstring>
+        <name>Base</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="datatypes/muadata/muadata.hpp" line="80" column="3" bodyfile="datatypes/muadata/muadata.hpp" bodystart="80" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classMUAType_1a0f79bbbf3a75e49742aab1d7a16ffcaf" prot="public" static="no">
+        <type><ref refid="structnsMUAType_1_1Parameters" kindref="compound">nsMUAType::Parameters</ref></type>
+        <definition>using MUAType::Parameters =  nsMUAType::Parameters</definition>
+        <argsstring></argsstring>
+        <name>Parameters</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="datatypes/muadata/muadata.hpp" line="81" column="3" bodyfile="datatypes/muadata/muadata.hpp" bodystart="81" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classMUAType_1ac0b277d1cb64cc7fefe47e7a0c5d8f21" prot="public" static="no">
+        <type><ref refid="classnsMUAType_1_1Capabilities" kindref="compound">nsMUAType::Capabilities</ref></type>
+        <definition>using MUAType::Capabilities =  nsMUAType::Capabilities</definition>
+        <argsstring></argsstring>
+        <name>Capabilities</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="datatypes/muadata/muadata.hpp" line="82" column="3" bodyfile="datatypes/muadata/muadata.hpp" bodystart="82" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classMUAType_1a1897cf760dbb288e08033c0c77bc1b20" prot="public" static="no">
+        <type><ref refid="classnsMUAType_1_1Data" kindref="compound">nsMUAType::Data</ref></type>
+        <definition>using MUAType::Data =  nsMUAType::Data</definition>
+        <argsstring></argsstring>
+        <name>Data</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="datatypes/muadata/muadata.hpp" line="83" column="3" bodyfile="datatypes/muadata/muadata.hpp" bodystart="83" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="classMUAType_1a099e5221ffe1875a2278b3042ff2867a" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>const std::string</type>
+        <definition>static const std::string MUAType::datatype</definition>
+        <argsstring>()</argsstring>
+        <name>datatype</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="datatypes/muadata/muadata.hpp" line="77" column="28" bodyfile="datatypes/muadata/muadata.hpp" bodystart="77" bodyend="77"/>
+      </memberdef>
+      <memberdef kind="function" id="classMUAType_1aa531c4e9dae66a11f3d5768d35508e73" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>const std::string</type>
+        <definition>static const std::string MUAType::dataname</definition>
+        <argsstring>()</argsstring>
+        <name>dataname</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="datatypes/muadata/muadata.hpp" line="78" column="28" bodyfile="datatypes/muadata/muadata.hpp" bodystart="78" bodyend="78"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="datatypes/muadata/muadata.hpp" line="75" column="14" bodyfile="datatypes/muadata/muadata.hpp" bodystart="75" bodyend="84"/>
+    <listofallmembers>
+      <member refid="classMUAType_1af50c57752d3f9dc9ca3d14df585017f8" prot="public" virt="non-virtual"><scope>MUAType</scope><name>Base</name></member>
+      <member refid="classMUAType_1ac0b277d1cb64cc7fefe47e7a0c5d8f21" prot="public" virt="non-virtual"><scope>MUAType</scope><name>Capabilities</name></member>
+      <member refid="classMUAType_1a1897cf760dbb288e08033c0c77bc1b20" prot="public" virt="non-virtual"><scope>MUAType</scope><name>Data</name></member>
+      <member refid="classMUAType_1aa531c4e9dae66a11f3d5768d35508e73" prot="public" virt="non-virtual"><scope>MUAType</scope><name>dataname</name></member>
+      <member refid="classMUAType_1a099e5221ffe1875a2278b3042ff2867a" prot="public" virt="non-virtual"><scope>MUAType</scope><name>datatype</name></member>
+      <member refid="classMUAType_1a0f79bbbf3a75e49742aab1d7a16ffcaf" prot="public" virt="non-virtual"><scope>MUAType</scope><name>Parameters</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

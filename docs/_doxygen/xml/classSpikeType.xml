@@ -1,0 +1,101 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="classSpikeType" kind="class" language="C++" prot="public">
+    <compoundname>SpikeType</compoundname>
+      <sectiondef kind="public-type">
+      <memberdef kind="typedef" id="classSpikeType_1a5795c4bd3c8840c959c6ce82f5440b4c" prot="public" static="no">
+        <type>nsSpikeType::Base</type>
+        <definition>using SpikeType::Base =  nsSpikeType::Base</definition>
+        <argsstring></argsstring>
+        <name>Base</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="datatypes/spikedata/spikedata.hpp" line="161" column="3" bodyfile="datatypes/spikedata/spikedata.hpp" bodystart="161" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classSpikeType_1a4f82fc9cfda4521affd4c1f10c4eef65" prot="public" static="no">
+        <type><ref refid="structnsSpikeType_1_1Parameters" kindref="compound">nsSpikeType::Parameters</ref></type>
+        <definition>using SpikeType::Parameters =  nsSpikeType::Parameters</definition>
+        <argsstring></argsstring>
+        <name>Parameters</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="datatypes/spikedata/spikedata.hpp" line="162" column="3" bodyfile="datatypes/spikedata/spikedata.hpp" bodystart="162" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classSpikeType_1a6fda2687fa25f4f43fbb75b150b4a7df" prot="public" static="no">
+        <type><ref refid="classnsSpikeType_1_1Capabilities" kindref="compound">nsSpikeType::Capabilities</ref></type>
+        <definition>using SpikeType::Capabilities =  nsSpikeType::Capabilities</definition>
+        <argsstring></argsstring>
+        <name>Capabilities</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="datatypes/spikedata/spikedata.hpp" line="163" column="3" bodyfile="datatypes/spikedata/spikedata.hpp" bodystart="163" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classSpikeType_1a8568d893f4d6f7a4b7a959761f404782" prot="public" static="no">
+        <type><ref refid="classnsSpikeType_1_1Data" kindref="compound">nsSpikeType::Data</ref></type>
+        <definition>using SpikeType::Data =  nsSpikeType::Data</definition>
+        <argsstring></argsstring>
+        <name>Data</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="datatypes/spikedata/spikedata.hpp" line="164" column="3" bodyfile="datatypes/spikedata/spikedata.hpp" bodystart="164" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="classSpikeType_1a0d32f40d8aa82107490fb7fb52e68b92" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>const std::string</type>
+        <definition>static const std::string SpikeType::datatype</definition>
+        <argsstring>()</argsstring>
+        <name>datatype</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="datatypes/spikedata/spikedata.hpp" line="158" column="28" bodyfile="datatypes/spikedata/spikedata.hpp" bodystart="158" bodyend="158"/>
+      </memberdef>
+      <memberdef kind="function" id="classSpikeType_1aff288c6bb54901214314127ff886f72a" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>const std::string</type>
+        <definition>static const std::string SpikeType::dataname</definition>
+        <argsstring>()</argsstring>
+        <name>dataname</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="datatypes/spikedata/spikedata.hpp" line="159" column="28" bodyfile="datatypes/spikedata/spikedata.hpp" bodystart="159" bodyend="159"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="datatypes/spikedata/spikedata.hpp" line="156" column="16" bodyfile="datatypes/spikedata/spikedata.hpp" bodystart="156" bodyend="165"/>
+    <listofallmembers>
+      <member refid="classSpikeType_1a5795c4bd3c8840c959c6ce82f5440b4c" prot="public" virt="non-virtual"><scope>SpikeType</scope><name>Base</name></member>
+      <member refid="classSpikeType_1a6fda2687fa25f4f43fbb75b150b4a7df" prot="public" virt="non-virtual"><scope>SpikeType</scope><name>Capabilities</name></member>
+      <member refid="classSpikeType_1a8568d893f4d6f7a4b7a959761f404782" prot="public" virt="non-virtual"><scope>SpikeType</scope><name>Data</name></member>
+      <member refid="classSpikeType_1aff288c6bb54901214314127ff886f72a" prot="public" virt="non-virtual"><scope>SpikeType</scope><name>dataname</name></member>
+      <member refid="classSpikeType_1a0d32f40d8aa82107490fb7fb52e68b92" prot="public" virt="non-virtual"><scope>SpikeType</scope><name>datatype</name></member>
+      <member refid="classSpikeType_1a4f82fc9cfda4521affd4c1f10c4eef65" prot="public" virt="non-virtual"><scope>SpikeType</scope><name>Parameters</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

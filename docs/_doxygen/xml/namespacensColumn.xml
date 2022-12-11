@@ -1,0 +1,29 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="namespacensColumn" kind="namespace" language="C++">
+    <compoundname>nsColumn</compoundname>
+    <innerclass refid="classnsColumn_1_1Capabilities" prot="public">nsColumn::Capabilities</innerclass>
+    <innerclass refid="classnsColumn_1_1Data" prot="public">nsColumn::Data</innerclass>
+    <innerclass refid="structnsColumn_1_1Parameters" prot="public">nsColumn::Parameters</innerclass>
+      <sectiondef kind="typedef">
+      <memberdef kind="typedef" id="columnsdata_8hpp_1ae990deb5572174bd78eff67eafd8a40c" prot="public" static="no">
+        <type>AnyType</type>
+        <definition>using nsColumn::ParentType = typedef AnyType</definition>
+        <argsstring></argsstring>
+        <name>ParentType</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="datatypes/columnsdata/columnsdata.hpp" line="39" column="1" bodyfile="datatypes/columnsdata/columnsdata.hpp" bodystart="39" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="datatypes/columnsdata/columnsdata.hpp" line="37" column="18"/>
+  </compounddef>
+</doxygen>

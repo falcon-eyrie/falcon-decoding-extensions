@@ -1,0 +1,184 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="classEventSource" kind="class" language="C++" prot="public">
+    <compoundname>EventSource</compoundname>
+    <basecompoundref prot="public" virt="non-virtual">IProcessor</basecompoundref>
+      <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="classEventSource_1aa5a295aa860c04d485ebaa8db2383266" prot="public" static="no" mutable="no">
+        <type>const double</type>
+        <definition>const double EventSource::DEFAULT_EVENT_RATE</definition>
+        <argsstring></argsstring>
+        <name>DEFAULT_EVENT_RATE</name>
+        <initializer>= 1.0</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/eventsource/eventsource.hpp" line="39" column="16" bodyfile="processors/eventsource/eventsource.hpp" bodystart="39" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classEventSource_1abb7ef228577dbb8ec490d6de2c929f54" prot="public" static="no" mutable="no">
+        <type>const std::string</type>
+        <definition>const std::string EventSource::DEFAULT_EVENT</definition>
+        <argsstring></argsstring>
+        <name>DEFAULT_EVENT</name>
+        <initializer>= &quot;default_eventsource_event&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/eventsource/eventsource.hpp" line="40" column="21" bodyfile="processors/eventsource/eventsource.hpp" bodystart="40" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="protected-attrib">
+      <memberdef kind="variable" id="classEventSource_1a713ec6face99b155900b00c953a89c11" prot="protected" static="no" mutable="no">
+        <type>PortOut&lt; EventType &gt; *</type>
+        <definition>PortOut&lt;EventType&gt;* EventSource::event_port_</definition>
+        <argsstring></argsstring>
+        <name>event_port_</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/eventsource/eventsource.hpp" line="44" column="11" bodyfile="processors/eventsource/eventsource.hpp" bodystart="44" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classEventSource_1a5ee2477efb0d066ada07d18b9cd50081" prot="protected" static="no" mutable="no">
+        <type>options::Vector&lt; std::string &gt;</type>
+        <definition>options::Vector&lt;std::string&gt; EventSource::event_list_</definition>
+        <argsstring></argsstring>
+        <name>event_list_</name>
+        <initializer>{
+      {DEFAULT_EVENT},
+      options::notempty&lt;std::vector&lt;std::string&gt;&gt;() +
+          options::each&lt;std::string&gt;(options::notempty&lt;std::string&gt;())}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/eventsource/eventsource.hpp" line="48" column="19" bodyfile="processors/eventsource/eventsource.hpp" bodystart="48" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classEventSource_1a124a604ca940ff4d76c63f2bba747edc" prot="protected" static="no" mutable="no">
+        <type>options::Measurement&lt; double &gt;</type>
+        <definition>options::Measurement&lt;double&gt; EventSource::event_rate_</definition>
+        <argsstring></argsstring>
+        <name>event_rate_</name>
+        <initializer>{DEFAULT_EVENT_RATE, &quot;Hz&quot;,
+                                           options::positive&lt;double&gt;()}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/eventsource/eventsource.hpp" line="53" column="24" bodyfile="processors/eventsource/eventsource.hpp" bodystart="53" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="public-func">
+      <memberdef kind="function" id="classEventSource_1a668e3f82cb84d68e452efe7a50381906" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>EventSource::EventSource</definition>
+        <argsstring>()</argsstring>
+        <name>EventSource</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/eventsource/eventsource.hpp" line="32" column="3" bodyfile="processors/eventsource/eventsource.cpp" bodystart="26" bodyend="30"/>
+      </memberdef>
+      <memberdef kind="function" id="classEventSource_1ab9b6d204974b46b650ad164498878165" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void EventSource::Configure</definition>
+        <argsstring>(const GlobalContext &amp;context) override</argsstring>
+        <name>Configure</name>
+        <param>
+          <type>const GlobalContext &amp;</type>
+          <declname>context</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/eventsource/eventsource.hpp" line="33" column="8" bodyfile="processors/eventsource/eventsource.cpp" bodystart="32" bodyend="38"/>
+      </memberdef>
+      <memberdef kind="function" id="classEventSource_1ade169bd6248dbf1354370c81ea60d84d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void EventSource::CreatePorts</definition>
+        <argsstring>() override</argsstring>
+        <name>CreatePorts</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/eventsource/eventsource.hpp" line="34" column="8" bodyfile="processors/eventsource/eventsource.cpp" bodystart="40" bodyend="44"/>
+      </memberdef>
+      <memberdef kind="function" id="classEventSource_1a60af1916653f28de6d55204e1ea83767" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void EventSource::Process</definition>
+        <argsstring>(ProcessingContext &amp;context) override</argsstring>
+        <name>Process</name>
+        <param>
+          <type>ProcessingContext &amp;</type>
+          <declname>context</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="processors/eventsource/eventsource.hpp" line="35" column="8" bodyfile="processors/eventsource/eventsource.cpp" bodystart="46" bodyend="70"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="2">
+        <label>IProcessor</label>
+      </node>
+      <node id="1">
+        <label>EventSource</label>
+        <link refid="classEventSource"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="2">
+        <label>IProcessor</label>
+      </node>
+      <node id="1">
+        <label>EventSource</label>
+        <link refid="classEventSource"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="processors/eventsource/eventsource.hpp" line="29" column="36" bodyfile="processors/eventsource/eventsource.hpp" bodystart="29" bodyend="55"/>
+    <listofallmembers>
+      <member refid="classEventSource_1ab9b6d204974b46b650ad164498878165" prot="public" virt="non-virtual"><scope>EventSource</scope><name>Configure</name></member>
+      <member refid="classEventSource_1ade169bd6248dbf1354370c81ea60d84d" prot="public" virt="non-virtual"><scope>EventSource</scope><name>CreatePorts</name></member>
+      <member refid="classEventSource_1abb7ef228577dbb8ec490d6de2c929f54" prot="public" virt="non-virtual"><scope>EventSource</scope><name>DEFAULT_EVENT</name></member>
+      <member refid="classEventSource_1aa5a295aa860c04d485ebaa8db2383266" prot="public" virt="non-virtual"><scope>EventSource</scope><name>DEFAULT_EVENT_RATE</name></member>
+      <member refid="classEventSource_1a5ee2477efb0d066ada07d18b9cd50081" prot="protected" virt="non-virtual"><scope>EventSource</scope><name>event_list_</name></member>
+      <member refid="classEventSource_1a713ec6face99b155900b00c953a89c11" prot="protected" virt="non-virtual"><scope>EventSource</scope><name>event_port_</name></member>
+      <member refid="classEventSource_1a124a604ca940ff4d76c63f2bba747edc" prot="protected" virt="non-virtual"><scope>EventSource</scope><name>event_rate_</name></member>
+      <member refid="classEventSource_1a668e3f82cb84d68e452efe7a50381906" prot="public" virt="non-virtual"><scope>EventSource</scope><name>EventSource</name></member>
+      <member refid="classEventSource_1a60af1916653f28de6d55204e1ea83767" prot="public" virt="non-virtual"><scope>EventSource</scope><name>Process</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

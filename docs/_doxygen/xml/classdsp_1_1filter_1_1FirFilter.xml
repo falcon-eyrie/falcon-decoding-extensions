@@ -1,0 +1,620 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="classdsp_1_1filter_1_1FirFilter" kind="class" language="C++" prot="public">
+    <compoundname>dsp::filter::FirFilter</compoundname>
+    <basecompoundref refid="classdsp_1_1filter_1_1IFilter" prot="public" virt="non-virtual">dsp::filter::IFilter</basecompoundref>
+    <derivedcompoundref refid="classdsp_1_1filter_1_1SlopeFilter" prot="public" virt="non-virtual">dsp::filter::SlopeFilter</derivedcompoundref>
+      <sectiondef kind="protected-attrib">
+      <memberdef kind="variable" id="classdsp_1_1filter_1_1FirFilter_1af5a233432932f259d85daf2d3a011895" prot="protected" static="no" mutable="no">
+        <type>std::vector&lt; double &gt;</type>
+        <definition>std::vector&lt;double&gt; dsp::filter::FirFilter::coefficients_</definition>
+        <argsstring></argsstring>
+        <name>coefficients_</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/dsp/filter.hpp" line="158" column="17" bodyfile="lib/dsp/filter.hpp" bodystart="158" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classdsp_1_1filter_1_1FirFilter_1acf5fc82180c5c1330f41c0b909054bde" prot="protected" static="no" mutable="no">
+        <type>double *</type>
+        <definition>double* dsp::filter::FirFilter::pcoefficients_</definition>
+        <argsstring></argsstring>
+        <name>pcoefficients_</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/dsp/filter.hpp" line="159" column="12" bodyfile="lib/dsp/filter.hpp" bodystart="159" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classdsp_1_1filter_1_1FirFilter_1a90ecb326b1517a1990fc02a35a32896d" prot="protected" static="no" mutable="no">
+        <type>unsigned int</type>
+        <definition>unsigned int dsp::filter::FirFilter::ntaps_</definition>
+        <argsstring></argsstring>
+        <name>ntaps_</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/dsp/filter.hpp" line="160" column="18" bodyfile="lib/dsp/filter.hpp" bodystart="160" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classdsp_1_1filter_1_1FirFilter_1acdd2493fc2d8f09330d3ece87d7dd62e" prot="protected" static="no" mutable="no">
+        <type>std::vector&lt; std::vector&lt; double &gt; &gt;</type>
+        <definition>std::vector&lt;std::vector&lt;double&gt; &gt; dsp::filter::FirFilter::registers_</definition>
+        <argsstring></argsstring>
+        <name>registers_</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/dsp/filter.hpp" line="162" column="17" bodyfile="lib/dsp/filter.hpp" bodystart="162" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classdsp_1_1filter_1_1FirFilter_1a83ad2f66c11028c7ba6fda76f6098e02" prot="protected" static="no" mutable="no">
+        <type>std::vector&lt; double * &gt;</type>
+        <definition>std::vector&lt;double *&gt; dsp::filter::FirFilter::pregisters_</definition>
+        <argsstring></argsstring>
+        <name>pregisters_</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/dsp/filter.hpp" line="163" column="17" bodyfile="lib/dsp/filter.hpp" bodystart="163" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classdsp_1_1filter_1_1FirFilter_1a166c5d33f764c2d38de4026c49497074" prot="protected" static="no" mutable="no">
+        <type>double *</type>
+        <definition>double* dsp::filter::FirFilter::preg_</definition>
+        <argsstring></argsstring>
+        <name>preg_</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/dsp/filter.hpp" line="165" column="12" bodyfile="lib/dsp/filter.hpp" bodystart="165" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="public-func">
+      <memberdef kind="function" id="classdsp_1_1filter_1_1FirFilter_1ae637188d5d0fd055f1dd9ac419e1a2e9" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>FirFilter::FirFilter</definition>
+        <argsstring>(const std::vector&lt; double &gt; &amp;coefficients, std::string description=&quot;&quot;)</argsstring>
+        <name>FirFilter</name>
+        <param>
+          <type>const std::vector&lt; double &gt; &amp;</type>
+          <declname>coefficients</declname>
+        </param>
+        <param>
+          <type>std::string</type>
+          <declname>description</declname>
+          <defval>&quot;&quot;</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/dsp/filter.hpp" line="106" column="5" bodyfile="lib/dsp/filter.cpp" bodystart="180" bodyend="188"/>
+      </memberdef>
+      <memberdef kind="function" id="classdsp_1_1filter_1_1FirFilter_1a70dddb2f70836de7a9c6eaad2fd55f87" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type><ref refid="classdsp_1_1filter_1_1IFilter" kindref="compound">IFilter</ref> *</type>
+        <definition>IFilter * FirFilter::clone</definition>
+        <argsstring>()</argsstring>
+        <name>clone</name>
+        <reimplements refid="classdsp_1_1filter_1_1IFilter_1a22ef391e7546df79ebab3fcca150fdb8">clone</reimplements>
+        <reimplementedby refid="classdsp_1_1filter_1_1SlopeFilter_1a46130971d76702f7474117d470417092">clone</reimplementedby>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/dsp/filter.hpp" line="107" column="21" bodyfile="lib/dsp/filter.cpp" bodystart="190" bodyend="192"/>
+      </memberdef>
+      <memberdef kind="function" id="classdsp_1_1filter_1_1FirFilter_1a82ea5f9b36061a2bea8cfc2166f95f78" prot="public" static="no" const="yes" explicit="no" inline="no" final="yes" virt="virtual">
+        <type>unsigned int</type>
+        <definition>unsigned int FirFilter::order</definition>
+        <argsstring>() const final</argsstring>
+        <name>order</name>
+        <reimplements refid="classdsp_1_1filter_1_1IFilter_1a539423a05277327f7403255a1619e266">order</reimplements>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/dsp/filter.hpp" line="112" column="18" bodyfile="lib/dsp/filter.cpp" bodystart="210" bodyend="210"/>
+      </memberdef>
+      <memberdef kind="function" id="classdsp_1_1filter_1_1FirFilter_1a343ee68ab81433f0c4409a6f292b0dff" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>std::size_t</type>
+        <definition>std::size_t FirFilter::group_delay</definition>
+        <argsstring>() const</argsstring>
+        <name>group_delay</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/dsp/filter.hpp" line="114" column="17" bodyfile="lib/dsp/filter.cpp" bodystart="212" bodyend="212"/>
+      </memberdef>
+      <memberdef kind="function" id="classdsp_1_1filter_1_1FirFilter_1a67399911270141cfa1cfce7a9c65bf27" prot="public" static="no" const="no" explicit="no" inline="no" final="yes" virt="virtual">
+        <type>double</type>
+        <definition>double FirFilter::process_channel</definition>
+        <argsstring>(double input, unsigned int channel=0) final</argsstring>
+        <name>process_channel</name>
+        <reimplements refid="classdsp_1_1filter_1_1IFilter_1a73a5d58c10ddd8e72cbea8e641071fed">process_channel</reimplements>
+        <param>
+          <type>double</type>
+          <declname>input</declname>
+        </param>
+        <param>
+          <type>unsigned int</type>
+          <declname>channel</declname>
+          <defval>0</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/dsp/filter.hpp" line="117" column="12" bodyfile="lib/dsp/filter.cpp" bodystart="214" bodyend="226"/>
+      </memberdef>
+      <memberdef kind="function" id="classdsp_1_1filter_1_1FirFilter_1aa5fac01f174ae07f37b657bd397ef405" prot="public" static="no" const="no" explicit="no" inline="no" final="yes" virt="virtual">
+        <type>void</type>
+        <definition>void FirFilter::process_sample</definition>
+        <argsstring>(std::vector&lt; double &gt; &amp;input, std::vector&lt; double &gt; &amp;output) final</argsstring>
+        <name>process_sample</name>
+        <reimplements refid="classdsp_1_1filter_1_1IFilter_1a058ead008ebd30a36477f6f4cbfa8164">process_sample</reimplements>
+        <param>
+          <type>std::vector&lt; double &gt; &amp;</type>
+          <declname>input</declname>
+        </param>
+        <param>
+          <type>std::vector&lt; double &gt; &amp;</type>
+          <declname>output</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/dsp/filter.hpp" line="120" column="10" bodyfile="lib/dsp/filter.cpp" bodystart="228" bodyend="245"/>
+      </memberdef>
+      <memberdef kind="function" id="classdsp_1_1filter_1_1FirFilter_1abc9f0afbf6636438e43e8c9da72255fe" prot="public" static="no" const="no" explicit="no" inline="no" final="yes" virt="virtual">
+        <type>void</type>
+        <definition>void FirFilter::process_sample</definition>
+        <argsstring>(std::vector&lt; double &gt;::iterator input, std::vector&lt; double &gt;::iterator output) final</argsstring>
+        <name>process_sample</name>
+        <reimplements refid="classdsp_1_1filter_1_1IFilter_1ace92a5954b7ea9b243edfa67d2e7da04">process_sample</reimplements>
+        <param>
+          <type>std::vector&lt; double &gt;::iterator</type>
+          <declname>input</declname>
+        </param>
+        <param>
+          <type>std::vector&lt; double &gt;::iterator</type>
+          <declname>output</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/dsp/filter.hpp" line="122" column="10" bodyfile="lib/dsp/filter.cpp" bodystart="247" bodyend="265"/>
+      </memberdef>
+      <memberdef kind="function" id="classdsp_1_1filter_1_1FirFilter_1aafc5839c62d8b94a024e33325df06743" prot="public" static="no" const="no" explicit="no" inline="no" final="yes" virt="virtual">
+        <type>void</type>
+        <definition>void FirFilter::process_sample</definition>
+        <argsstring>(double *input, double *output) final</argsstring>
+        <name>process_sample</name>
+        <reimplements refid="classdsp_1_1filter_1_1IFilter_1ab8d735ed4ad5afe4b2fbe9f7772e8a6a">process_sample</reimplements>
+        <param>
+          <type>double *</type>
+          <declname>input</declname>
+        </param>
+        <param>
+          <type>double *</type>
+          <declname>output</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/dsp/filter.hpp" line="124" column="10" bodyfile="lib/dsp/filter.cpp" bodystart="267" bodyend="290"/>
+      </memberdef>
+      <memberdef kind="function" id="classdsp_1_1filter_1_1FirFilter_1a15d7430ab7ed88b4cbf70667e3a996c0" prot="public" static="no" const="no" explicit="no" inline="no" final="yes" virt="virtual">
+        <type>void</type>
+        <definition>void FirFilter::process_channel</definition>
+        <argsstring>(std::vector&lt; double &gt; &amp;input, std::vector&lt; double &gt; &amp;output, unsigned int channel=0) final</argsstring>
+        <name>process_channel</name>
+        <reimplements refid="classdsp_1_1filter_1_1IFilter_1a6f78878d83d4ed4014965c08388584fb">process_channel</reimplements>
+        <param>
+          <type>std::vector&lt; double &gt; &amp;</type>
+          <declname>input</declname>
+        </param>
+        <param>
+          <type>std::vector&lt; double &gt; &amp;</type>
+          <declname>output</declname>
+        </param>
+        <param>
+          <type>unsigned int</type>
+          <declname>channel</declname>
+          <defval>0</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/dsp/filter.hpp" line="127" column="10" bodyfile="lib/dsp/filter.cpp" bodystart="292" bodyend="313"/>
+      </memberdef>
+      <memberdef kind="function" id="classdsp_1_1filter_1_1FirFilter_1a9cbdbf0a929a765312734f938e6bca7e" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type>void</type>
+        <definition>void FirFilter::process_channel</definition>
+        <argsstring>(uint64_t nsamples, std::vector&lt; double &gt;::iterator input, std::vector&lt; double &gt;::iterator output, unsigned int channel=0)</argsstring>
+        <name>process_channel</name>
+        <reimplements refid="classdsp_1_1filter_1_1IFilter_1a0fe0799135afc0dca1d80706ed508b03">process_channel</reimplements>
+        <param>
+          <type>uint64_t</type>
+          <declname>nsamples</declname>
+        </param>
+        <param>
+          <type>std::vector&lt; double &gt;::iterator</type>
+          <declname>input</declname>
+        </param>
+        <param>
+          <type>std::vector&lt; double &gt;::iterator</type>
+          <declname>output</declname>
+        </param>
+        <param>
+          <type>unsigned int</type>
+          <declname>channel</declname>
+          <defval>0</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/dsp/filter.hpp" line="129" column="10" bodyfile="lib/dsp/filter.cpp" bodystart="315" bodyend="335"/>
+      </memberdef>
+      <memberdef kind="function" id="classdsp_1_1filter_1_1FirFilter_1a01d91fe20a57202dae5ba98fbc3ea88c" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type>void</type>
+        <definition>void FirFilter::process_channel</definition>
+        <argsstring>(uint64_t nsamples, double *input, double *output, unsigned int channel=0)</argsstring>
+        <name>process_channel</name>
+        <reimplements refid="classdsp_1_1filter_1_1IFilter_1a1759cf9b4c1f7d868a69b60004775550">process_channel</reimplements>
+        <param>
+          <type>uint64_t</type>
+          <declname>nsamples</declname>
+        </param>
+        <param>
+          <type>double *</type>
+          <declname>input</declname>
+        </param>
+        <param>
+          <type>double *</type>
+          <declname>output</declname>
+        </param>
+        <param>
+          <type>unsigned int</type>
+          <declname>channel</declname>
+          <defval>0</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/dsp/filter.hpp" line="132" column="10" bodyfile="lib/dsp/filter.cpp" bodystart="337" bodyend="340"/>
+      </memberdef>
+      <memberdef kind="function" id="classdsp_1_1filter_1_1FirFilter_1a6189efd9d35d763a94acb01df7e25fe5" prot="public" static="no" const="no" explicit="no" inline="no" final="yes" virt="virtual">
+        <type>void</type>
+        <definition>void FirFilter::process_by_channel</definition>
+        <argsstring>(std::vector&lt; std::vector&lt; double &gt;&gt; &amp;input, std::vector&lt; std::vector&lt; double &gt;&gt; &amp;output) final</argsstring>
+        <name>process_by_channel</name>
+        <reimplements refid="classdsp_1_1filter_1_1IFilter_1ae1b1622ecd9a821e6745f52b45cfbc9a">process_by_channel</reimplements>
+        <param>
+          <type>std::vector&lt; std::vector&lt; double &gt;&gt; &amp;</type>
+          <declname>input</declname>
+        </param>
+        <param>
+          <type>std::vector&lt; std::vector&lt; double &gt;&gt; &amp;</type>
+          <declname>output</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/dsp/filter.hpp" line="137" column="5" bodyfile="lib/dsp/filter.cpp" bodystart="342" bodyend="348"/>
+      </memberdef>
+      <memberdef kind="function" id="classdsp_1_1filter_1_1FirFilter_1aae6351c1a7afdadd148b72116d9a6df1" prot="public" static="no" const="no" explicit="no" inline="no" final="yes" virt="virtual">
+        <type>void</type>
+        <definition>void FirFilter::process_by_sample</definition>
+        <argsstring>(std::vector&lt; std::vector&lt; double &gt;&gt; &amp;input, std::vector&lt; std::vector&lt; double &gt;&gt; &amp;output) final</argsstring>
+        <name>process_by_sample</name>
+        <reimplements refid="classdsp_1_1filter_1_1IFilter_1a83cdd7527f67acb4be5208956a7ce59e">process_by_sample</reimplements>
+        <param>
+          <type>std::vector&lt; std::vector&lt; double &gt;&gt; &amp;</type>
+          <declname>input</declname>
+        </param>
+        <param>
+          <type>std::vector&lt; std::vector&lt; double &gt;&gt; &amp;</type>
+          <declname>output</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/dsp/filter.hpp" line="140" column="5" bodyfile="lib/dsp/filter.cpp" bodystart="350" bodyend="355"/>
+      </memberdef>
+      <memberdef kind="function" id="classdsp_1_1filter_1_1FirFilter_1aa2f6d87e8cbd9fdb9e5974b529c4fa26" prot="public" static="no" const="no" explicit="no" inline="no" final="yes" virt="virtual">
+        <type>void</type>
+        <definition>void FirFilter::process_by_channel</definition>
+        <argsstring>(uint64_t nsamples, double **input, double **output) final</argsstring>
+        <name>process_by_channel</name>
+        <reimplements refid="classdsp_1_1filter_1_1IFilter_1abec1abc548603d9bdc2c58a57ccbfd33">process_by_channel</reimplements>
+        <param>
+          <type>uint64_t</type>
+          <declname>nsamples</declname>
+        </param>
+        <param>
+          <type>double **</type>
+          <declname>input</declname>
+        </param>
+        <param>
+          <type>double **</type>
+          <declname>output</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/dsp/filter.hpp" line="142" column="10" bodyfile="lib/dsp/filter.cpp" bodystart="357" bodyend="362"/>
+      </memberdef>
+      <memberdef kind="function" id="classdsp_1_1filter_1_1FirFilter_1ac9606d03f36442cc7fe4fc0822e2f591" prot="public" static="no" const="no" explicit="no" inline="no" final="yes" virt="virtual">
+        <type>void</type>
+        <definition>void FirFilter::process_by_sample</definition>
+        <argsstring>(uint64_t nsamples, double **input, double **output) final</argsstring>
+        <name>process_by_sample</name>
+        <reimplements refid="classdsp_1_1filter_1_1IFilter_1a359aadd390f787b21f30eece1b818886">process_by_sample</reimplements>
+        <param>
+          <type>uint64_t</type>
+          <declname>nsamples</declname>
+        </param>
+        <param>
+          <type>double **</type>
+          <declname>input</declname>
+        </param>
+        <param>
+          <type>double **</type>
+          <declname>output</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/dsp/filter.hpp" line="144" column="10" bodyfile="lib/dsp/filter.cpp" bodystart="364" bodyend="369"/>
+      </memberdef>
+      <memberdef kind="function" id="classdsp_1_1filter_1_1FirFilter_1a294790ae1b16ec25f62934ede0ffc8c3" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type>void</type>
+        <definition>void FirFilter::process_by_channel</definition>
+        <argsstring>(uint64_t nsamples, std::vector&lt; double &gt; &amp;input, std::vector&lt; double &gt; &amp;output)</argsstring>
+        <name>process_by_channel</name>
+        <reimplements refid="classdsp_1_1filter_1_1IFilter_1a7afcb556f5043175afe8f42a93dd1273">process_by_channel</reimplements>
+        <param>
+          <type>uint64_t</type>
+          <declname>nsamples</declname>
+        </param>
+        <param>
+          <type>std::vector&lt; double &gt; &amp;</type>
+          <declname>input</declname>
+        </param>
+        <param>
+          <type>std::vector&lt; double &gt; &amp;</type>
+          <declname>output</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/dsp/filter.hpp" line="147" column="18" bodyfile="lib/dsp/filter.cpp" bodystart="371" bodyend="383"/>
+      </memberdef>
+      <memberdef kind="function" id="classdsp_1_1filter_1_1FirFilter_1ae33a9c0c01f1f3e4da7712c723282fcc" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type>void</type>
+        <definition>void FirFilter::process_by_sample</definition>
+        <argsstring>(uint64_t nsamples, std::vector&lt; double &gt; &amp;input, std::vector&lt; double &gt; &amp;output)</argsstring>
+        <name>process_by_sample</name>
+        <reimplements refid="classdsp_1_1filter_1_1IFilter_1a702464683adbef54ddb30e7c8e883e77">process_by_sample</reimplements>
+        <param>
+          <type>uint64_t</type>
+          <declname>nsamples</declname>
+        </param>
+        <param>
+          <type>std::vector&lt; double &gt; &amp;</type>
+          <declname>input</declname>
+        </param>
+        <param>
+          <type>std::vector&lt; double &gt; &amp;</type>
+          <declname>output</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/dsp/filter.hpp" line="149" column="18" bodyfile="lib/dsp/filter.cpp" bodystart="385" bodyend="396"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="classdsp_1_1filter_1_1FirFilter_1ab48300f783c42b186cf50ea1da58396f" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classdsp_1_1filter_1_1FirFilter" kindref="compound">FirFilter</ref> *</type>
+        <definition>FirFilter * FirFilter::FromStream</definition>
+        <argsstring>(std::istream &amp;stream, std::string description, bool binary=false)</argsstring>
+        <name>FromStream</name>
+        <param>
+          <type>std::istream &amp;</type>
+          <declname>stream</declname>
+        </param>
+        <param>
+          <type>std::string</type>
+          <declname>description</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>binary</declname>
+          <defval>false</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/dsp/filter.hpp" line="109" column="22" bodyfile="lib/dsp/filter.cpp" bodystart="194" bodyend="208"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="protected-func">
+      <memberdef kind="function" id="classdsp_1_1filter_1_1FirFilter_1a76fff8bc3bf2128c6735950d5e676435" prot="protected" static="no" const="no" explicit="no" inline="no" final="yes" virt="virtual">
+        <type>bool</type>
+        <definition>bool FirFilter::realize_filter</definition>
+        <argsstring>(unsigned int nchannels, double init=0.0) final</argsstring>
+        <name>realize_filter</name>
+        <reimplements refid="classdsp_1_1filter_1_1IFilter_1a20b0fc9d4a8d1450740739ad4fba9bf0">realize_filter</reimplements>
+        <param>
+          <type>unsigned int</type>
+          <declname>nchannels</declname>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>init</declname>
+          <defval>0.0</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/dsp/filter.hpp" line="153" column="10" bodyfile="lib/dsp/filter.cpp" bodystart="398" bodyend="406"/>
+      </memberdef>
+      <memberdef kind="function" id="classdsp_1_1filter_1_1FirFilter_1adea2abb6cf28833bb06ebc7eafcb7133" prot="protected" static="no" const="no" explicit="no" inline="no" final="yes" virt="virtual">
+        <type>void</type>
+        <definition>void FirFilter::unrealize_filter</definition>
+        <argsstring>() final</argsstring>
+        <name>unrealize_filter</name>
+        <reimplements refid="classdsp_1_1filter_1_1IFilter_1aa02c8ef46ce1ec990454d44de6f80034">unrealize_filter</reimplements>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/dsp/filter.hpp" line="155" column="10" bodyfile="lib/dsp/filter.cpp" bodystart="408" bodyend="411"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="3">
+        <label>dsp::filter::SlopeFilter</label>
+        <link refid="classdsp_1_1filter_1_1SlopeFilter"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="1">
+        <label>dsp::filter::FirFilter</label>
+        <link refid="classdsp_1_1filter_1_1FirFilter"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>dsp::filter::IFilter</label>
+        <link refid="classdsp_1_1filter_1_1IFilter"/>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="1">
+        <label>dsp::filter::FirFilter</label>
+        <link refid="classdsp_1_1filter_1_1FirFilter"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>dsp::filter::IFilter</label>
+        <link refid="classdsp_1_1filter_1_1IFilter"/>
+      </node>
+    </collaborationgraph>
+    <location file="lib/dsp/filter.hpp" line="104" column="31" bodyfile="lib/dsp/filter.hpp" bodystart="104" bodyend="166"/>
+    <listofallmembers>
+      <member refid="classdsp_1_1filter_1_1FirFilter_1a70dddb2f70836de7a9c6eaad2fd55f87" prot="public" virt="virtual"><scope>dsp::filter::FirFilter</scope><name>clone</name></member>
+      <member refid="classdsp_1_1filter_1_1FirFilter_1af5a233432932f259d85daf2d3a011895" prot="protected" virt="non-virtual"><scope>dsp::filter::FirFilter</scope><name>coefficients_</name></member>
+      <member refid="classdsp_1_1filter_1_1IFilter_1a65174408b26901256cb8b6a0e5c163a6" prot="public" virt="non-virtual"><scope>dsp::filter::FirFilter</scope><name>description</name></member>
+      <member refid="classdsp_1_1filter_1_1IFilter_1a57df08075631416db3a3d44451c078ef" prot="protected" virt="non-virtual"><scope>dsp::filter::FirFilter</scope><name>description_</name></member>
+      <member refid="classdsp_1_1filter_1_1FirFilter_1ae637188d5d0fd055f1dd9ac419e1a2e9" prot="public" virt="non-virtual"><scope>dsp::filter::FirFilter</scope><name>FirFilter</name></member>
+      <member refid="classdsp_1_1filter_1_1FirFilter_1ab48300f783c42b186cf50ea1da58396f" prot="public" virt="non-virtual"><scope>dsp::filter::FirFilter</scope><name>FromStream</name></member>
+      <member refid="classdsp_1_1filter_1_1FirFilter_1a343ee68ab81433f0c4409a6f292b0dff" prot="public" virt="non-virtual"><scope>dsp::filter::FirFilter</scope><name>group_delay</name></member>
+      <member refid="classdsp_1_1filter_1_1IFilter_1a6d7de08e9a088f02e2d952610540ce17" prot="public" virt="non-virtual"><scope>dsp::filter::FirFilter</scope><name>IFilter</name></member>
+      <member refid="classdsp_1_1filter_1_1IFilter_1a91ef6ac9ccbf244a5da0437f3d3ec597" prot="public" virt="non-virtual"><scope>dsp::filter::FirFilter</scope><name>nchannels</name></member>
+      <member refid="classdsp_1_1filter_1_1IFilter_1a6172ae04f80e1dabe91758ccce270d14" prot="protected" virt="non-virtual"><scope>dsp::filter::FirFilter</scope><name>nchannels_</name></member>
+      <member refid="classdsp_1_1filter_1_1FirFilter_1a90ecb326b1517a1990fc02a35a32896d" prot="protected" virt="non-virtual"><scope>dsp::filter::FirFilter</scope><name>ntaps_</name></member>
+      <member refid="classdsp_1_1filter_1_1FirFilter_1a82ea5f9b36061a2bea8cfc2166f95f78" prot="public" virt="virtual"><scope>dsp::filter::FirFilter</scope><name>order</name></member>
+      <member refid="classdsp_1_1filter_1_1FirFilter_1acf5fc82180c5c1330f41c0b909054bde" prot="protected" virt="non-virtual"><scope>dsp::filter::FirFilter</scope><name>pcoefficients_</name></member>
+      <member refid="classdsp_1_1filter_1_1FirFilter_1a166c5d33f764c2d38de4026c49497074" prot="protected" virt="non-virtual"><scope>dsp::filter::FirFilter</scope><name>preg_</name></member>
+      <member refid="classdsp_1_1filter_1_1FirFilter_1a83ad2f66c11028c7ba6fda76f6098e02" prot="protected" virt="non-virtual"><scope>dsp::filter::FirFilter</scope><name>pregisters_</name></member>
+      <member refid="classdsp_1_1filter_1_1FirFilter_1a6189efd9d35d763a94acb01df7e25fe5" prot="public" virt="virtual"><scope>dsp::filter::FirFilter</scope><name>process_by_channel</name></member>
+      <member refid="classdsp_1_1filter_1_1FirFilter_1aa2f6d87e8cbd9fdb9e5974b529c4fa26" prot="public" virt="virtual"><scope>dsp::filter::FirFilter</scope><name>process_by_channel</name></member>
+      <member refid="classdsp_1_1filter_1_1FirFilter_1a294790ae1b16ec25f62934ede0ffc8c3" prot="public" virt="virtual"><scope>dsp::filter::FirFilter</scope><name>process_by_channel</name></member>
+      <member refid="classdsp_1_1filter_1_1FirFilter_1aae6351c1a7afdadd148b72116d9a6df1" prot="public" virt="virtual"><scope>dsp::filter::FirFilter</scope><name>process_by_sample</name></member>
+      <member refid="classdsp_1_1filter_1_1FirFilter_1ac9606d03f36442cc7fe4fc0822e2f591" prot="public" virt="virtual"><scope>dsp::filter::FirFilter</scope><name>process_by_sample</name></member>
+      <member refid="classdsp_1_1filter_1_1FirFilter_1ae33a9c0c01f1f3e4da7712c723282fcc" prot="public" virt="virtual"><scope>dsp::filter::FirFilter</scope><name>process_by_sample</name></member>
+      <member refid="classdsp_1_1filter_1_1FirFilter_1a67399911270141cfa1cfce7a9c65bf27" prot="public" virt="virtual"><scope>dsp::filter::FirFilter</scope><name>process_channel</name></member>
+      <member refid="classdsp_1_1filter_1_1FirFilter_1a15d7430ab7ed88b4cbf70667e3a996c0" prot="public" virt="virtual"><scope>dsp::filter::FirFilter</scope><name>process_channel</name></member>
+      <member refid="classdsp_1_1filter_1_1FirFilter_1a9cbdbf0a929a765312734f938e6bca7e" prot="public" virt="virtual"><scope>dsp::filter::FirFilter</scope><name>process_channel</name></member>
+      <member refid="classdsp_1_1filter_1_1FirFilter_1a01d91fe20a57202dae5ba98fbc3ea88c" prot="public" virt="virtual"><scope>dsp::filter::FirFilter</scope><name>process_channel</name></member>
+      <member refid="classdsp_1_1filter_1_1FirFilter_1aa5fac01f174ae07f37b657bd397ef405" prot="public" virt="virtual"><scope>dsp::filter::FirFilter</scope><name>process_sample</name></member>
+      <member refid="classdsp_1_1filter_1_1FirFilter_1abc9f0afbf6636438e43e8c9da72255fe" prot="public" virt="virtual"><scope>dsp::filter::FirFilter</scope><name>process_sample</name></member>
+      <member refid="classdsp_1_1filter_1_1FirFilter_1aafc5839c62d8b94a024e33325df06743" prot="public" virt="virtual"><scope>dsp::filter::FirFilter</scope><name>process_sample</name></member>
+      <member refid="classdsp_1_1filter_1_1IFilter_1a1605d3e70d9929eced982167aa98f1f5" prot="public" virt="non-virtual"><scope>dsp::filter::FirFilter</scope><name>realize</name></member>
+      <member refid="classdsp_1_1filter_1_1FirFilter_1a76fff8bc3bf2128c6735950d5e676435" prot="protected" virt="virtual"><scope>dsp::filter::FirFilter</scope><name>realize_filter</name></member>
+      <member refid="classdsp_1_1filter_1_1IFilter_1a8a7be895cc7891263f766b7f5056dff8" prot="public" virt="non-virtual"><scope>dsp::filter::FirFilter</scope><name>realized</name></member>
+      <member refid="classdsp_1_1filter_1_1IFilter_1a120c19feb9d95432e5ed5b7a5b936fbc" prot="protected" virt="non-virtual"><scope>dsp::filter::FirFilter</scope><name>realized_</name></member>
+      <member refid="classdsp_1_1filter_1_1FirFilter_1acdd2493fc2d8f09330d3ece87d7dd62e" prot="protected" virt="non-virtual"><scope>dsp::filter::FirFilter</scope><name>registers_</name></member>
+      <member refid="classdsp_1_1filter_1_1IFilter_1a548210b33de5b4bb67d71aa5037e7e7b" prot="public" virt="non-virtual"><scope>dsp::filter::FirFilter</scope><name>unrealize</name></member>
+      <member refid="classdsp_1_1filter_1_1FirFilter_1adea2abb6cf28833bb06ebc7eafcb7133" prot="protected" virt="virtual"><scope>dsp::filter::FirFilter</scope><name>unrealize_filter</name></member>
+      <member refid="classdsp_1_1filter_1_1IFilter_1a818141073e41991d81f8939bf34baef2" prot="public" virt="virtual"><scope>dsp::filter::FirFilter</scope><name>~IFilter</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

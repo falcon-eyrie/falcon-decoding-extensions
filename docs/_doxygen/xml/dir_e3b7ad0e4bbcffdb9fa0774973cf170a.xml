@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="dir_e3b7ad0e4bbcffdb9fa0774973cf170a" kind="dir">
+    <compoundname>datatypes/muadata</compoundname>
+    <innerfile refid="muadata_8cpp">muadata.cpp</innerfile>
+    <innerfile refid="muadata_8hpp">muadata.hpp</innerfile>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="datatypes/muadata/"/>
+  </compounddef>
+</doxygen>

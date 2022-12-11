@@ -1,0 +1,536 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="classdsp_1_1algorithms_1_1RunningStatistics" kind="class" language="C++" prot="public" abstract="yes">
+    <compoundname>dsp::algorithms::RunningStatistics</compoundname>
+    <derivedcompoundref refid="classdsp_1_1algorithms_1_1RunningMeanMAD" prot="public" virt="non-virtual">dsp::algorithms::RunningMeanMAD</derivedcompoundref>
+      <sectiondef kind="protected-attrib">
+      <memberdef kind="variable" id="classdsp_1_1algorithms_1_1RunningStatistics_1a41ab2c474fe4c6d3cda990af08c96e0e" prot="protected" static="no" mutable="no">
+        <type>double</type>
+        <definition>double dsp::algorithms::RunningStatistics::center_</definition>
+        <argsstring></argsstring>
+        <name>center_</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/dsp/algorithms.hpp" line="95" column="10" bodyfile="lib/dsp/algorithms.hpp" bodystart="95" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classdsp_1_1algorithms_1_1RunningStatistics_1a8dcdcf7b7563b7e49e630a67909d10c7" prot="protected" static="no" mutable="no">
+        <type>double</type>
+        <definition>double dsp::algorithms::RunningStatistics::dispersion_</definition>
+        <argsstring></argsstring>
+        <name>dispersion_</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/dsp/algorithms.hpp" line="96" column="10" bodyfile="lib/dsp/algorithms.hpp" bodystart="96" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classdsp_1_1algorithms_1_1RunningStatistics_1aee7d253a90e88f0bf9dd356c4c90bfe6" prot="private" static="no" mutable="no">
+        <type>double</type>
+        <definition>double dsp::algorithms::RunningStatistics::alpha_</definition>
+        <argsstring></argsstring>
+        <name>alpha_</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/dsp/algorithms.hpp" line="102" column="10" bodyfile="lib/dsp/algorithms.hpp" bodystart="102" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classdsp_1_1algorithms_1_1RunningStatistics_1aec1b8de8909714e1e39cdb3cdc4e2c01" prot="private" static="no" mutable="no">
+        <type>uint64_t</type>
+        <definition>uint64_t dsp::algorithms::RunningStatistics::burn_in_</definition>
+        <argsstring></argsstring>
+        <name>burn_in_</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/dsp/algorithms.hpp" line="103" column="12" bodyfile="lib/dsp/algorithms.hpp" bodystart="103" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classdsp_1_1algorithms_1_1RunningStatistics_1ae62b0adc27c5beec5ee96e74597f6cbe" prot="private" static="no" mutable="no">
+        <type>uint64_t</type>
+        <definition>uint64_t dsp::algorithms::RunningStatistics::burn_in_counter_</definition>
+        <argsstring></argsstring>
+        <name>burn_in_counter_</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/dsp/algorithms.hpp" line="104" column="12" bodyfile="lib/dsp/algorithms.hpp" bodystart="104" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classdsp_1_1algorithms_1_1RunningStatistics_1ac589da326465e7f26cf1593389ae311e" prot="private" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool dsp::algorithms::RunningStatistics::outlier_protection_</definition>
+        <argsstring></argsstring>
+        <name>outlier_protection_</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/dsp/algorithms.hpp" line="106" column="8" bodyfile="lib/dsp/algorithms.hpp" bodystart="106" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classdsp_1_1algorithms_1_1RunningStatistics_1abea7e0b398ed668e287c1c6f35ecb1bc" prot="private" static="no" mutable="no">
+        <type>double</type>
+        <definition>double dsp::algorithms::RunningStatistics::outlier_zscore_</definition>
+        <argsstring></argsstring>
+        <name>outlier_zscore_</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/dsp/algorithms.hpp" line="107" column="10" bodyfile="lib/dsp/algorithms.hpp" bodystart="107" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classdsp_1_1algorithms_1_1RunningStatistics_1a5bc749e3321d8727017d7faa98c71117" prot="private" static="no" mutable="no">
+        <type>double</type>
+        <definition>double dsp::algorithms::RunningStatistics::outlier_half_life_</definition>
+        <argsstring></argsstring>
+        <name>outlier_half_life_</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/dsp/algorithms.hpp" line="108" column="10" bodyfile="lib/dsp/algorithms.hpp" bodystart="108" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="public-func">
+      <memberdef kind="function" id="classdsp_1_1algorithms_1_1RunningStatistics_1ae9d3f9bc978f71ed3065dd0e6ed69c1c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>RunningStatistics::RunningStatistics</definition>
+        <argsstring>(double alpha, uint64_t burn_in=0, bool outlier_protection=false, double outlier_zscore=3, double outlier_half_life=1, double center=0.0, double dispersion=0.0)</argsstring>
+        <name>RunningStatistics</name>
+        <param>
+          <type>double</type>
+          <declname>alpha</declname>
+        </param>
+        <param>
+          <type>uint64_t</type>
+          <declname>burn_in</declname>
+          <defval>0</defval>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>outlier_protection</declname>
+          <defval>false</defval>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>outlier_zscore</declname>
+          <defval>3</defval>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>outlier_half_life</declname>
+          <defval>1</defval>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>center</declname>
+          <defval>0.0</defval>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>dispersion</declname>
+          <defval>0.0</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/dsp/algorithms.hpp" line="58" column="3" bodyfile="lib/dsp/algorithms.cpp" bodystart="52" bodyend="70"/>
+      </memberdef>
+      <memberdef kind="function" id="classdsp_1_1algorithms_1_1RunningStatistics_1a50446a3ecaadac3d044ce04f2b9c5017" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>double</type>
+        <definition>double RunningStatistics::alpha</definition>
+        <argsstring>() const</argsstring>
+        <name>alpha</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/dsp/algorithms.hpp" line="63" column="10" bodyfile="lib/dsp/algorithms.cpp" bodystart="72" bodyend="72"/>
+      </memberdef>
+      <memberdef kind="function" id="classdsp_1_1algorithms_1_1RunningStatistics_1a0e3ad1450c8c8c00fbde203df04dd6a4" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>uint64_t</type>
+        <definition>uint64_t RunningStatistics::burn_in</definition>
+        <argsstring>() const</argsstring>
+        <name>burn_in</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/dsp/algorithms.hpp" line="64" column="12" bodyfile="lib/dsp/algorithms.cpp" bodystart="74" bodyend="74"/>
+      </memberdef>
+      <memberdef kind="function" id="classdsp_1_1algorithms_1_1RunningStatistics_1ac4346f6c596acd90cd57f72ca84f8612" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>double</type>
+        <definition>double RunningStatistics::center</definition>
+        <argsstring>() const</argsstring>
+        <name>center</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/dsp/algorithms.hpp" line="65" column="10" bodyfile="lib/dsp/algorithms.cpp" bodystart="76" bodyend="76"/>
+      </memberdef>
+      <memberdef kind="function" id="classdsp_1_1algorithms_1_1RunningStatistics_1a76c748b28c2d9bda181ecf2b211c8398" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>double</type>
+        <definition>double RunningStatistics::dispersion</definition>
+        <argsstring>() const</argsstring>
+        <name>dispersion</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/dsp/algorithms.hpp" line="66" column="10" bodyfile="lib/dsp/algorithms.cpp" bodystart="78" bodyend="78"/>
+      </memberdef>
+      <memberdef kind="function" id="classdsp_1_1algorithms_1_1RunningStatistics_1a2e69da46088a48d7f141884cfe28e325" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool RunningStatistics::outlier_protection</definition>
+        <argsstring>() const</argsstring>
+        <name>outlier_protection</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/dsp/algorithms.hpp" line="68" column="8" bodyfile="lib/dsp/algorithms.cpp" bodystart="80" bodyend="82"/>
+      </memberdef>
+      <memberdef kind="function" id="classdsp_1_1algorithms_1_1RunningStatistics_1a272f04794bd75ea34cbdef9c26eb8096" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>double</type>
+        <definition>double RunningStatistics::outlier_zscore</definition>
+        <argsstring>() const</argsstring>
+        <name>outlier_zscore</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/dsp/algorithms.hpp" line="69" column="10" bodyfile="lib/dsp/algorithms.cpp" bodystart="84" bodyend="84"/>
+      </memberdef>
+      <memberdef kind="function" id="classdsp_1_1algorithms_1_1RunningStatistics_1ab87f2d5df056dd0f3b72385a51e35351" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>double</type>
+        <definition>double RunningStatistics::outlier_half_life</definition>
+        <argsstring>() const</argsstring>
+        <name>outlier_half_life</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/dsp/algorithms.hpp" line="70" column="10" bodyfile="lib/dsp/algorithms.cpp" bodystart="86" bodyend="88"/>
+      </memberdef>
+      <memberdef kind="function" id="classdsp_1_1algorithms_1_1RunningStatistics_1afe522a9f70ed7a0d95bf30a2703ff5dd" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool RunningStatistics::is_burning_in</definition>
+        <argsstring>() const</argsstring>
+        <name>is_burning_in</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/dsp/algorithms.hpp" line="72" column="8" bodyfile="lib/dsp/algorithms.cpp" bodystart="90" bodyend="90"/>
+      </memberdef>
+      <memberdef kind="function" id="classdsp_1_1algorithms_1_1RunningStatistics_1a2cb8fe90dd213f6fe19fa7c875d8845d" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>double</type>
+        <definition>double RunningStatistics::zscore</definition>
+        <argsstring>(double value) const</argsstring>
+        <name>zscore</name>
+        <param>
+          <type>double</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/dsp/algorithms.hpp" line="74" column="10" bodyfile="lib/dsp/algorithms.cpp" bodystart="92" bodyend="94"/>
+      </memberdef>
+      <memberdef kind="function" id="classdsp_1_1algorithms_1_1RunningStatistics_1a549fa6ea1d2eb56ee76cb920f3d3bf56" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void RunningStatistics::set_center</definition>
+        <argsstring>(double value)</argsstring>
+        <name>set_center</name>
+        <param>
+          <type>double</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/dsp/algorithms.hpp" line="76" column="8" bodyfile="lib/dsp/algorithms.cpp" bodystart="114" bodyend="114"/>
+      </memberdef>
+      <memberdef kind="function" id="classdsp_1_1algorithms_1_1RunningStatistics_1afec297e3a2ea74093b9c6cac0b658a3b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void RunningStatistics::set_dispersion</definition>
+        <argsstring>(double value)</argsstring>
+        <name>set_dispersion</name>
+        <param>
+          <type>double</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/dsp/algorithms.hpp" line="77" column="8" bodyfile="lib/dsp/algorithms.cpp" bodystart="116" bodyend="120"/>
+      </memberdef>
+      <memberdef kind="function" id="classdsp_1_1algorithms_1_1RunningStatistics_1a393d2bfe8edde8591cc7a3685a3aa3c0" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void RunningStatistics::set_alpha</definition>
+        <argsstring>(double value)</argsstring>
+        <name>set_alpha</name>
+        <param>
+          <type>double</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/dsp/algorithms.hpp" line="78" column="8" bodyfile="lib/dsp/algorithms.cpp" bodystart="122" bodyend="127"/>
+      </memberdef>
+      <memberdef kind="function" id="classdsp_1_1algorithms_1_1RunningStatistics_1aadc939508d581d7e8cb0acd1bcc5fa8b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void RunningStatistics::set_burn_in</definition>
+        <argsstring>(uint64_t value)</argsstring>
+        <name>set_burn_in</name>
+        <param>
+          <type>uint64_t</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/dsp/algorithms.hpp" line="79" column="8" bodyfile="lib/dsp/algorithms.cpp" bodystart="129" bodyend="134"/>
+      </memberdef>
+      <memberdef kind="function" id="classdsp_1_1algorithms_1_1RunningStatistics_1abb612358787565b0fd935ee557f08f17" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void RunningStatistics::set_outlier_protection</definition>
+        <argsstring>(bool value)</argsstring>
+        <name>set_outlier_protection</name>
+        <param>
+          <type>bool</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/dsp/algorithms.hpp" line="81" column="8" bodyfile="lib/dsp/algorithms.cpp" bodystart="96" bodyend="98"/>
+      </memberdef>
+      <memberdef kind="function" id="classdsp_1_1algorithms_1_1RunningStatistics_1aeb89287652b02a9c5f4edebf856eeaa0" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void RunningStatistics::set_outlier_zscore</definition>
+        <argsstring>(double value)</argsstring>
+        <name>set_outlier_zscore</name>
+        <param>
+          <type>double</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/dsp/algorithms.hpp" line="82" column="8" bodyfile="lib/dsp/algorithms.cpp" bodystart="100" bodyend="105"/>
+      </memberdef>
+      <memberdef kind="function" id="classdsp_1_1algorithms_1_1RunningStatistics_1a73ca5aec3e7f93bc66b792719a9d6ec7" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void RunningStatistics::set_outlier_half_life</definition>
+        <argsstring>(double value)</argsstring>
+        <name>set_outlier_half_life</name>
+        <param>
+          <type>double</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/dsp/algorithms.hpp" line="83" column="8" bodyfile="lib/dsp/algorithms.cpp" bodystart="107" bodyend="112"/>
+      </memberdef>
+      <memberdef kind="function" id="classdsp_1_1algorithms_1_1RunningStatistics_1ac7f2f7deacad3767898ccfc7cd85ee0a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void RunningStatistics::add_sample</definition>
+        <argsstring>(double sample)</argsstring>
+        <name>add_sample</name>
+        <param>
+          <type>double</type>
+          <declname>sample</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/dsp/algorithms.hpp" line="85" column="8" bodyfile="lib/dsp/algorithms.cpp" bodystart="136" bodyend="151"/>
+      </memberdef>
+      <memberdef kind="function" id="classdsp_1_1algorithms_1_1RunningStatistics_1aefd5fb89d793bf9a212ccb71d722a5a5" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void RunningStatistics::add_samples</definition>
+        <argsstring>(std::vector&lt; double &gt; samples)</argsstring>
+        <name>add_samples</name>
+        <param>
+          <type>std::vector&lt; double &gt;</type>
+          <declname>samples</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/dsp/algorithms.hpp" line="86" column="8" bodyfile="lib/dsp/algorithms.cpp" bodystart="153" bodyend="157"/>
+      </memberdef>
+      <memberdef kind="function" id="classdsp_1_1algorithms_1_1RunningStatistics_1a614537d62c34789ada9d31e7ee04db7e" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Iter</type>
+          </param>
+        </templateparamlist>
+        <type>void</type>
+        <definition>void dsp::algorithms::RunningStatistics::add_samples</definition>
+        <argsstring>(Iter begin, Iter end)</argsstring>
+        <name>add_samples</name>
+        <param>
+          <type>Iter</type>
+          <declname>begin</declname>
+        </param>
+        <param>
+          <type>Iter</type>
+          <declname>end</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/dsp/algorithms.hpp" line="88" column="20" bodyfile="lib/dsp/algorithms.hpp" bodystart="88" bodyend="92"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="protected-func">
+      <memberdef kind="function" id="classdsp_1_1algorithms_1_1RunningStatistics_1af55c55d79fe2a88e1c63c7d89c630579" prot="protected" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type>void</type>
+        <definition>virtual void dsp::algorithms::RunningStatistics::update_statistics</definition>
+        <argsstring>(double sample, double alpha)=0</argsstring>
+        <name>update_statistics</name>
+        <reimplementedby refid="classdsp_1_1algorithms_1_1RunningMeanMAD_1a3f8d900a74f1289be1545ce607f93e12">update_statistics</reimplementedby>
+        <param>
+          <type>double</type>
+          <declname>sample</declname>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>alpha</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/dsp/algorithms.hpp" line="99" column="16"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="2">
+        <label>dsp::algorithms::RunningMeanMAD</label>
+        <link refid="classdsp_1_1algorithms_1_1RunningMeanMAD"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="1">
+        <label>dsp::algorithms::RunningStatistics</label>
+        <link refid="classdsp_1_1algorithms_1_1RunningStatistics"/>
+      </node>
+    </inheritancegraph>
+    <location file="lib/dsp/algorithms.hpp" line="56" column="24" bodyfile="lib/dsp/algorithms.hpp" bodystart="56" bodyend="109"/>
+    <listofallmembers>
+      <member refid="classdsp_1_1algorithms_1_1RunningStatistics_1ac7f2f7deacad3767898ccfc7cd85ee0a" prot="public" virt="non-virtual"><scope>dsp::algorithms::RunningStatistics</scope><name>add_sample</name></member>
+      <member refid="classdsp_1_1algorithms_1_1RunningStatistics_1aefd5fb89d793bf9a212ccb71d722a5a5" prot="public" virt="non-virtual"><scope>dsp::algorithms::RunningStatistics</scope><name>add_samples</name></member>
+      <member refid="classdsp_1_1algorithms_1_1RunningStatistics_1a614537d62c34789ada9d31e7ee04db7e" prot="public" virt="non-virtual"><scope>dsp::algorithms::RunningStatistics</scope><name>add_samples</name></member>
+      <member refid="classdsp_1_1algorithms_1_1RunningStatistics_1a50446a3ecaadac3d044ce04f2b9c5017" prot="public" virt="non-virtual"><scope>dsp::algorithms::RunningStatistics</scope><name>alpha</name></member>
+      <member refid="classdsp_1_1algorithms_1_1RunningStatistics_1aee7d253a90e88f0bf9dd356c4c90bfe6" prot="private" virt="non-virtual"><scope>dsp::algorithms::RunningStatistics</scope><name>alpha_</name></member>
+      <member refid="classdsp_1_1algorithms_1_1RunningStatistics_1a0e3ad1450c8c8c00fbde203df04dd6a4" prot="public" virt="non-virtual"><scope>dsp::algorithms::RunningStatistics</scope><name>burn_in</name></member>
+      <member refid="classdsp_1_1algorithms_1_1RunningStatistics_1aec1b8de8909714e1e39cdb3cdc4e2c01" prot="private" virt="non-virtual"><scope>dsp::algorithms::RunningStatistics</scope><name>burn_in_</name></member>
+      <member refid="classdsp_1_1algorithms_1_1RunningStatistics_1ae62b0adc27c5beec5ee96e74597f6cbe" prot="private" virt="non-virtual"><scope>dsp::algorithms::RunningStatistics</scope><name>burn_in_counter_</name></member>
+      <member refid="classdsp_1_1algorithms_1_1RunningStatistics_1ac4346f6c596acd90cd57f72ca84f8612" prot="public" virt="non-virtual"><scope>dsp::algorithms::RunningStatistics</scope><name>center</name></member>
+      <member refid="classdsp_1_1algorithms_1_1RunningStatistics_1a41ab2c474fe4c6d3cda990af08c96e0e" prot="protected" virt="non-virtual"><scope>dsp::algorithms::RunningStatistics</scope><name>center_</name></member>
+      <member refid="classdsp_1_1algorithms_1_1RunningStatistics_1a76c748b28c2d9bda181ecf2b211c8398" prot="public" virt="non-virtual"><scope>dsp::algorithms::RunningStatistics</scope><name>dispersion</name></member>
+      <member refid="classdsp_1_1algorithms_1_1RunningStatistics_1a8dcdcf7b7563b7e49e630a67909d10c7" prot="protected" virt="non-virtual"><scope>dsp::algorithms::RunningStatistics</scope><name>dispersion_</name></member>
+      <member refid="classdsp_1_1algorithms_1_1RunningStatistics_1afe522a9f70ed7a0d95bf30a2703ff5dd" prot="public" virt="non-virtual"><scope>dsp::algorithms::RunningStatistics</scope><name>is_burning_in</name></member>
+      <member refid="classdsp_1_1algorithms_1_1RunningStatistics_1ab87f2d5df056dd0f3b72385a51e35351" prot="public" virt="non-virtual"><scope>dsp::algorithms::RunningStatistics</scope><name>outlier_half_life</name></member>
+      <member refid="classdsp_1_1algorithms_1_1RunningStatistics_1a5bc749e3321d8727017d7faa98c71117" prot="private" virt="non-virtual"><scope>dsp::algorithms::RunningStatistics</scope><name>outlier_half_life_</name></member>
+      <member refid="classdsp_1_1algorithms_1_1RunningStatistics_1a2e69da46088a48d7f141884cfe28e325" prot="public" virt="non-virtual"><scope>dsp::algorithms::RunningStatistics</scope><name>outlier_protection</name></member>
+      <member refid="classdsp_1_1algorithms_1_1RunningStatistics_1ac589da326465e7f26cf1593389ae311e" prot="private" virt="non-virtual"><scope>dsp::algorithms::RunningStatistics</scope><name>outlier_protection_</name></member>
+      <member refid="classdsp_1_1algorithms_1_1RunningStatistics_1a272f04794bd75ea34cbdef9c26eb8096" prot="public" virt="non-virtual"><scope>dsp::algorithms::RunningStatistics</scope><name>outlier_zscore</name></member>
+      <member refid="classdsp_1_1algorithms_1_1RunningStatistics_1abea7e0b398ed668e287c1c6f35ecb1bc" prot="private" virt="non-virtual"><scope>dsp::algorithms::RunningStatistics</scope><name>outlier_zscore_</name></member>
+      <member refid="classdsp_1_1algorithms_1_1RunningStatistics_1ae9d3f9bc978f71ed3065dd0e6ed69c1c" prot="public" virt="non-virtual"><scope>dsp::algorithms::RunningStatistics</scope><name>RunningStatistics</name></member>
+      <member refid="classdsp_1_1algorithms_1_1RunningStatistics_1a393d2bfe8edde8591cc7a3685a3aa3c0" prot="public" virt="non-virtual"><scope>dsp::algorithms::RunningStatistics</scope><name>set_alpha</name></member>
+      <member refid="classdsp_1_1algorithms_1_1RunningStatistics_1aadc939508d581d7e8cb0acd1bcc5fa8b" prot="public" virt="non-virtual"><scope>dsp::algorithms::RunningStatistics</scope><name>set_burn_in</name></member>
+      <member refid="classdsp_1_1algorithms_1_1RunningStatistics_1a549fa6ea1d2eb56ee76cb920f3d3bf56" prot="public" virt="non-virtual"><scope>dsp::algorithms::RunningStatistics</scope><name>set_center</name></member>
+      <member refid="classdsp_1_1algorithms_1_1RunningStatistics_1afec297e3a2ea74093b9c6cac0b658a3b" prot="public" virt="non-virtual"><scope>dsp::algorithms::RunningStatistics</scope><name>set_dispersion</name></member>
+      <member refid="classdsp_1_1algorithms_1_1RunningStatistics_1a73ca5aec3e7f93bc66b792719a9d6ec7" prot="public" virt="non-virtual"><scope>dsp::algorithms::RunningStatistics</scope><name>set_outlier_half_life</name></member>
+      <member refid="classdsp_1_1algorithms_1_1RunningStatistics_1abb612358787565b0fd935ee557f08f17" prot="public" virt="non-virtual"><scope>dsp::algorithms::RunningStatistics</scope><name>set_outlier_protection</name></member>
+      <member refid="classdsp_1_1algorithms_1_1RunningStatistics_1aeb89287652b02a9c5f4edebf856eeaa0" prot="public" virt="non-virtual"><scope>dsp::algorithms::RunningStatistics</scope><name>set_outlier_zscore</name></member>
+      <member refid="classdsp_1_1algorithms_1_1RunningStatistics_1af55c55d79fe2a88e1c63c7d89c630579" prot="protected" virt="pure-virtual"><scope>dsp::algorithms::RunningStatistics</scope><name>update_statistics</name></member>
+      <member refid="classdsp_1_1algorithms_1_1RunningStatistics_1a2cb8fe90dd213f6fe19fa7c875d8845d" prot="public" virt="non-virtual"><scope>dsp::algorithms::RunningStatistics</scope><name>zscore</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

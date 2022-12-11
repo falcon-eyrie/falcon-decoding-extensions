@@ -1,0 +1,82 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="classnsSpikeType_1_1Capabilities" kind="class" language="C++" prot="public">
+    <compoundname>nsSpikeType::Capabilities</compoundname>
+      <sectiondef kind="protected-attrib">
+      <memberdef kind="variable" id="classnsSpikeType_1_1Capabilities_1a6a64445ad93015437a0767a79b9e723d" prot="protected" static="no" mutable="no">
+        <type>ChannelRange</type>
+        <definition>ChannelRange nsSpikeType::Capabilities::channel_range_</definition>
+        <argsstring></argsstring>
+        <name>channel_range_</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="datatypes/spikedata/spikedata.hpp" line="142" column="16" bodyfile="datatypes/spikedata/spikedata.hpp" bodystart="142" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="public-func">
+      <memberdef kind="function" id="classnsSpikeType_1_1Capabilities_1ac466ea55820c3583fd75b59ec2ef1669" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>nsSpikeType::Capabilities::Capabilities</definition>
+        <argsstring>(ChannelRange channel_range=ChannelRange(1, MAX_N_CHANNELS_SPIKE_DETECTION))</argsstring>
+        <name>Capabilities</name>
+        <param>
+          <type>ChannelRange</type>
+          <declname>channel_range</declname>
+          <defval>ChannelRange(1, MAX_N_CHANNELS_SPIKE_DETECTION)</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="datatypes/spikedata/spikedata.hpp" line="127" column="3" bodyfile="datatypes/spikedata/spikedata.hpp" bodystart="127" bodyend="129"/>
+      </memberdef>
+      <memberdef kind="function" id="classnsSpikeType_1_1Capabilities_1a71a4e2f0f520df5aa9612f9b9f253647" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>ChannelRange</type>
+        <definition>ChannelRange nsSpikeType::Capabilities::channel_range</definition>
+        <argsstring>() const</argsstring>
+        <name>channel_range</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="datatypes/spikedata/spikedata.hpp" line="131" column="16" bodyfile="datatypes/spikedata/spikedata.hpp" bodystart="131" bodyend="131"/>
+      </memberdef>
+      <memberdef kind="function" id="classnsSpikeType_1_1Capabilities_1a13918f3f4c619fc4769c2ec6fe2dddc5" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void nsSpikeType::Capabilities::Validate</definition>
+        <argsstring>(const Data &amp;prototype) const</argsstring>
+        <name>Validate</name>
+        <param>
+          <type>const <ref refid="classnsSpikeType_1_1Data" kindref="compound">Data</ref> &amp;</type>
+          <declname>prototype</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="datatypes/spikedata/spikedata.hpp" line="133" column="8" bodyfile="datatypes/spikedata/spikedata.hpp" bodystart="133" bodyend="139"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="datatypes/spikedata/spikedata.hpp" line="125" column="19" bodyfile="datatypes/spikedata/spikedata.hpp" bodystart="125" bodyend="143"/>
+    <listofallmembers>
+      <member refid="classnsSpikeType_1_1Capabilities_1ac466ea55820c3583fd75b59ec2ef1669" prot="public" virt="non-virtual"><scope>nsSpikeType::Capabilities</scope><name>Capabilities</name></member>
+      <member refid="classnsSpikeType_1_1Capabilities_1a71a4e2f0f520df5aa9612f9b9f253647" prot="public" virt="non-virtual"><scope>nsSpikeType::Capabilities</scope><name>channel_range</name></member>
+      <member refid="classnsSpikeType_1_1Capabilities_1a6a64445ad93015437a0767a79b9e723d" prot="protected" virt="non-virtual"><scope>nsSpikeType::Capabilities</scope><name>channel_range_</name></member>
+      <member refid="classnsSpikeType_1_1Capabilities_1a13918f3f4c619fc4769c2ec6fe2dddc5" prot="public" virt="non-virtual"><scope>nsSpikeType::Capabilities</scope><name>Validate</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

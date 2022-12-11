@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="dir_9cd1f5e37930e456d0c29afe4d959fc2" kind="dir">
+    <compoundname>datatypes/spikedata</compoundname>
+    <innerfile refid="channelvalidity_8cpp">channelvalidity.cpp</innerfile>
+    <innerfile refid="channelvalidity_8hpp">channelvalidity.hpp</innerfile>
+    <innerfile refid="spikedata_8cpp">spikedata.cpp</innerfile>
+    <innerfile refid="spikedata_8hpp">spikedata.hpp</innerfile>
+    <innerfile refid="spikedata__common_8hpp">spikedata_common.hpp</innerfile>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="datatypes/spikedata/"/>
+  </compounddef>
+</doxygen>

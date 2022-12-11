@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="dir_775bd7e89494f729f6bb6cd0cc5d44d4" kind="dir">
+    <compoundname>processors/event2state</compoundname>
+    <innerfile refid="event2state_8cpp">event2state.cpp</innerfile>
+    <innerfile refid="event2state_8hpp">event2state.hpp</innerfile>
+    <innerfile refid="event2state__test_8cpp">event2state_test.cpp</innerfile>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="processors/event2state/"/>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,56 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="classnsMUAType_1_1Capabilities" kind="class" language="C++" prot="public">
+    <compoundname>nsMUAType::Capabilities</compoundname>
+    <basecompoundref prot="public" virt="non-virtual">Capabilities</basecompoundref>
+      <sectiondef kind="public-func">
+      <memberdef kind="function" id="classnsMUAType_1_1Capabilities_1ad9cd32d3bb9eecacb7b09eea3bf80aa4" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="virtual">
+        <type>void</type>
+        <definition>virtual void nsMUAType::Capabilities::Validate</definition>
+        <argsstring>(const Parameters &amp;parameters) const</argsstring>
+        <name>Validate</name>
+        <param>
+          <type>const <ref refid="structnsMUAType_1_1Parameters" kindref="compound">Parameters</ref> &amp;</type>
+          <declname>parameters</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="datatypes/muadata/muadata.hpp" line="36" column="16" bodyfile="datatypes/muadata/muadata.hpp" bodystart="36" bodyend="40"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="1">
+        <label>nsMUAType::Capabilities</label>
+        <link refid="classnsMUAType_1_1Capabilities"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>Capabilities</label>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="1">
+        <label>nsMUAType::Capabilities</label>
+        <link refid="classnsMUAType_1_1Capabilities"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>Capabilities</label>
+      </node>
+    </collaborationgraph>
+    <location file="datatypes/muadata/muadata.hpp" line="34" column="45" bodyfile="datatypes/muadata/muadata.hpp" bodystart="34" bodyend="41"/>
+    <listofallmembers>
+      <member refid="classnsMUAType_1_1Capabilities_1ad9cd32d3bb9eecacb7b09eea3bf80aa4" prot="public" virt="virtual"><scope>nsMUAType::Capabilities</scope><name>Validate</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

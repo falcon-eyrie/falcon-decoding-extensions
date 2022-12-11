@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="dir_885fa6bfa033eed7b26b6043165c6347" kind="dir">
+    <compoundname>processors/spatialfilter</compoundname>
+    <innerfile refid="spatialfilter_8cpp">spatialfilter.cpp</innerfile>
+    <innerfile refid="spatialfilter_8hpp">spatialfilter.hpp</innerfile>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="processors/spatialfilter/"/>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,95 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="structnsColumn_1_1Parameters" kind="struct" language="C++" prot="public">
+    <compoundname>nsColumn::Parameters</compoundname>
+    <derivedcompoundref refid="structnsTimeSeries_1_1Parameters" prot="public" virt="non-virtual">nsTimeSeries::Parameters</derivedcompoundref>
+      <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structnsColumn_1_1Parameters_1a90568e8f82845e244b603bfc22a8953b" prot="public" static="no" mutable="no">
+        <type>size_t</type>
+        <definition>size_t nsColumn::Parameters::ncolumns</definition>
+        <argsstring></argsstring>
+        <name>ncolumns</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="datatypes/columnsdata/columnsdata.hpp" line="46" column="10" bodyfile="datatypes/columnsdata/columnsdata.hpp" bodystart="46" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structnsColumn_1_1Parameters_1abe5a9deae706a5df41b1fb9f4e750910" prot="public" static="no" mutable="no">
+        <type>size_t</type>
+        <definition>size_t nsColumn::Parameters::nsamples</definition>
+        <argsstring></argsstring>
+        <name>nsamples</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="datatypes/columnsdata/columnsdata.hpp" line="47" column="10" bodyfile="datatypes/columnsdata/columnsdata.hpp" bodystart="47" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structnsColumn_1_1Parameters_1acf16a3f7057fefc02f02218875dbd480" prot="public" static="no" mutable="no">
+        <type>std::vector&lt; std::string &gt;</type>
+        <definition>std::vector&lt;std::string&gt; nsColumn::Parameters::labels</definition>
+        <argsstring></argsstring>
+        <name>labels</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="datatypes/columnsdata/columnsdata.hpp" line="48" column="15" bodyfile="datatypes/columnsdata/columnsdata.hpp" bodystart="48" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="public-func">
+      <memberdef kind="function" id="structnsColumn_1_1Parameters_1a8e5a51812428a894ce2b31b98d3819d2" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>nsColumn::Parameters::Parameters</definition>
+        <argsstring>(const std::vector&lt; std::string &gt; &amp;labels, size_t nsamp=0)</argsstring>
+        <name>Parameters</name>
+        <param>
+          <type>const std::vector&lt; std::string &gt; &amp;</type>
+          <declname>labels</declname>
+        </param>
+        <param>
+          <type>size_t</type>
+          <declname>nsamp</declname>
+          <defval>0</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="datatypes/columnsdata/columnsdata.hpp" line="43" column="3" bodyfile="datatypes/columnsdata/columnsdata.hpp" bodystart="43" bodyend="44"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="1">
+        <label>nsColumn::Parameters</label>
+        <link refid="structnsColumn_1_1Parameters"/>
+      </node>
+      <node id="2">
+        <label>nsTimeSeries::Parameters</label>
+        <link refid="structnsTimeSeries_1_1Parameters"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <location file="datatypes/columnsdata/columnsdata.hpp" line="41" column="17" bodyfile="datatypes/columnsdata/columnsdata.hpp" bodystart="41" bodyend="49"/>
+    <listofallmembers>
+      <member refid="structnsColumn_1_1Parameters_1acf16a3f7057fefc02f02218875dbd480" prot="public" virt="non-virtual"><scope>nsColumn::Parameters</scope><name>labels</name></member>
+      <member refid="structnsColumn_1_1Parameters_1a90568e8f82845e244b603bfc22a8953b" prot="public" virt="non-virtual"><scope>nsColumn::Parameters</scope><name>ncolumns</name></member>
+      <member refid="structnsColumn_1_1Parameters_1abe5a9deae706a5df41b1fb9f4e750910" prot="public" virt="non-virtual"><scope>nsColumn::Parameters</scope><name>nsamples</name></member>
+      <member refid="structnsColumn_1_1Parameters_1a8e5a51812428a894ce2b31b98d3819d2" prot="public" virt="non-virtual"><scope>nsColumn::Parameters</scope><name>Parameters</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,155 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="classnsMultiChannel_1_1Capabilities" kind="class" language="C++" prot="public">
+    <compoundname>nsMultiChannel::Capabilities</compoundname>
+    <basecompoundref prot="public" virt="non-virtual">Capabilities</basecompoundref>
+      <sectiondef kind="protected-attrib">
+      <memberdef kind="variable" id="classnsMultiChannel_1_1Capabilities_1abda72d62efb59b2660d065f4e1aa39d0" prot="protected" static="no" mutable="no">
+        <type>ChannelRange</type>
+        <definition>ChannelRange nsMultiChannel::Capabilities::channel_range_</definition>
+        <argsstring></argsstring>
+        <name>channel_range_</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="datatypes/multichanneldata/multichanneldata.hpp" line="91" column="16" bodyfile="datatypes/multichanneldata/multichanneldata.hpp" bodystart="91" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classnsMultiChannel_1_1Capabilities_1ab9762d556377ac0667411b0df05f9e9e" prot="protected" static="no" mutable="no">
+        <type>SampleRange</type>
+        <definition>SampleRange nsMultiChannel::Capabilities::sample_range_</definition>
+        <argsstring></argsstring>
+        <name>sample_range_</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="datatypes/multichanneldata/multichanneldata.hpp" line="92" column="15" bodyfile="datatypes/multichanneldata/multichanneldata.hpp" bodystart="92" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="public-func">
+      <memberdef kind="function" id="classnsMultiChannel_1_1Capabilities_1a791181b63a8e3c54ef64642eedce54ee" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>nsMultiChannel::Capabilities::Capabilities</definition>
+        <argsstring>(ChannelRange channel_range, SampleRange sample_range=SampleRange(1, std::numeric_limits&lt; uint32_t &gt;::max()))</argsstring>
+        <name>Capabilities</name>
+        <param>
+          <type>ChannelRange</type>
+          <declname>channel_range</declname>
+        </param>
+        <param>
+          <type>SampleRange</type>
+          <declname>sample_range</declname>
+          <defval>SampleRange(1, std::numeric_limits&lt; uint32_t &gt;::max())</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="datatypes/multichanneldata/multichanneldata.hpp" line="51" column="3" bodyfile="datatypes/multichanneldata/multichanneldata.hpp" bodystart="51" bodyend="55"/>
+      </memberdef>
+      <memberdef kind="function" id="classnsMultiChannel_1_1Capabilities_1ae617ab7dd0c063a609b8230049780d22" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>ChannelRange</type>
+        <definition>ChannelRange nsMultiChannel::Capabilities::channel_range</definition>
+        <argsstring>() const</argsstring>
+        <name>channel_range</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="datatypes/multichanneldata/multichanneldata.hpp" line="57" column="16" bodyfile="datatypes/multichanneldata/multichanneldata.hpp" bodystart="57" bodyend="57"/>
+      </memberdef>
+      <memberdef kind="function" id="classnsMultiChannel_1_1Capabilities_1a51be9d386ac160cafdac2c13bb27d1c5" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>SampleRange</type>
+        <definition>SampleRange nsMultiChannel::Capabilities::sample_range</definition>
+        <argsstring>() const</argsstring>
+        <name>sample_range</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="datatypes/multichanneldata/multichanneldata.hpp" line="58" column="15" bodyfile="datatypes/multichanneldata/multichanneldata.hpp" bodystart="58" bodyend="58"/>
+      </memberdef>
+      <memberdef kind="function" id="classnsMultiChannel_1_1Capabilities_1a843de68ead984317a77276928e9d7e53" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="virtual">
+        <type>void</type>
+        <definition>virtual void nsMultiChannel::Capabilities::VerifyCompatibility</definition>
+        <argsstring>(const Capabilities &amp;capabilities) const</argsstring>
+        <name>VerifyCompatibility</name>
+        <param>
+          <type>const <ref refid="classnsMultiChannel_1_1Capabilities" kindref="compound">Capabilities</ref> &amp;</type>
+          <declname>capabilities</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="datatypes/multichanneldata/multichanneldata.hpp" line="60" column="16" bodyfile="datatypes/multichanneldata/multichanneldata.hpp" bodystart="60" bodyend="72"/>
+      </memberdef>
+      <memberdef kind="function" id="classnsMultiChannel_1_1Capabilities_1ac16388892e5090c03c3b9f5c07ff3585" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="virtual">
+        <type>void</type>
+        <definition>virtual void nsMultiChannel::Capabilities::Validate</definition>
+        <argsstring>(const Parameters &amp;parameters) const</argsstring>
+        <name>Validate</name>
+        <param>
+          <type>const <ref refid="structnsMultiChannel_1_1Parameters" kindref="compound">Parameters</ref> &amp;</type>
+          <declname>parameters</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="datatypes/multichanneldata/multichanneldata.hpp" line="73" column="16" bodyfile="datatypes/multichanneldata/multichanneldata.hpp" bodystart="73" bodyend="88"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="1">
+        <label>nsMultiChannel::Capabilities</label>
+        <link refid="classnsMultiChannel_1_1Capabilities"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>Capabilities</label>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="1">
+        <label>nsMultiChannel::Capabilities</label>
+        <link refid="classnsMultiChannel_1_1Capabilities"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>Capabilities</label>
+      </node>
+    </collaborationgraph>
+    <location file="datatypes/multichanneldata/multichanneldata.hpp" line="49" column="45" bodyfile="datatypes/multichanneldata/multichanneldata.hpp" bodystart="49" bodyend="93"/>
+    <listofallmembers>
+      <member refid="classnsMultiChannel_1_1Capabilities_1a791181b63a8e3c54ef64642eedce54ee" prot="public" virt="non-virtual"><scope>nsMultiChannel::Capabilities</scope><name>Capabilities</name></member>
+      <member refid="classnsMultiChannel_1_1Capabilities_1ae617ab7dd0c063a609b8230049780d22" prot="public" virt="non-virtual"><scope>nsMultiChannel::Capabilities</scope><name>channel_range</name></member>
+      <member refid="classnsMultiChannel_1_1Capabilities_1abda72d62efb59b2660d065f4e1aa39d0" prot="protected" virt="non-virtual"><scope>nsMultiChannel::Capabilities</scope><name>channel_range_</name></member>
+      <member refid="classnsMultiChannel_1_1Capabilities_1a51be9d386ac160cafdac2c13bb27d1c5" prot="public" virt="non-virtual"><scope>nsMultiChannel::Capabilities</scope><name>sample_range</name></member>
+      <member refid="classnsMultiChannel_1_1Capabilities_1ab9762d556377ac0667411b0df05f9e9e" prot="protected" virt="non-virtual"><scope>nsMultiChannel::Capabilities</scope><name>sample_range_</name></member>
+      <member refid="classnsMultiChannel_1_1Capabilities_1ac16388892e5090c03c3b9f5c07ff3585" prot="public" virt="virtual"><scope>nsMultiChannel::Capabilities</scope><name>Validate</name></member>
+      <member refid="classnsMultiChannel_1_1Capabilities_1a843de68ead984317a77276928e9d7e53" prot="public" virt="virtual"><scope>nsMultiChannel::Capabilities</scope><name>VerifyCompatibility</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

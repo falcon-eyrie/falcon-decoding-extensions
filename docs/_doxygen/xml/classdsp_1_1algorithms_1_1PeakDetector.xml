@@ -1,0 +1,227 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="classdsp_1_1algorithms_1_1PeakDetector" kind="class" language="C++" prot="public">
+    <compoundname>dsp::algorithms::PeakDetector</compoundname>
+      <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classdsp_1_1algorithms_1_1PeakDetector_1a6dfba5d73a3aeab9b425fbffef15bfe0" prot="private" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool dsp::algorithms::PeakDetector::last_slope_is_up_</definition>
+        <argsstring></argsstring>
+        <name>last_slope_is_up_</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/dsp/algorithms.hpp" line="146" column="8" bodyfile="lib/dsp/algorithms.hpp" bodystart="146" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classdsp_1_1algorithms_1_1PeakDetector_1af9b23f56bf754b7639c2281809bdd222" prot="private" static="no" mutable="no">
+        <type>double</type>
+        <definition>double dsp::algorithms::PeakDetector::previous_value_</definition>
+        <argsstring></argsstring>
+        <name>previous_value_</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/dsp/algorithms.hpp" line="148" column="10" bodyfile="lib/dsp/algorithms.hpp" bodystart="148" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classdsp_1_1algorithms_1_1PeakDetector_1a0b0bc56bc7c37385338e3b19e715620f" prot="private" static="no" mutable="no">
+        <type>uint64_t</type>
+        <definition>uint64_t dsp::algorithms::PeakDetector::previous_timestamp_</definition>
+        <argsstring></argsstring>
+        <name>previous_timestamp_</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/dsp/algorithms.hpp" line="149" column="12" bodyfile="lib/dsp/algorithms.hpp" bodystart="149" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classdsp_1_1algorithms_1_1PeakDetector_1a544661c2ecb8643e746351d9a6235488" prot="private" static="no" mutable="no">
+        <type>uint64_t</type>
+        <definition>uint64_t dsp::algorithms::PeakDetector::npeaks_found_</definition>
+        <argsstring></argsstring>
+        <name>npeaks_found_</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/dsp/algorithms.hpp" line="151" column="12" bodyfile="lib/dsp/algorithms.hpp" bodystart="151" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classdsp_1_1algorithms_1_1PeakDetector_1a06485ecbf8c6f4852b3d1be867971280" prot="private" static="no" mutable="no">
+        <type>double</type>
+        <definition>double dsp::algorithms::PeakDetector::last_peak_amplitude_</definition>
+        <argsstring></argsstring>
+        <name>last_peak_amplitude_</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/dsp/algorithms.hpp" line="153" column="10" bodyfile="lib/dsp/algorithms.hpp" bodystart="153" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classdsp_1_1algorithms_1_1PeakDetector_1afcb44ec0fa297f3e268cba7da370bcbc" prot="private" static="no" mutable="no">
+        <type>uint64_t</type>
+        <definition>uint64_t dsp::algorithms::PeakDetector::last_peak_timestamp_</definition>
+        <argsstring></argsstring>
+        <name>last_peak_timestamp_</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/dsp/algorithms.hpp" line="154" column="12" bodyfile="lib/dsp/algorithms.hpp" bodystart="154" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="public-func">
+      <memberdef kind="function" id="classdsp_1_1algorithms_1_1PeakDetector_1a1a3425f6914443e0877a5384ffd70fd5" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>dsp::algorithms::PeakDetector::PeakDetector</definition>
+        <argsstring>(uint64_t init_timestamp=0, double init_value=0.0)</argsstring>
+        <name>PeakDetector</name>
+        <param>
+          <type>uint64_t</type>
+          <declname>init_timestamp</declname>
+          <defval>0</defval>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>init_value</declname>
+          <defval>0.0</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/dsp/algorithms.hpp" line="129" column="3" bodyfile="lib/dsp/algorithms.hpp" bodystart="129" bodyend="132"/>
+      </memberdef>
+      <memberdef kind="function" id="classdsp_1_1algorithms_1_1PeakDetector_1af5f1af6ece81a0930231621709e5f956" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void PeakDetector::reset</definition>
+        <argsstring>(uint64_t init_timestamp=0, double init_value=0.0)</argsstring>
+        <name>reset</name>
+        <param>
+          <type>uint64_t</type>
+          <declname>init_timestamp</declname>
+          <defval>0</defval>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>init_value</declname>
+          <defval>0.0</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/dsp/algorithms.hpp" line="134" column="8" bodyfile="lib/dsp/algorithms.cpp" bodystart="168" bodyend="176"/>
+      </memberdef>
+      <memberdef kind="function" id="classdsp_1_1algorithms_1_1PeakDetector_1afb2020fec402fac8ea6cbb7386ccb1c1" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>double</type>
+        <definition>double PeakDetector::last_peak_amplitude</definition>
+        <argsstring>() const</argsstring>
+        <name>last_peak_amplitude</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/dsp/algorithms.hpp" line="136" column="10" bodyfile="lib/dsp/algorithms.cpp" bodystart="198" bodyend="200"/>
+      </memberdef>
+      <memberdef kind="function" id="classdsp_1_1algorithms_1_1PeakDetector_1a7f968746608579b639deb13e0c320240" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>uint64_t</type>
+        <definition>uint64_t PeakDetector::last_peak_timestamp</definition>
+        <argsstring>() const</argsstring>
+        <name>last_peak_timestamp</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/dsp/algorithms.hpp" line="137" column="12" bodyfile="lib/dsp/algorithms.cpp" bodystart="202" bodyend="204"/>
+      </memberdef>
+      <memberdef kind="function" id="classdsp_1_1algorithms_1_1PeakDetector_1ab8486d1f7943d3daa1e4f8ee4b51788d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool PeakDetector::is_peak</definition>
+        <argsstring>(const uint64_t &amp;timestamp, const double &amp;sample)</argsstring>
+        <name>is_peak</name>
+        <param>
+          <type>const uint64_t &amp;</type>
+          <declname>timestamp</declname>
+        </param>
+        <param>
+          <type>const double &amp;</type>
+          <declname>sample</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/dsp/algorithms.hpp" line="139" column="8" bodyfile="lib/dsp/algorithms.cpp" bodystart="178" bodyend="196"/>
+      </memberdef>
+      <memberdef kind="function" id="classdsp_1_1algorithms_1_1PeakDetector_1afb2af3a712efa0d19390831aab724299" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool PeakDetector::upslope</definition>
+        <argsstring>() const</argsstring>
+        <name>upslope</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/dsp/algorithms.hpp" line="141" column="8" bodyfile="lib/dsp/algorithms.cpp" bodystart="206" bodyend="206"/>
+      </memberdef>
+      <memberdef kind="function" id="classdsp_1_1algorithms_1_1PeakDetector_1a6387a82b044801a09b3da9a292835594" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>uint64_t</type>
+        <definition>uint64_t PeakDetector::npeaks</definition>
+        <argsstring>() const</argsstring>
+        <name>npeaks</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="lib/dsp/algorithms.hpp" line="143" column="12" bodyfile="lib/dsp/algorithms.cpp" bodystart="208" bodyend="208"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="lib/dsp/algorithms.hpp" line="127" column="19" bodyfile="lib/dsp/algorithms.hpp" bodystart="127" bodyend="155"/>
+    <listofallmembers>
+      <member refid="classdsp_1_1algorithms_1_1PeakDetector_1ab8486d1f7943d3daa1e4f8ee4b51788d" prot="public" virt="non-virtual"><scope>dsp::algorithms::PeakDetector</scope><name>is_peak</name></member>
+      <member refid="classdsp_1_1algorithms_1_1PeakDetector_1afb2020fec402fac8ea6cbb7386ccb1c1" prot="public" virt="non-virtual"><scope>dsp::algorithms::PeakDetector</scope><name>last_peak_amplitude</name></member>
+      <member refid="classdsp_1_1algorithms_1_1PeakDetector_1a06485ecbf8c6f4852b3d1be867971280" prot="private" virt="non-virtual"><scope>dsp::algorithms::PeakDetector</scope><name>last_peak_amplitude_</name></member>
+      <member refid="classdsp_1_1algorithms_1_1PeakDetector_1a7f968746608579b639deb13e0c320240" prot="public" virt="non-virtual"><scope>dsp::algorithms::PeakDetector</scope><name>last_peak_timestamp</name></member>
+      <member refid="classdsp_1_1algorithms_1_1PeakDetector_1afcb44ec0fa297f3e268cba7da370bcbc" prot="private" virt="non-virtual"><scope>dsp::algorithms::PeakDetector</scope><name>last_peak_timestamp_</name></member>
+      <member refid="classdsp_1_1algorithms_1_1PeakDetector_1a6dfba5d73a3aeab9b425fbffef15bfe0" prot="private" virt="non-virtual"><scope>dsp::algorithms::PeakDetector</scope><name>last_slope_is_up_</name></member>
+      <member refid="classdsp_1_1algorithms_1_1PeakDetector_1a6387a82b044801a09b3da9a292835594" prot="public" virt="non-virtual"><scope>dsp::algorithms::PeakDetector</scope><name>npeaks</name></member>
+      <member refid="classdsp_1_1algorithms_1_1PeakDetector_1a544661c2ecb8643e746351d9a6235488" prot="private" virt="non-virtual"><scope>dsp::algorithms::PeakDetector</scope><name>npeaks_found_</name></member>
+      <member refid="classdsp_1_1algorithms_1_1PeakDetector_1a1a3425f6914443e0877a5384ffd70fd5" prot="public" virt="non-virtual"><scope>dsp::algorithms::PeakDetector</scope><name>PeakDetector</name></member>
+      <member refid="classdsp_1_1algorithms_1_1PeakDetector_1a0b0bc56bc7c37385338e3b19e715620f" prot="private" virt="non-virtual"><scope>dsp::algorithms::PeakDetector</scope><name>previous_timestamp_</name></member>
+      <member refid="classdsp_1_1algorithms_1_1PeakDetector_1af9b23f56bf754b7639c2281809bdd222" prot="private" virt="non-virtual"><scope>dsp::algorithms::PeakDetector</scope><name>previous_value_</name></member>
+      <member refid="classdsp_1_1algorithms_1_1PeakDetector_1af5f1af6ece81a0930231621709e5f956" prot="public" virt="non-virtual"><scope>dsp::algorithms::PeakDetector</scope><name>reset</name></member>
+      <member refid="classdsp_1_1algorithms_1_1PeakDetector_1afb2af3a712efa0d19390831aab724299" prot="public" virt="non-virtual"><scope>dsp::algorithms::PeakDetector</scope><name>upslope</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>
