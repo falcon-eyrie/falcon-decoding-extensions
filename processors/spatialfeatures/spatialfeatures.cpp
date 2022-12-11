@@ -29,18 +29,17 @@ SpatialFeatures::SpatialFeatures() : IProcessor(){
 
 void SpatialFeatures::CreatePorts(){
 
-    spatial_in_port_ = create_input_port<ColumnsType<double>>("spatial features",
+    spatial_in_port_ = create_input_port<ColumnsType<double>>("stimulus",
                                                               ColumnsType<double>::Capabilities(ChannelRange(1, std::numeric_limits<uint32_t>::max()),
                                                                                                 SampleRange(0, std::numeric_limits<uint32_t>::max()), true),
                                                                 PortInPolicy(SlotRange(1)));
 
-    spike_in_port_ = create_input_port<ColumnsType<double>>("spike features",
+    spike_in_port_ = create_input_port<ColumnsType<double>>("decoding features",
                                                             ColumnsType<double>::Capabilities(ChannelRange(1, std::numeric_limits<uint32_t>::max()),
                                                                                               SampleRange(0, std::numeric_limits<uint32_t>::max()), true),
                                                             PortInPolicy(SlotRange(0, MAX_NCHANNELS)));
 
-    data_out_port_ = create_output_port<ColumnsType<double>>("features",
-                                                             ColumnsType<double>::Parameters(spatial_features_(), 0, true),
+    data_out_port_ = create_output_port<ColumnsType<double>>(ColumnsType<double>::Parameters(spatial_features_(), 0, true),
                                                              PortOutPolicy(SlotRange(0, MAX_NCHANNELS)));
 }
 
