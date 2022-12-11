@@ -70,7 +70,7 @@ void MultiLikelihoodSource::CompleteStreamInfo() {
 void MultiLikelihoodSource::Prepare(GlobalContext &context){
 
     if( shared_likelihoods_->get() == nullptr){
-        throw ProcessingPrepareError("The Multilikelihood processor is not connected "
+        throw ProcessingPrepareError("The likelihoods state is not connected "
                                      "to an Encoding processor (used for load/update the model).", name());
     }
 

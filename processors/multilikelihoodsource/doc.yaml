@@ -1,10 +1,10 @@
-Description: Compute the logarithmic likelihood of spikes features given in input based on an offline model.
+Description: Compute the logarithmic likelihood of spikes features given in input based on a decoder model.
 
 Input ports:
   - name: data
     type: ColumnType <double>
     slots: 1-N
-    description: spike features
+    description: spike features (resizable data set depending of the number of spikes found)
 
 Output port:
   - name: events
@@ -16,8 +16,19 @@ Options:
   - name: decoding size
     type: double
     default: 0.02 second
-    description: Time bin size for decoding (aka delta_t)
-  - name: decoding model path
-    type: string
-    default: empty, required option
-    description: ppath of the hdf5 decoding model computed offline.
+    description: Time bin size for decoding (aka delta_t) - should be the same as the buffer size used to compute the spike features
+
+State:
+  Follower:
+    - name: "likelihoods"
+      type: mapping between stream name and Likelihoods object
+      initial value: None - will fail in prepare step if not connected to a OnlineEncoder processor
+      external access: None
+      description: Received the likelihoods object from the encoder processor used for loading and training the model
+    - name: to decode
+      type: bool
+      initial value: true
+      external access: Read
+      description: active the decode step based on an external trigger (often speed threshold)
+
+

@@ -49,6 +49,10 @@ void LikelihoodsMerger::CompleteStreamInfo() {
 }
 
 void LikelihoodsMerger::Prepare(GlobalContext &context) {
+    if(shared_decoder_->get() == nullptr){
+        throw ProcessingPrepareError("The decoder state is not connected "
+                                     "to a Encoding processor (used for load/update the model).", name());
+    }
     grid_size_ = shared_decoder_->get()->get()->grid_size();
     prior_ = shared_decoder_->get()->get()->prior();
 
