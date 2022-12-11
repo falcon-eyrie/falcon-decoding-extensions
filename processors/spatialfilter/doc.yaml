@@ -12,10 +12,3 @@ Output port:
     slots: 1-385
     description:
 
-
-Options:
-  - name: filter weight / file
-    type: string
-    default: No default value - required option.
-    description: name of file that contains the weight matrix for the spatial filter.
-

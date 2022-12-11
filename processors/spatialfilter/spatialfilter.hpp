@@ -25,27 +25,17 @@
 #include "iprocessor.hpp"
 #include "timeseriesdata/timeseriesdata.hpp"
 #include <dsp/filter.hpp>
-//#include <armadillo>
-//using namespace arma;
+
 class SpatialFilter : public IProcessor {
   // CONSTRUCTOR and OVERLOADED METHODS
  public:
   SpatialFilter();
-  void Configure(const GlobalContext &context) override;
   void CreatePorts() override;
   void CompleteStreamInfo() override;
   void Process(ProcessingContext &context) override;
-
-  // VARIABLES
- protected:
-  //std::vector<std::vector<double>> weights_;
 
   // DATA PORTS
  protected:
   PortIn<TimeSeriesType<double>> *data_in_port_;
   PortOut<TimeSeriesType<double>> *data_out_port_;
-
-  // OPTIONS
- protected:
-  options::Value<YAML::Node, false> weight_def_{};
 };

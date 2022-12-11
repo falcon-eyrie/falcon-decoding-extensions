@@ -23,20 +23,7 @@
 #include <exception>
 #include <string>
 
-SpatialFilter::SpatialFilter() : IProcessor() {
-  add_option("filter weight", weight_def_, "Filter weight definition.");
-}
-
-void SpatialFilter::Configure(const GlobalContext &context) {
-
-//  std::string f = context.resolve_path(
-//        weight_def_()["file"].as<std::string>(), "filters");
-//  try{
-//      weights_= YAML::LoadFile(f).as<std::vector<std::vector<double>>>();
-//  } catch(...){
-//    LOG(WARNING) << "problem with loading the weight file";
-//  }
-}
+SpatialFilter::SpatialFilter() : IProcessor() {}
 
 void SpatialFilter::CreatePorts() {
   data_in_port_ = create_input_port<TimeSeriesType<double>>(
@@ -76,9 +63,6 @@ void SpatialFilter::Process(ProcessingContext &context) {
   TimeSeriesType<double>::Data *data_out = nullptr;
   auto nslots = data_in_port_->number_of_slots();
   double sum;
-  //std::vector<double> weighted_sample;
-  //weighted_sample.reserve(data_in_port_->prototype(0).ncolumns());
-
 
   while (!context.terminated()) {
 
@@ -88,18 +72,6 @@ void SpatialFilter::Process(ProcessingContext &context) {
       }
       // claim output data buckets
       data_out = data_out_port_->slot(k)->ClaimData(false);
-
-//      // Weighted spatial filter -- too slow
-//      for(unsigned int sample=0; sample<data_in->nsamples(); sample++){
-//          weighted_sample.clear();
-//          for(unsigned int col=0; col<data_in->ncolumns(); col++){
-//              std::transform(data_in->begin_sample(sample),data_in->end_sample(sample), weights_[std::stod(data_in->labels()[col])].begin(),
-//                             std::back_inserter(weighted_sample), std::multiplies<double>());
-//              sum = std::accumulate(weighted_sample.begin(),weighted_sample.end(), 0);
-//              sum = sum/std::accumulate(weights_[col].begin(),weights_[col].end(), 0);
-//              data_out->set_data_sample(sample, col, data_in->data_sample(sample, col)-sum);
-//          }
-//      }
         // Global CAR
         for(unsigned int sample=0; sample<data_in->nsamples(); sample++){
                sum = std::accumulate(data_in->begin_sample(sample),data_in->end_sample(sample), 0);
