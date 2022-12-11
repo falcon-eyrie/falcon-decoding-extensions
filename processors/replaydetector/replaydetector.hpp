@@ -50,8 +50,6 @@ private:
  options::Double max_2nd_derivative_{6.5};
  options::Int update_interval_{10};
  options::Value<unsigned long, true>  half_integration_window_{4};
-
  options::Bool spiking_activity_{false};
-
 
 };
