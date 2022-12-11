@@ -1,4 +1,6 @@
-Description: Merge all log likelihood given in input and compute the posterior likelihoods based on an offline model.
+Description: Load and train the decoding model. Can also be used only as model loader.
+
+Long description: Needs to connect its states to state in the decoder processor
 
 Input ports:
   - name: data
@@ -13,11 +15,39 @@ Output port:
     description: posterior likelihood column x grid size samples
 
 Options:
-  - name: normalize
-    type: bool
-    default: True
-    description: normalize the posterior likelihood
-  - name: decoding model path
+  - name: model path
     type: string
     default: empty, required option
-    description: path of the trained offline model
+    description: path of the offline model
+  - name: update model
+    type: int
+    default: 1
+    description: frequency to update the trained model in the decoder
+  - name: save model
+    type: bool
+    default: true
+    description: Save the model trained in postprocessing in a falcon folder
+  - name: training
+    type: bool
+    default: false
+    description: Activate the model training in real time.
+
+State:
+  Broadcaster:
+    - name: "decoder"
+      type: Decoder object
+      initial value: None - will fail in prepare step if not connected to a OnlineEncoder processor
+      external access: None
+      description:
+    - name: "likelihoods"
+      type: mapping between stream name and Likelihoods object
+      initial value: None - will fail in prepare step if not connected to a OnlineEncoder processor
+      external access: None
+      description: Load and matched each likelihood object with their stream name (also the name of the file)
+
+  Follower:
+    - name: to decode
+      type: bool
+      initial value: false
+      external access: Read
+      description: active the encode step based on an external trigger (often speed threshold)

@@ -23,7 +23,7 @@ OnlineEncoder::OnlineEncoder() : IProcessor(){
     add_option("model path", model_path_, "path of the hdf5 decoding model computed offline.", true);
     add_option("update model", update_frequency_, "frequency to update the model.");
     add_option("save model", save_model_, "save model after processing");
-    add_option("model training", training_, "should we just share the model or train it as well.");
+    add_option("model training", training_, "only share the model or train it as well.");
 }
 
 void OnlineEncoder::Configure(const GlobalContext &context){
