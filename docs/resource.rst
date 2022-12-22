@@ -14,7 +14,6 @@ Some points are important to decide at this step and will influence a lot the re
 - spike features name needs to match the ones available in the spikeFeature processor (timestamp, amplitude, slope, channel index, channel depth)
 - spatial features are more flexible but still needs to match the features names given by the position tracking system used. 
 - how spike features are split in a number of likelihoods used in the model. Usual split could be based on the channels: 
-
    - 1:1 (one likelihood by channel)
    - 1:n (1 likelihood for all channels)
    - x:n/x (n/x likelihood containing x channels)
@@ -49,4 +48,4 @@ The second requirement would be about the computer used for running falcon. The 
    examples/decoder_graph
    examples/encoder
    examples/decoder_encoder_graph
-   examples/replay_detector_graph
+   examples/replay_detector

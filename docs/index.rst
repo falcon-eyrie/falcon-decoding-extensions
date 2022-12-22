@@ -59,7 +59,7 @@ Overview
 |lib|
 .....
 
-**`Py-compressed-kde library <http://py-compressed-kde.readthedocs.io>`_ <**
+`Py-compressed-kde library <http://py-compressed-kde.readthedocs.io>`_
 
 .. rst-class:: column column3
 
