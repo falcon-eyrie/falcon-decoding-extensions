@@ -75,7 +75,7 @@ Overview
 |resource|
 ..........
 
-**Resources & Use-case**: Available Graphs and filters
+**Decosing/Encoding use-case**
 
 .. rst-class:: clearfix row
 
