@@ -107,14 +107,6 @@ void MultiLikelihoodSource::Process(ProcessingContext &context){
 
 
             if(to_decode_->get()){
-<<<<<<< HEAD
-                std::copy(data_in->data().begin(),
-                          data_in->data().end(),
-                          std::back_inserter(events_[slot_]));
-            }
-            if(slot_==0 and npacket == 0){
-                hardware_ts = data_in->hardware_timestamp();
-=======
                 data_out = data_out_port_->slot(slot_)->ClaimData(false);
                 data_out->set_nsamples(grid_size_);
                 shared_likelihoods_->get()->at(data_in_port_->streaminfo(slot_).stream_name())->logL(
@@ -128,7 +120,6 @@ void MultiLikelihoodSource::Process(ProcessingContext &context){
                 data_out_port_->slot(slot_)->PublishData();
             }else{
                 LOG(INFO) << "Received a packet but it is not a decoding bin.";
->>>>>>> 1bb2938... fix processors
             }
 
             data_in_port_->slot(slot_)->ReleaseData();

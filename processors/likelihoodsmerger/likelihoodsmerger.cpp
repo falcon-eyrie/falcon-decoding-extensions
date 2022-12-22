@@ -1,5 +1,5 @@
 // ---------------------------------------------------------------------
-// This file is part of falcon-core.
+// This file is part of falcon-decoding-extensions.
 //
 // Copyright (C) 2021-now Neuro-Electronics Research Flanders
 //
@@ -32,19 +32,14 @@ void LikelihoodsMerger::CreatePorts(){
     data_out_port_ = create_output_port<ColumnsType<double>>("posterior", ColumnsType<double>::Parameters({"posterior likelihood"}, 0, true),
                                                              PortOutPolicy(SlotRange(1)));
 
-<<<<<<< HEAD
-    shared_priors_ = create_follower_state("priors", (std::vector<double>*)nullptr, Permission::NONE);
-=======
     shared_decoder_= create_follower_state("decoder", (std::shared_ptr<Decoder>*)nullptr, Permission::NONE);
->>>>>>> 1bb2938... fix processors
+
 
 }
 
 void LikelihoodsMerger::CompleteStreamInfo() {
     nslots_ = data_in_port_->number_of_slots();
     data_out_port_->streaminfo(0).set_stream_parameters(data_in_port_->streaminfo(0));
-<<<<<<< HEAD
-=======
 
 }
 
@@ -55,8 +50,6 @@ void LikelihoodsMerger::Prepare(GlobalContext &context) {
     }
     grid_size_ = shared_decoder_->get()->get()->grid_size();
     prior_ = shared_decoder_->get()->get()->prior();
-
->>>>>>> 1bb2938... fix processors
 }
 
 void LikelihoodsMerger::Process(ProcessingContext &context){
