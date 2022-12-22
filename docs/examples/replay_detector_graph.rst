@@ -1,3 +1,0 @@
-Replay detector graph
-=====================
-
