@@ -75,7 +75,7 @@ Overview
 |resource|
 ..........
 
-**Decosing/Encoding use-case**
+**Decoding/Encoding use-case**
 
 .. rst-class:: clearfix row
 
