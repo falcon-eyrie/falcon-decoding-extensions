@@ -1,0 +1,23 @@
+Description: Compute spatial features to train the model
+
+Input ports:
+  - name: decoding features
+    type: ColumnType <double>
+    slots: 1-N
+    description: spike features
+  - name: stimulus
+    type: ColumnType <double>
+    slots: 1
+    description: stimulus often position data (x,y,linearized position, head orientation)
+
+Output port:
+  - name: data
+    type: ColumnType
+    slots: 1-N (same numbers as in input of the decoding features)
+    description: spatial features to train the encoder
+
+Options:
+  - name: features
+    type: list of string
+    default: empty, required option
+    description: Selection of features to compute.
