@@ -1,0 +1,14 @@
+Description: Spatial filter based on a weight matrix
+
+Input port:
+  - name: data
+    type: Time Series data <double>
+    slots: 1-385
+    description:
+
+Output port:
+  - name: data
+    type: Time Series data <double>
+    slots: 1-385
+    description:
+
