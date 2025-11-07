@@ -1,0 +1,27 @@
+Description: Merge all log likelihoods given in input and compute the posterior likelihoods based on the decoding model.
+
+Input ports:
+  - name: data
+    type: ColumnType <double>
+    slots: 1-N
+    description: log likelihood column x grid size samples (variable nsamples size depending of the model)
+
+Output port:
+  - name: data
+    type: ColumnType
+    slots: 1
+    description: posterior likelihood column x grid size samples
+
+Options:
+  - name: normalize
+    type: bool
+    default: True
+    description: normalize the posterior likelihood
+
+State:
+  Follower:
+    - name: "decoder"
+      type: Decoder object
+      initial value: None - will fail in prepare step if not connected to a OnlineEncoder processor
+      external access: None
+      description: Received the decoder object from the encoder processor used for loading and training the model

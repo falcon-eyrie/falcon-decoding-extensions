@@ -1,0 +1,3 @@
+find_package(OpenMP REQUIRED)
+ADD_LIBRARY(multilikelihoodsource "multilikelihoodsource.cpp")
+TARGET_LINK_LIBRARIES(multilikelihoodsource PUBLIC compressed_decoder_custom OpenMP::OpenMP_CXX)

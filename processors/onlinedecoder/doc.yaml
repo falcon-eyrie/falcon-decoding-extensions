@@ -1,0 +1,31 @@
+Description: Decode in one step (loglikelihood decoding + merging to compute the posterior likelihoods)
+
+Input ports:
+  - name: data
+    type: ColumnType <double>
+    slots: 1-N
+    description: spike features (resizable data set depending of the number of spikes found)
+
+Output port:
+  - name: data
+    type: ColumnType
+    slots: 1
+    description: posterior likelihood column x grid size samples
+
+Options:
+  - name: normalize
+    type: bool
+    default: True
+    description: normalize the posterior likelihood
+  - name: decoding size
+    type: double
+    default: 0.02 second
+    description: Time bin size for decoding (aka delta_t) - should be the same as the buffer size used to compute the spike features
+
+State:
+  Follower:
+    - name: "decoder"
+      type: Decoder object
+      initial value: None - will fail in prepare step if not connected to a OnlineEncoder processor
+      external access: None
+      description: Received the decoder object from the encoder processor used for loading and training the model
