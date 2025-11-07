@@ -1,0 +1,54 @@
+Description: Detect replay event
+
+Input ports:
+  - name: data
+    type: ColumnType
+    slots: 1
+    description: posterior likelihood column x grid size samples
+  - name: spiking activity
+    type: EventType
+    slots: 1
+    description: only if the option spiking activity sync is activated
+
+Output port:
+  - name: event
+    type: EventType ("Replay")
+    slots: 1
+    description:
+
+Options:
+  - &historysize
+    name: history size
+    type: unsigned long
+    default: 3
+    description:
+  - name: min peakiness
+    type: double
+    default: 0.2
+    description:
+  - name: min peakiness avg
+    type: double
+    default: 0.65
+    description:
+  - name: max 2nd derivative
+    type: double
+    default: 6.5
+    description:
+  - name: update interval
+    type: int
+    default: 10
+    description:
+  - name: half integration window
+    type: unsigned long
+    default: 4
+    description:
+  - name: spiking activity sync
+    type: bool
+    default: false
+    description: deliver replay event when synchronize with another spiking activity (ripple, burst...)
+
+State:
+  Static:
+    - <<: *historysize
+      shared: true
+      external access: write
