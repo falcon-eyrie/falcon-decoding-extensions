@@ -1,0 +1,2 @@
+ADD_LIBRARY(onlineencoder "onlineencoder.cpp")
+target_link_libraries(onlineencoder compressed_decoder_custom)
